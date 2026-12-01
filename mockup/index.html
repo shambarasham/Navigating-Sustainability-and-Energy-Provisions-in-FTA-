@@ -1,0 +1,670 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FTA Negotiating Toolkit | Prototype</title>
+<style>
+:root {
+  --navy: #102b3b;
+  --ink: #112d3c;
+  --muted: #506574;
+  --paper: #f4f7f7;
+  --line: #d5e0e2;
+  --teal: #08645a;
+  --mint: #e5f4ef;
+  --amber: #774600;
+  --amber-bg: #fff2d7;
+  --red: #982d38;
+  --white: #fff;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 16px/1.52 system-ui,sans-serif;
+}
+h1,h2,h3,p {
+  margin: 0;
+}
+h1 {
+  font-size: clamp(1.45rem,3vw,2rem);
+  letter-spacing: -.04em;
+}
+h2 {
+  font-size: clamp(1.45rem,4vw,2rem);
+  letter-spacing: -.04em;
+  line-height: 1.15;
+}
+h3 {
+  font-size: 1.1rem;
+  line-height: 1.3;
+}
+a {
+  color: var(--teal);
+  text-underline-offset: 3px;
+}
+a:hover {
+  text-decoration-thickness: 2px;
+}
+button,select,input,textarea {
+  font: inherit;
+}
+button {
+  cursor: pointer;
+}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible {
+  outline: 3px solid #007d9e;
+  outline-offset: 3px;
+}
+[hidden] {
+  display: none!important;
+}
+.wrap {
+  max-width: 1120px;
+  margin: auto;
+  padding-inline: 26px;
+}
+.mast {
+  background: var(--navy);
+  color: white;
+  padding: 23px 0;
+  border-bottom: 4px solid #37a391;
+}
+.mast .wrap {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+.mark {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  background: #1a514f;
+  flex: none;
+}
+.mark i {
+  width: 17px;
+  height: 19px;
+  border-left: 3px solid #b9e7da;
+  border-bottom: 3px solid #b9e7da;
+  transform: skew(-13deg);
+}
+.demo {
+  border: 1px solid #709299;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: .83rem;
+  white-space: nowrap;
+  color: #d3ebea;
+}
+main {
+  padding-top: 24px;
+  padding-bottom: 36px;
+}
+.steps {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 9px;
+  margin: 0 0 23px;
+}
+.step {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  text-align: left;
+  min-height: 55px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: #fff;
+  color: var(--muted);
+  padding: 8px 10px;
+  font-size: .88rem;
+  font-weight: 650;
+}
+.step span {
+  display: inline-grid;
+  place-items: center;
+  background: var(--paper);
+  border-radius: 50%;
+  width: 26px;
+  height: 26px;
+  flex: none;
+}
+.step[aria-current=step] {
+  background: var(--mint);
+  border-color: #78ada3;
+  color: #064d47;
+}
+.step[aria-current=step] span {
+  background: var(--teal);
+  color: #fff;
+}
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0,2fr) minmax(255px,1fr);
+  gap: 18px;
+  align-items: start;
+}
+.box {
+  background: #fff;
+  border-radius: 13px;
+  border: 1px solid var(--line);
+  box-shadow: 0 2px 5px #102b3b07;
+}
+.panel {
+  padding: 24px;
+}
+.panel>header {
+  margin-bottom: 21px;
+}
+.sub {
+  color: var(--muted);
+  margin-top: 7px;
+}
+.micro {
+  font-size: .86rem;
+  color: var(--muted);
+}
+.tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 15px;
+  flex-wrap: wrap;
+}
+.btn {
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--ink);
+  border-radius: 8px;
+  padding: 9px 14px;
+  font-weight: 650;
+  text-align: center;
+}
+.btn.active {
+  background: var(--mint);
+  border-color: #79a69d;
+  color: var(--teal);
+}
+.primary {
+  background: var(--teal);
+  color: white;
+  border-color: var(--teal);
+}
+.actions {
+  display: flex;
+  gap: 9px;
+  justify-content: flex-end;
+  align-items: center;
+  margin-top: 20px;
+  flex-wrap: wrap;
+}
+.actions .micro {
+  margin-right: auto;
+}
+.pick {
+  width: 100%;
+  text-align: left;
+  border: 1px solid #8bb2a9;
+  background: #f6fbf9;
+  border-radius: 9px;
+  padding: 12px;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.pick strong {
+  display: block;
+}
+.dot {
+  border: 2px solid var(--teal);
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  flex: none;
+}
+.pick[aria-pressed=true] .dot {
+  background: var(--teal);
+  box-shadow: inset 0 0 0 3px white;
+}
+.detail {
+  margin-top: 15px;
+  border-top: 1px solid var(--line);
+  padding-top: 15px;
+}
+.tags {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin: 8px 0;
+}
+.tag,.pill {
+  border-radius: 5px;
+  display: inline-block;
+  padding: 3px 8px;
+  font-weight: 650;
+  font-size: .8rem;
+  background: #e9eef3;
+  color: #304b5d;
+}
+.green {
+  background: var(--mint);
+  color: #075b46;
+}
+.amber {
+  background: var(--amber-bg);
+  color: var(--amber);
+}
+.red {
+  background: #fbe5e8;
+  color: var(--red);
+}
+blockquote {
+  margin: 9px 0;
+  padding: 9px 12px;
+  border-left: 3px solid #7bb4a9;
+  background: #f4f8f8;
+  font-size: .95rem;
+}
+aside .box {
+  padding: 17px 18px;
+  margin-bottom: 13px;
+}
+.finding {
+  display: grid;
+  gap: 5px;
+  margin-top: 11px;
+  justify-items: start;
+}
+.refs {
+  list-style: none;
+  padding: 0;
+  margin: 3px 0 0;
+}
+.refs li {
+  padding: 9px 0;
+  border-bottom: 1px solid var(--line);
+}
+.refs li:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+.refs a {
+  font-size: .9rem;
+  font-weight: 650;
+}
+.refs span {
+  display: block;
+}
+label,.fieldlabel {
+  display: block;
+  font-weight: 650;
+  font-size: .88rem;
+  margin: 0 0 4px;
+}
+input[type=text],select,textarea {
+  width: 100%;
+  border: 1px solid #b8c9ce;
+  border-radius: 7px;
+  background: #fff;
+  color: var(--ink);
+  padding: 8px 10px;
+}
+textarea {
+  resize: vertical;
+  min-height: 67px;
+}
+.field {
+  margin-top: 13px;
+}
+.checks {
+  display: grid;
+  gap: 11px;
+}
+.check {
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 10px 13px;
+  margin: 0;
+  min-width: 0;
+}
+.check legend {
+  font-weight: 700;
+  font-size: .94rem;
+  padding: 0 4px;
+}
+.row {
+  display: grid;
+  grid-template-columns: minmax(130px, .54fr) 1fr;
+  gap: 10px;
+  align-items: start;
+}
+.checks input {
+  min-height: 43px;
+}
+select.green {
+  background: var(--mint);
+  color: #075b46;
+}
+select.amber {
+  background: var(--amber-bg);
+  color: var(--amber);
+}
+select.red {
+  background: #fbe5e8;
+  color: var(--red);
+}
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px 14px;
+}
+.choices label {
+  font-weight: 500;
+}
+.preview {
+  font: .93rem/1.55 ui-monospace,Consolas,monospace;
+  background: #f4f7f7;
+  min-height: 280px;
+}
+.alert {
+  min-height: 1.4em;
+  color: var(--red);
+  font-size: .9rem;
+  margin-top: 7px;
+}
+.status {
+  color: var(--teal);
+  font-weight: 650;
+}
+.foot {
+  color: var(--muted);
+  font-size: .84rem;
+  margin-top: 13px;
+}
+@media(max-width:760px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+  .wrap {
+    padding-inline: 14px;
+  }
+  .panel {
+    padding: 17px;
+  }
+  .step {
+    min-height: 50px;
+    font-size: .78rem;
+  }
+  .step span {
+    width: 22px;
+    height: 22px;
+  }
+  .mast {
+    padding: 17px 0;
+  }
+}
+@media(max-width:460px) {
+  .steps {
+    grid-template-columns: repeat(2,1fr);
+  }
+  .row {
+    grid-template-columns: 1fr;
+  }
+  .demo {
+    display: none;
+  }
+  .brand {
+    gap: 9px;
+  }
+}
+</style></head><body>
+<header class="mast"><div class="wrap"><div class="brand"><span class="mark" aria-hidden="true"><i></i></span><h1>FTA Negotiating Toolkit</h1></div><span class="demo">Prototype</span></div></header>
+<main class="wrap">
+<nav class="steps" aria-label="Assessment steps">
+<button class="step" data-step="0" aria-current="step"><span>1</span>Choose a clause</button><button class="step" data-step="1"><span>2</span>Assess the clause</button><button class="step" data-step="2"><span>3</span>Draft a position</button><button class="step" data-step="3"><span>4</span>Review and copy</button>
+</nav>
+<div class="grid">
+<div class="box panel">
+<section class="screen" aria-labelledby="screen1">
+<header><h2 id="screen1" tabindex="-1">Choose a clause</h2><p class="sub">Select a published example or paste an illustrative proposal.</p></header>
+<div class="tabs"><button class="btn active" id="published-tab" aria-pressed="true">Clause bank</button><button class="btn" id="paste-tab" aria-pressed="false">Paste a proposal</button></div>
+<div id="published"><button class="pick" id="example" aria-pressed="false"><span><strong>CPTPP · Article 20.15(2)</strong><span class="micro">Environment chapter</span></span><span class="dot" aria-hidden="true"></span></button>
+<div class="detail" id="clause-details" hidden><h3>Transition to a Low Emissions and Resilient Economy</h3><div class="tags"><span class="tag">Energy and electricity</span><span class="tag">Climate change</span></div>
+<p class="micro">Treaty excerpt</p><blockquote>Parties shall cooperate to address matters of joint or common interest.</blockquote>
+<p>Areas of cooperation include energy efficiency, low-emissions technologies and renewable energy.</p><p class="field"><a href="https://www.dfat.gov.au/sites/default/files/20-environment.pdf#page=13" target="_blank" rel="noopener">Read the full paragraph in the official treaty PDF</a></p></div></div>
+<div id="paste" hidden><label for="proposal">Illustrative clause wording</label><textarea id="proposal" placeholder="Paste an illustrative proposal"></textarea><fieldset class="field check"><legend>Topics</legend><div class="choices" id="topics"></div></fieldset></div>
+<div class="actions"><button class="btn primary" data-next="1">Continue to assessment</button></div>
+</section>
+<section class="screen" aria-labelledby="screen2" hidden>
+<header><h2 id="screen2" tabindex="-1">Assess the clause</h2><p class="sub" id="check-intro">Illustrative ratings are filled in for the CPTPP example. Edit any rating or reason.</p></header>
+<div class="checks" id="assessment"></div>
+<p class="alert" id="check-error" role="status"></p><div class="actions"><button class="btn" data-step="0">Back</button><button class="btn primary" data-next="2">Continue to draft</button></div>
+</section>
+<section class="screen" aria-labelledby="screen3" hidden>
+<header><h2 id="screen3" tabindex="-1">Draft a position</h2><p class="sub">Record the proposed response, safeguards and reviewers.</p></header>
+<div id="position"></div>
+<p class="alert" id="position-error" role="status"></p>
+<div class="actions"><button class="btn" data-step="1">Back</button><button class="btn primary" data-next="3">Review summary</button></div>
+</section>
+<section class="screen" aria-labelledby="screen4" hidden>
+<header><h2 id="screen4" tabindex="-1">Review and copy</h2><p class="sub">Paste the summary into a briefing note for review.</p></header>
+<label for="summary">Draft for review</label><textarea class="preview" id="summary" readonly rows="14"></textarea>
+<p class="foot">Copy the draft before refreshing or closing this page.</p>
+<div class="actions"><span class="micro status" id="copy-status" role="status"></span><button class="btn" data-step="2">Back</button><button class="btn primary" id="copy">Copy summary</button></div>
+</section>
+<p class="alert" id="navigation-error" role="status"></p>
+</div>
+<aside aria-label="Clause context" id="context" hidden>
+<div class="box"><h3>Illustrative assessment</h3>
+<div class="finding"><span class="pill green">PETRA · Acceptable</span><p class="micro">Applies to energy and electricity elements.</p></div>
+<div class="finding"><span class="pill amber">Full clause · Needs review</span><p class="micro">Seek input from the ministries responsible for other topics. MITI coordinates the position.</p></div></div>
+<div class="box"><h3>Domestic references</h3>
+<ul class="refs">
+<li><a href="https://www.st.gov.my/contents/2024/EECA/BI%20-%20Energy%20Efficiency%20and%20Conservation%20Act%202024%20-%20Act%20861.pdf#page=3" target="_blank" rel="noopener">Energy Efficiency and Conservation Act 2024</a><span class="micro">Sections 5–9 · Energy management and audits</span></li>
+<li><a href="https://lom.agc.gov.my/ilims/upload/portal/akta/outputaktap/3242662_BI/Act%20725%20%28Online%202026%29.pdf" target="_blank" rel="noopener">Renewable Energy Act 2011</a><span class="micro">Section 3 · Feed-in tariff system</span></li>
+<li><a href="https://ekonomi.gov.my/sites/default/files/2023-09/National%20Energy%20Transition%20Roadmap_0.pdf#page=22" target="_blank" rel="noopener">National Energy Transition Roadmap</a><span class="micro">Exhibit 4.1 · Energy efficiency and renewables</span></li>
+</ul><p class="foot">Links open official public PDFs.</p></div>
+</aside></div>
+</main>
+<script>
+const checks = [
+  ['Existing commitments','Green','This example is drawn from the CPTPP Environment Chapter.'],
+  ['Policy space','Green','The wording recognises domestic circumstances and capabilities.'],
+  ['Ability to implement','Green','Existing energy efficiency and renewable energy measures give PETRA a basis for cooperation.'],
+  ['Energy security','Green','The paragraph sets no numerical target or deadline.'],
+  ['Economic impact','Amber','Check costs and agency capacity when specific cooperation activities are proposed.']
+];
+const fields = [
+  ['Overall disposition','Amber — Needs review'],
+  ['Proposed response','Accept the energy and electricity wording. Seek input on the other topics before clearing the full clause.'],
+  ['Suggested safeguards','Retain the language on domestic circumstances and capabilities.'],
+  ['Proposed lead reviewer','PETRA for the energy and electricity elements'],
+  ['Other agencies to consult','NRES and other ministries within their mandates. MITI coordinates.'],
+  ['Open questions','Which agencies should review the forestry, transport and other climate-related elements?']
+];
+const options = ['Green','Amber','Red'];
+const screens = [...document.querySelectorAll('.screen')];
+const steps = [...document.querySelectorAll('.step')];
+const byId = (id) => document.getElementById(id);
+let mode = 'published';
+let selected = false;
+const sampleValues = new Map();
+const customValues = new Map();
+const controls = [];
+for (const topic of ['Energy and electricity','Climate change','Biodiversity','Forestry','Circular economy']) {
+  const label = document.createElement('label');
+  const input = document.createElement('input');
+  input.type = 'checkbox';
+  input.value = topic;
+  label.append(input, ' ' + topic);
+  byId('topics').append(label);
+}
+function addOptions(select, labels) {
+  select.add(new Option('Choose a rating',''));
+  for (const label of labels) select.add(new Option(label,label));
+}
+for (const [index,[name,rating,reason]] of checks.entries()) {
+  const box = document.createElement('fieldset');
+  box.className = 'check';
+  const title = document.createElement('legend');
+  title.textContent = name;
+  const row = document.createElement('div');
+  row.className = 'row';
+  const select = document.createElement('select');
+  const input = document.createElement('input');
+  select.id = 'rating-' + index;
+  input.id = 'reason-' + index;
+  input.type = 'text';
+  addOptions(select, index === 3 ? [...options,'Not applicable'] : options);
+  for (const [control,text] of [[select,'Rating'],[input,'Reason']]) {
+    const group = document.createElement('div');
+    const label = document.createElement('label');
+    label.htmlFor = control.id;
+    label.textContent = text;
+    group.append(label, control);
+    row.append(group);
+    controls.push(control);
+  }
+  sampleValues.set(select.id, rating);
+  sampleValues.set(input.id, reason);
+  box.append(title,row);
+  byId('assessment').append(box);
+}
+for (const [index,[name,value]] of fields.entries()) {
+  const group = document.createElement('div');
+  group.className = 'field';
+  const label = document.createElement('label');
+  const control = document.createElement(index === 0 ? 'select' : 'textarea');
+  control.id = 'position-' + index;
+  label.htmlFor = control.id;
+  label.textContent = name;
+  if (index === 0) addOptions(control,['Green — Acceptable','Amber — Needs review','Red — Redline']);
+  controls.push(control);
+  sampleValues.set(control.id,value);
+  group.append(label,control);
+  byId('position').append(group);
+}
+function showRating(control) {
+  const rating = control.value.split(' ')[0].toLowerCase();
+  for (const color of ['green','amber','red']) control.classList.toggle(color, color === rating);
+}
+function loadValues(values) {
+  for (const control of controls) {
+    control.value = values.get(control.id) ?? '';
+    if (control.tagName === 'SELECT') showRating(control);
+  }
+}
+for (const control of controls.filter(control => control.tagName === 'SELECT')) {
+  control.addEventListener('change', () => showRating(control));
+}
+loadValues(sampleValues);
+function topicTags() {
+  return [...document.querySelectorAll('#topics input:checked')].map(input => input.value);
+}
+function switchMode(next) {
+  if (next === mode) return;
+  const previous = mode === 'published' ? sampleValues : customValues;
+  for (const control of controls) previous.set(control.id,control.value);
+  mode = next;
+  const published = mode === 'published';
+  loadValues(published ? sampleValues : customValues);
+  for (const name of ['published','paste']) {
+    byId(name).hidden = name !== mode;
+    byId(name + '-tab').classList.toggle('active', name === mode);
+    byId(name + '-tab').setAttribute('aria-pressed', String(name === mode));
+  }
+  byId('context').hidden = !published || !selected;
+  byId('check-intro').textContent = published ? 'Illustrative ratings are filled in for the CPTPP example. Edit any rating or reason.' : 'Give a rating and a short reason for each check.';
+  byId('navigation-error').textContent = '';
+}
+function writeSummary() {
+  const published = mode === 'published';
+  const lines = [
+    'Draft for review',
+    published ? 'CPTPP Article 20.15(2) — Transition to a Low Emissions and Resilient Economy' : 'Illustrative proposal — ' + byId('proposal').value.trim(),
+    published ? 'Treaty excerpt — Parties shall cooperate to address matters of joint or common interest.' : '',
+    'Topics — ' + (published ? 'Energy and electricity, Climate change' : topicTags().join(', ')),
+    published ? 'Treaty source — https://www.dfat.gov.au/sites/default/files/20-environment.pdf#page=13' : '',
+    '',
+    ...checks.map(([name], i) => name + ' — ' + byId('rating-' + i).value + '. ' + byId('reason-' + i).value),
+    '',
+    ...fields.flatMap(([name], i) => {
+      const value = byId('position-' + i).value.trim();
+      return value ? [name + ' — ' + value] : [];
+    }),
+    ...(published ? ['', 'Domestic references — Act 861, ss. 5–9. Act 725, s. 3. NETR, Exhibit 4.1.'] : [])
+  ];
+  byId('summary').value = lines.join('\n');
+}
+function showStep(index) {
+  if (index > 0 && (mode === 'published' ? !selected : !byId('proposal').value.trim() || !topicTags().length)) {
+    byId('navigation-error').textContent = mode === 'published' ? 'Select the published example to continue.' : 'Enter the proposal wording and select at least one topic.';
+    return;
+  }
+  if (index > 1) {
+    const missing = controls.slice(0,10).find(control => !control.value.trim());
+    if (missing) {
+      showStep(1);
+      byId('check-error').textContent = 'Give each check a rating and a reason before continuing.';
+      missing.focus();
+      return;
+    }
+  }
+  if (index === 3) {
+    const required = ['position-0', 'position-1', 'position-3'].map(byId);
+    const missing = required.find(control => !control.value.trim());
+    if (missing) {
+      showStep(2);
+      byId('position-error').textContent = 'Select a disposition and enter a proposed response and lead reviewer.';
+      missing.focus();
+      return;
+    }
+  }
+  screens.forEach((screen, i) => { screen.hidden = i !== index; });
+  steps.forEach((step,i) => {
+    if (i === index) step.setAttribute('aria-current','step');
+    else step.removeAttribute('aria-current');
+  });
+  byId('navigation-error').textContent = '';
+  byId('check-error').textContent = '';
+  byId('position-error').textContent = '';
+  byId('copy-status').textContent = '';
+  if (index === 3) writeSummary();
+  screens[index].querySelector('h2').focus();
+}
+byId('published-tab').onclick = () => switchMode('published');
+byId('paste-tab').onclick = () => switchMode('paste');
+byId('example').onclick = () => {
+  selected = true;
+  byId('example').setAttribute('aria-pressed','true');
+  byId('clause-details').hidden = false;
+  byId('context').hidden = false;
+  byId('navigation-error').textContent = '';
+};
+for (const button of document.querySelectorAll('[data-step],[data-next]')) {
+  button.onclick = () => showStep(Number(button.dataset.step ?? button.dataset.next));
+}
+byId('copy').onclick = async () => {
+  const summary = byId('summary');
+  try {
+    await navigator.clipboard.writeText(summary.value);
+    byId('copy-status').textContent = 'Summary copied.';
+  } catch {
+    summary.focus();
+    summary.select();
+    byId('copy-status').textContent = 'Text selected. Press Ctrl+C or Command+C.';
+  }
+};
+</script>
+</body></html>
