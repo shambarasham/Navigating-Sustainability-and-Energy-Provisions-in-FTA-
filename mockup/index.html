@@ -237,6 +237,9 @@ main {
   background: var(--teal);
   box-shadow: inset 0 0 0 3px white;
 }
+.pick + .pick {
+  margin-top: 8px;
+}
 .detail {
   margin-top: 15px;
   border-top: 1px solid var(--line);
@@ -439,10 +442,19 @@ select.red {
 <section class="screen" aria-labelledby="screen1">
 <header><h2 id="screen1" tabindex="-1">Choose a clause</h2><p class="sub">Select a published example or paste an illustrative proposal.</p></header>
 <div class="tabs"><button class="btn active" id="published-tab" aria-pressed="true">Clause bank</button><button class="btn" id="paste-tab" aria-pressed="false">Paste a proposal</button></div>
-<div id="published"><button class="pick" id="example" aria-pressed="false"><span><strong>CPTPP · Article 20.15(2)</strong><span class="micro">Environment chapter</span></span><span class="dot" aria-hidden="true"></span></button>
+<div id="published"><button class="pick" id="example" data-example="energy" aria-pressed="false"><span><strong>CPTPP · Article 20.15(2)</strong><span class="micro">Environment chapter</span></span><span class="dot" aria-hidden="true"></span></button>
+<button class="pick" id="forestry-example" data-example="forestry" aria-pressed="false"><span><strong>CPTPP · Article 20.17(3)(a)</strong><span class="micro">Forestry · Illegal logging and timber trade</span></span><span class="dot" aria-hidden="true"></span></button>
 <div class="detail" id="clause-details" hidden><h3>Transition to a Low Emissions and Resilient Economy</h3><div class="tags"><span class="tag">Energy and electricity</span><span class="tag">Climate change</span></div>
 <p class="micro">Treaty excerpt</p><blockquote>Parties shall cooperate to address matters of joint or common interest.</blockquote>
-<p>Areas of cooperation include energy efficiency, low-emissions technologies and renewable energy.</p><p class="field"><a href="https://www.dfat.gov.au/sites/default/files/20-environment.pdf#page=13" target="_blank" rel="noopener">Read the full paragraph in the official treaty PDF</a></p></div></div>
+<p>Areas of cooperation include energy efficiency, low-emissions technologies and renewable energy.</p><p class="field"><a href="https://www.dfat.gov.au/sites/default/files/20-environment.pdf#page=13" target="_blank" rel="noopener">Read the full paragraph in the official treaty PDF</a></p></div>
+<div class="detail" id="forestry-details" hidden>
+  <h3>Conservation and Trade</h3>
+  <div class="tags"><span class="tag">Forestry</span><span class="tag">Biodiversity</span></div>
+  <p class="micro">Treaty excerpt</p>
+  <blockquote>including combating illegal logging and associated illegal trade, and promoting the legal trade in associated products</blockquote>
+  <p>Parties are to exchange information and experiences on issues of mutual interest, including illegal logging and related trade.</p>
+  <p class="field"><a href="https://www.dfat.gov.au/sites/default/files/20-environment.pdf#page=19" target="_blank" rel="noopener">Read the full paragraph in the official treaty PDF</a></p>
+</div></div>
 <div id="paste" hidden><label for="proposal">Illustrative clause wording</label><textarea id="proposal" placeholder="Paste an illustrative proposal"></textarea><fieldset class="field check"><legend>Topics</legend><div class="choices" id="topics"></div></fieldset></div>
 <div class="actions"><button class="btn primary" data-next="1">Continue to assessment</button></div>
 </section>
@@ -466,7 +478,7 @@ select.red {
 <p class="alert" id="navigation-error" role="status"></p>
 </div>
 <aside aria-label="Clause context" id="context" hidden>
-<div class="box"><h3>Illustrative assessment</h3>
+<div id="energy-context" hidden><div class="box"><h3>Illustrative assessment</h3>
 <div class="finding"><span class="pill green">PETRA · Acceptable</span><p class="micro">Applies to energy and electricity elements.</p></div>
 <div class="finding"><span class="pill amber">Full clause · Needs review</span><p class="micro">Seek input from the ministries responsible for other topics. MITI coordinates the position.</p></div></div>
 <div class="box"><h3>Domestic references</h3>
@@ -475,6 +487,22 @@ select.red {
 <li><a href="https://lom.agc.gov.my/ilims/upload/portal/akta/outputaktap/3242662_BI/Act%20725%20%28Online%202026%29.pdf" target="_blank" rel="noopener">Renewable Energy Act 2011</a><span class="micro">Section 3 · Feed-in tariff system</span></li>
 <li><a href="https://ekonomi.gov.my/sites/default/files/2023-09/National%20Energy%20Transition%20Roadmap_0.pdf#page=22" target="_blank" rel="noopener">National Energy Transition Roadmap</a><span class="micro">Exhibit 4.1 · Energy efficiency and renewables</span></li>
 </ul><p class="foot">Links open official public PDFs.</p></div>
+</div>
+<div id="forestry-context" hidden>
+  <div class="box"><h3>Illustrative assessment</h3>
+    <div class="finding"><span class="pill amber">Forestry · Needs review</span>
+      <p class="micro">Existing measures support cooperation. Confirm which authorities can share information and through which channels.</p>
+    </div>
+  </div>
+  <div class="box"><h3>Domestic references</h3>
+    <ul class="refs">
+      <li><a href="https://lom.agc.gov.my/ilims/upload/portal/akta/outputaktap/2849977_BI/Act%20313%20%28Online%202025%29.pdf#page=24" target="_blank" rel="noopener">National Forestry Act 1984</a><span class="micro">Sections 1(2) and 15 · State adoption and lawful authority to take forest produce</span></li>
+      <li><a href="https://www.nres.gov.my/ms-my/pustakamedia/Penerbitan/Malaysia%20Policy%20on%20Forestry%20%28Ver%202.0%29.pdf#page=11" target="_blank" rel="noopener">Malaysia Policy on Forestry</a><span class="micro">Page 4 · Forestry frameworks in Peninsular Malaysia, Sabah and Sarawak</span></li>
+      <li><a href="https://www.mtib.gov.my/en/download/category/0.html?download=400#page=1" target="_blank" rel="noopener">Peninsular Malaysia MyTLAS guidelines</a><span class="micro">Section 1 · Voluntary timber legality certification for exporters</span></li>
+    </ul>
+    <p class="foot">Links open official public PDFs.</p>
+  </div>
+</div>
 </aside></div>
 </main>
 <script>
@@ -498,8 +526,43 @@ const screens = [...document.querySelectorAll('.screen')];
 const steps = [...document.querySelectorAll('.step')];
 const byId = (id) => document.getElementById(id);
 let mode = 'published';
-let selected = false;
-const sampleValues = new Map();
+let selected = null;
+const cases = {
+  energy: {
+    heading: 'CPTPP Article 20.15(2) — Transition to a Low Emissions and Resilient Economy',
+    excerpt: 'Parties shall cooperate to address matters of joint or common interest.',
+    tags: 'Energy and electricity, Climate change',
+    page: 13,
+    references: 'Act 861, ss. 5–9. Act 725, s. 3. NETR, Exhibit 4.1.',
+    values: new Map()
+  },
+  forestry: {
+    heading: 'CPTPP Article 20.17(3)(a) — Conservation and Trade',
+    excerpt: 'including combating illegal logging and associated illegal trade, and promoting the legal trade in associated products',
+    tags: 'Forestry, Biodiversity',
+    page: 19,
+    references: 'National Forestry Act 1984, ss. 1(2) and 15. Malaysia Policy on Forestry, p. 4. Peninsular Malaysia MyTLAS guidelines, s. 1.',
+    values: new Map(Object.entries({
+      'rating-0': 'Green',
+      'reason-0': 'The wording comes from an existing CPTPP obligation on information exchange.',
+      'rating-1': 'Green',
+      'reason-1': 'The subparagraph calls for exchange on issues of mutual interest. It does not prescribe a new forestry law or national certification system.',
+      'rating-2': 'Amber',
+      'reason-2': 'Domestic measures support cooperation. Confirm which federal and state bodies can share information and through which channels.',
+      'rating-3': 'Not applicable',
+      'reason-3': 'No direct energy supply, grid reliability or energy transition issue was identified in this subparagraph.',
+      'rating-4': 'Green',
+      'reason-4': 'Cooperation supports legal timber trade. The wording does not prescribe a new certification requirement for exporters.',
+      'position-0': 'Amber — Needs review',
+      'position-1': 'Support information exchange in principle. Confirm the implementation arrangements with federal and state forestry and timber-trade authorities.',
+      'position-2': 'Agree what information can be shared, who can share it and how sensitive enforcement information will be handled.',
+      'position-3': 'NRES with the relevant forestry authorities',
+      'position-4': 'Relevant state forestry authorities and timber-trade bodies, including MTIB where relevant. MITI coordinates the trade position.',
+      'position-5': 'Who is the designated contact and what information can be exchanged under existing procedures?'
+    }))
+  }
+};
+const exampleButtons = [...document.querySelectorAll('[data-example]')];
 const customValues = new Map();
 const controls = [];
 for (const topic of ['Energy and electricity','Climate change','Biodiversity','Forestry','Circular economy']) {
@@ -536,8 +599,8 @@ for (const [index,[name,rating,reason]] of checks.entries()) {
     row.append(group);
     controls.push(control);
   }
-  sampleValues.set(select.id, rating);
-  sampleValues.set(input.id, reason);
+  cases.energy.values.set(select.id, rating);
+  cases.energy.values.set(input.id, reason);
   box.append(title,row);
   byId('assessment').append(box);
 }
@@ -551,7 +614,7 @@ for (const [index,[name,value]] of fields.entries()) {
   label.textContent = name;
   if (index === 0) addOptions(control,['Green — Acceptable','Amber — Needs review','Red — Redline']);
   controls.push(control);
-  sampleValues.set(control.id,value);
+  cases.energy.values.set(control.id,value);
   group.append(label,control);
   byId('position').append(group);
 }
@@ -568,17 +631,21 @@ function loadValues(values) {
 for (const control of controls.filter(control => control.tagName === 'SELECT')) {
   control.addEventListener('change', () => showRating(control));
 }
-loadValues(sampleValues);
+function activeValues() {
+  return mode === 'published' && selected ? cases[selected].values : customValues;
+}
+function saveValues(values) {
+  for (const control of controls) values.set(control.id, control.value);
+}
 function topicTags() {
   return [...document.querySelectorAll('#topics input:checked')].map(input => input.value);
 }
 function switchMode(next) {
   if (next === mode) return;
-  const previous = mode === 'published' ? sampleValues : customValues;
-  for (const control of controls) previous.set(control.id,control.value);
+  if (mode === 'paste' || selected) saveValues(activeValues());
   mode = next;
   const published = mode === 'published';
-  loadValues(published ? sampleValues : customValues);
+  loadValues(activeValues());
   for (const name of ['published','paste']) {
     byId(name).hidden = name !== mode;
     byId(name + '-tab').classList.toggle('active', name === mode);
@@ -589,13 +656,13 @@ function switchMode(next) {
   byId('navigation-error').textContent = '';
 }
 function writeSummary() {
-  const published = mode === 'published';
+  const example = mode === 'published' ? cases[selected] : null;
   const lines = [
     'Draft for review',
-    published ? 'CPTPP Article 20.15(2) — Transition to a Low Emissions and Resilient Economy' : 'Illustrative proposal — ' + byId('proposal').value.trim(),
-    published ? 'Treaty excerpt — Parties shall cooperate to address matters of joint or common interest.' : '',
-    'Topics — ' + (published ? 'Energy and electricity, Climate change' : topicTags().join(', ')),
-    published ? 'Treaty source — https://www.dfat.gov.au/sites/default/files/20-environment.pdf#page=13' : '',
+    example ? example.heading : 'Illustrative proposal — ' + byId('proposal').value.trim(),
+    ...(example ? ['Treaty excerpt — ' + example.excerpt] : []),
+    'Topics — ' + (example ? example.tags : topicTags().join(', ')),
+    ...(example ? ['Treaty source — https://www.dfat.gov.au/sites/default/files/20-environment.pdf#page=' + example.page] : []),
     '',
     ...checks.map(([name], i) => name + ' — ' + byId('rating-' + i).value + '. ' + byId('reason-' + i).value),
     '',
@@ -603,13 +670,13 @@ function writeSummary() {
       const value = byId('position-' + i).value.trim();
       return value ? [name + ' — ' + value] : [];
     }),
-    ...(published ? ['', 'Domestic references — Act 861, ss. 5–9. Act 725, s. 3. NETR, Exhibit 4.1.'] : [])
+    ...(example ? ['', 'Domestic references — ' + example.references] : [])
   ];
   byId('summary').value = lines.join('\n');
 }
 function showStep(index) {
   if (index > 0 && (mode === 'published' ? !selected : !byId('proposal').value.trim() || !topicTags().length)) {
-    byId('navigation-error').textContent = mode === 'published' ? 'Select the published example to continue.' : 'Enter the proposal wording and select at least one topic.';
+    byId('navigation-error').textContent = mode === 'published' ? 'Select a published example to continue.' : 'Enter the proposal wording and select at least one topic.';
     return;
   }
   if (index > 1) {
@@ -645,13 +712,22 @@ function showStep(index) {
 }
 byId('published-tab').onclick = () => switchMode('published');
 byId('paste-tab').onclick = () => switchMode('paste');
-byId('example').onclick = () => {
-  selected = true;
-  byId('example').setAttribute('aria-pressed','true');
-  byId('clause-details').hidden = false;
-  byId('context').hidden = false;
-  byId('navigation-error').textContent = '';
-};
+for (const button of exampleButtons) {
+  button.onclick = () => {
+    if (selected) saveValues(activeValues());
+    selected = button.dataset.example;
+    loadValues(activeValues());
+    for (const option of exampleButtons) {
+      option.setAttribute('aria-pressed', String(option === button));
+    }
+    byId('clause-details').hidden = selected !== 'energy';
+    byId('forestry-details').hidden = selected !== 'forestry';
+    byId('energy-context').hidden = selected !== 'energy';
+    byId('forestry-context').hidden = selected !== 'forestry';
+    byId('context').hidden = false;
+    byId('navigation-error').textContent = '';
+  };
+}
 for (const button of document.querySelectorAll('[data-step],[data-next]')) {
   button.onclick = () => showStep(Number(button.dataset.step ?? button.dataset.next));
 }
