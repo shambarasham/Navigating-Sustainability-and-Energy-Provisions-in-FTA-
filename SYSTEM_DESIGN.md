@@ -1,8 +1,17 @@
 # System design
 
-**Sustainability and Energy FTA Negotiating Toolkit · MVP draft**
+**Sustainability and Energy FTA Negotiating Toolkit · Approved MVP design**
 
 This design turns the approved four-screen prototype into a build plan. It uses the [capstone brief](https://github.com/shambarasham/Navigating-Sustainability-and-Energy-Provisions-in-FTA-/blob/docs/mvp-brief/BRIEF.md), [architecture](./architecture.md) and [live mock-up](https://ftatoolkit1.vercel.app/) as its baseline.
+
+## Design decision
+
+**Approach B is the MVP baseline.** Build a static Next.js and TypeScript application with the approved four-screen flow, one active browser-only assessment, curated clause and reference data in GitHub, and approved public PDFs in Vercel Blob. Deploy the MVP to a separate Vercel project.
+
+| Deferred approach | When to revisit |
+| --- | --- |
+| **A. Extend the HTML mock-up** | Revisit if a separate demonstration needs additional examples or a different presentation flow. |
+| **C. Add accounts and shared drafts** | Revisit if the pilot establishes a need for saved assessments or in-tool ministry hand-offs. Confirm permissions, record ownership and retention before designing that version. |
 
 ## 1. Users and scope
 
@@ -81,9 +90,11 @@ Start with the verified prototype examples, **CPTPP Article 20.15(2)** for low-e
 | **3. Draft and copy** | The officer enters a response and reviewers, sees a draft matching the assessed clause and can copy it. Back navigation preserves the draft and refresh clears it. |
 | **4. Preview and pilot** | On Vercel Preview, test the homepage, energy case, forestry case and pasted proposal. Check official and Blob PDF links against their locators. Walk through a test case with a PETRA officer and a reviewer for another mandate. |
 
-For each ticket, verify the main path and a failure path, review changes on a branch, and run the applicable checks before merging. Automate schema validation, rating and reason rules, and summary formatting. Before production, confirm all five topics are covered, clipboard fallback works, and the summary is usable in a briefing note.
+Start with [Ticket 001 — Open a published clause](./docs/tickets/001-open-a-published-clause.md). It establishes the homepage and data contract with one verified example. Add the forestry example and reference workflow in follow-on tickets.
 
-**Open items for review**
+For each ticket, have a second reviewer check the scope and acceptance criteria before coding. Work on a branch, automate a working case and a failure case, and record the browser walkthrough on Vercel Preview. Have a different model review the diff and resolve or document its findings before merging. After production deployment, run a short smoke test. Before pilot acceptance, confirm all five topics are covered, clipboard fallback works, and the summary is usable in a briefing note.
+
+**Items to confirm before pilot acceptance**
 
 - Confirm the three or so additional published clauses and who signs off on their source wording and references.
 - Confirm which approved public PDF editions have been uploaded to Vercel Blob and record their actual URLs.
