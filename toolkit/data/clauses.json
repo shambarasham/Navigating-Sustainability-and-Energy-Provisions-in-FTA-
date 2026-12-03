@@ -8,7 +8,8 @@
     "wordingKind": "summary",
     "wording": "Defines terms used throughout the Environment Chapter.",
     "topics": [
-      "Environmental governance"
+      "Environmental governance",
+      "General provisions"
     ],
     "sourceUrl": "https://www.mfat.govt.nz/assets/Trade-agreements/TPP/Text-ENGLISH/20.-Environment-Chapter.pdf#page=1"
   },
@@ -21,7 +22,8 @@
     "wordingKind": "summary",
     "wording": "Sets environmental protection, sustainable development and cooperation objectives.",
     "topics": [
-      "Environmental governance"
+      "Environmental governance",
+      "General provisions"
     ],
     "sourceUrl": "https://www.mfat.govt.nz/assets/Trade-agreements/TPP/Text-ENGLISH/20.-Environment-Chapter.pdf#page=3"
   },
@@ -86,7 +88,8 @@
     "wordingKind": "summary",
     "wording": "Covers procedural safeguards and remedies under environmental laws.",
     "topics": [
-      "Environmental governance"
+      "Environmental governance",
+      "General provisions"
     ],
     "sourceUrl": "https://www.mfat.govt.nz/assets/Trade-agreements/TPP/Text-ENGLISH/20.-Environment-Chapter.pdf#page=7"
   },
@@ -179,7 +182,14 @@
     "topics": [
       "Biodiversity"
     ],
-    "sourceUrl": "https://www.mfat.govt.nz/assets/Trade-agreements/TPP/Text-ENGLISH/20.-Environment-Chapter.pdf#page=12"
+    "sourceUrl": "https://www.mfat.govt.nz/assets/Trade-agreements/TPP/Text-ENGLISH/20.-Environment-Chapter.pdf#page=12",
+    "provisions": [
+      {
+        "article": "20.14(2)",
+        "wording": "the Committee shall coordinate with the Committee on Sanitary and Phytosanitary Measures",
+        "sourceUrl": "https://www.mfat.govt.nz/assets/Trade-agreements/TPP/Text-ENGLISH/20.-Environment-Chapter.pdf#page=13"
+      }
+    ]
   },
   {
     "id": "cptpp-20-15",
@@ -258,9 +268,17 @@
     "wordingKind": "summary",
     "wording": "Establishes the Environment Committee and provides for contact points.",
     "topics": [
-      "Implementation and disputes"
+      "Implementation and disputes",
+      "General provisions"
     ],
-    "sourceUrl": "https://www.mfat.govt.nz/assets/Trade-agreements/TPP/Text-ENGLISH/20.-Environment-Chapter.pdf#page=21"
+    "sourceUrl": "https://www.mfat.govt.nz/assets/Trade-agreements/TPP/Text-ENGLISH/20.-Environment-Chapter.pdf#page=21",
+    "provisions": [
+      {
+        "article": "20.19(1)",
+        "wording": "Each Party shall designate and notify a contact point",
+        "sourceUrl": "https://www.mfat.govt.nz/assets/Trade-agreements/TPP/Text-ENGLISH/20.-Environment-Chapter.pdf#page=21"
+      }
+    ]
   },
   {
     "id": "cptpp-20-20",
@@ -271,7 +289,8 @@
     "wordingKind": "summary",
     "wording": "Sets the initial process for consultations between parties.",
     "topics": [
-      "Implementation and disputes"
+      "Implementation and disputes",
+      "General provisions"
     ],
     "sourceUrl": "https://www.mfat.govt.nz/assets/Trade-agreements/TPP/Text-ENGLISH/20.-Environment-Chapter.pdf#page=22"
   },
@@ -284,7 +303,8 @@
     "wordingKind": "summary",
     "wording": "Allows unresolved matters to move to senior representatives.",
     "topics": [
-      "Implementation and disputes"
+      "Implementation and disputes",
+      "General provisions"
     ],
     "sourceUrl": "https://www.mfat.govt.nz/assets/Trade-agreements/TPP/Text-ENGLISH/20.-Environment-Chapter.pdf#page=23"
   },
@@ -297,7 +317,8 @@
     "wordingKind": "summary",
     "wording": "Allows unresolved matters to move to ministers.",
     "topics": [
-      "Implementation and disputes"
+      "Implementation and disputes",
+      "General provisions"
     ],
     "sourceUrl": "https://www.mfat.govt.nz/assets/Trade-agreements/TPP/Text-ENGLISH/20.-Environment-Chapter.pdf#page=23"
   },
@@ -310,7 +331,8 @@
     "wordingKind": "summary",
     "wording": "Sets when certain matters can proceed to dispute settlement.",
     "topics": [
-      "Implementation and disputes"
+      "Implementation and disputes",
+      "General provisions"
     ],
     "sourceUrl": "https://www.mfat.govt.nz/assets/Trade-agreements/TPP/Text-ENGLISH/20.-Environment-Chapter.pdf#page=23"
   },
@@ -323,7 +345,8 @@
     "wordingKind": "summary",
     "wording": "Sets the chapter’s trade and sustainable development objectives.",
     "topics": [
-      "Environmental governance"
+      "Environmental governance",
+      "General provisions"
     ],
     "sourceUrl": "https://fta.miti.gov.my/miti-fta/resources/MEEPA/MEEPA_-_Main_Agreement.pdf#page=72"
   },
@@ -337,7 +360,8 @@
     "wording": "Defines the chapter’s scope for labour and environmental measures.",
     "topics": [
       "Environmental governance",
-      "Labour and inclusion"
+      "Labour and inclusion",
+      "General provisions"
     ],
     "sourceUrl": "https://fta.miti.gov.my/miti-fta/resources/MEEPA/MEEPA_-_Main_Agreement.pdf#page=72"
   },
@@ -461,7 +485,14 @@
     "topics": [
       "Climate change"
     ],
-    "sourceUrl": "https://fta.miti.gov.my/miti-fta/resources/MEEPA/MEEPA_-_Main_Agreement.pdf#page=76"
+    "sourceUrl": "https://fta.miti.gov.my/miti-fta/resources/MEEPA/MEEPA_-_Main_Agreement.pdf#page=76",
+    "provisions": [
+      {
+        "article": "12.10(2)(c)",
+        "wording": "cooperate bilaterally, regionally and in international fora as appropriate on trade-related climate change matters.",
+        "sourceUrl": "https://fta.miti.gov.my/miti-fta/resources/MEEPA/MEEPA_-_Main_Agreement.pdf#page=76"
+      }
+    ]
   },
   {
     "id": "meepa-12-11",
@@ -525,7 +556,8 @@
     "wording": "Sets implementation arrangements, oversight and stakeholder participation.",
     "topics": [
       "Implementation and disputes",
-      "Public participation"
+      "Public participation",
+      "General provisions"
     ],
     "sourceUrl": "https://fta.miti.gov.my/miti-fta/resources/MEEPA/MEEPA_-_Main_Agreement.pdf#page=78"
   },
@@ -538,7 +570,8 @@
     "wordingKind": "summary",
     "wording": "Sets procedures for consultations on matters under the chapter.",
     "topics": [
-      "Implementation and disputes"
+      "Implementation and disputes",
+      "General provisions"
     ],
     "sourceUrl": "https://fta.miti.gov.my/miti-fta/resources/MEEPA/MEEPA_-_Main_Agreement.pdf#page=79"
   },
@@ -551,7 +584,8 @@
     "wordingKind": "summary",
     "wording": "Sets procedures for expert panels when specified conditions arise.",
     "topics": [
-      "Implementation and disputes"
+      "Implementation and disputes",
+      "General provisions"
     ],
     "sourceUrl": "https://fta.miti.gov.my/miti-fta/resources/MEEPA/MEEPA_-_Main_Agreement.pdf#page=80"
   },
@@ -564,7 +598,8 @@
     "wordingKind": "summary",
     "wording": "Provides for periodic Joint Committee review of progress.",
     "topics": [
-      "Implementation and disputes"
+      "Implementation and disputes",
+      "General provisions"
     ],
     "sourceUrl": "https://fta.miti.gov.my/miti-fta/resources/MEEPA/MEEPA_-_Main_Agreement.pdf#page=83"
   }

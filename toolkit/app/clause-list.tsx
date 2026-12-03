@@ -21,11 +21,13 @@ export default function ClauseList({
   const documentById = new Map(documents.map((document) => [document.id, document]));
   const [topic, setTopic] = useState("");
   const [agreement, setAgreement] = useState("");
+  const [excerptsOnly, setExcerptsOnly] = useState(false);
   const agreements = [...new Set(clauses.map((clause) => clause.agreement))];
   const availableTopics = [...new Set(clauses.flatMap((clause) => clause.topics))].sort();
   const matchesSelection = (clause: (typeof clauses)[number]) =>
     (!agreement || clause.agreement === agreement) &&
-    (!topic || clause.topics.includes(topic));
+    (!topic || clause.topics.includes(topic)) &&
+    (!excerptsOnly || Boolean(clause.provisions?.length));
   const matchingCount = clauses.filter(matchesSelection).length;
 
   return (
@@ -49,6 +51,11 @@ export default function ClauseList({
           <option value="">All topics</option>
           {availableTopics.map((item) => <option key={item}>{item}</option>)}
         </select>
+        <label className="excerpt-filter">
+          <input type="checkbox" checked={excerptsOnly}
+            onChange={(event) => setExcerptsOnly(event.target.checked)} />
+          With treaty excerpts
+        </label>
         <p role="status">{matchingCount} {matchingCount === 1 ? "article" : "articles"}</p>
       </div>
       {matchingCount === 0 && <p>No articles match these filters.</p>}
