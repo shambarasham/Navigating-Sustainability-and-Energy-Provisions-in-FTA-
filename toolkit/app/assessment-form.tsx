@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import type { FormEvent, RefObject } from "react";
 import type { AssessmentSource } from "./assessment-workflow";
-import { ReferenceLink } from "./reference-document";
+import { ReferenceLink, officialReferenceUrl } from "./reference-document";
 import PositionForm from "./position-form";
 import type { ReferenceDocument } from "./reference-document";
 
@@ -58,6 +58,34 @@ export default function AssessmentForm({
     setAttempted(false);
     setComplete(true);
   }
+
+  const evidenceReferences = evidenceIds.flatMap((id) => {
+    const document = documents.find((item) => item.id === id);
+    if (!document) return [];
+    const reference = source.references?.find((item) => item.referenceId === id);
+    return [{ document, reference }];
+  });
+
+  const assessmentText = [
+    source.title,
+    `Topics: ${source.topics.join(", ")}`,
+    ...(source.sourceUrl ? [`Official treaty source: ${source.sourceUrl}`] : []),
+    "",
+    source.wordingLabel,
+    source.wording,
+    "",
+    "Assessment",
+    ...checks.map(([name], index) => `${name}: ${results[index].rating} — ${results[index].reason.trim()}`),
+    ...(evidenceNote.trim() ? ["", "Evidence notes", evidenceNote.trim()] : []),
+    ...(evidenceReferences.length ? [
+      "", "Malaysian references",
+      ...evidenceReferences.map(({ document, reference }) => {
+        const locator = reference?.locator ? ` · ${reference.locator}` : "";
+        return `${document.title} (${document.publisher})${locator}
+${officialReferenceUrl(document, reference?.pdfPage)}`;
+      }),
+    ] : []),
+  ].join("\n");
 
   return (
     <section className="clause assessment" aria-labelledby="assessment-heading">
@@ -123,14 +151,11 @@ export default function AssessmentForm({
             }}>Add reference</button>
           </div>
           <ul className="reference-list assessment-evidence">
-            {evidenceIds.map((id) => {
-              const document = documents.find((item) => item.id === id);
-              if (!document) return null;
-              const reference = source.references?.find((item) => item.referenceId === id);
-              return <ReferenceLink key={id} document={document} locator={reference?.locator}
+            {evidenceReferences.map(({ document, reference }) => {
+              return <ReferenceLink key={document.id} document={document} locator={reference?.locator}
                 pdfPage={reference?.pdfPage}>
                 <button type="button" aria-label={`Remove ${document.title}`} onClick={() => {
-                  setEvidenceIds((previous) => previous.filter((item) => item !== id));
+                  setEvidenceIds((previous) => previous.filter((item) => item !== document.id));
                   onEdit();
                 }}>Remove</button>
               </ReferenceLink>;
@@ -147,7 +172,7 @@ export default function AssessmentForm({
           {complete ? "Assessment ready." : attempted ? "Complete the highlighted ratings and reasons." : ""}
         </p>
       </form>
-      <PositionForm visible={complete && drafting} sourceTitle={source.title} onEdit={onEdit}
+      <PositionForm visible={complete && drafting} sourceTitle={source.title} assessmentText={assessmentText} onEdit={onEdit}
         onBack={() => {
           setDrafting(false);
           heading.current?.focus();

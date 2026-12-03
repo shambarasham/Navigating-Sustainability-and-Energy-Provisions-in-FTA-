@@ -216,3 +216,11 @@ a span { font-weight: 400; }
 .position-field label span { color: var(--muted); font-weight: 400; }
 .position-field input { width: min(100%, 32rem); }
 .position-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+
+.assessment .briefing-preview {
+  margin-top: .4rem;
+  background: #f4f7f7;
+  font-family: ui-monospace, monospace;
+  font-size: .95rem;
+}
+.briefing-actions { margin-top: .8rem; }
