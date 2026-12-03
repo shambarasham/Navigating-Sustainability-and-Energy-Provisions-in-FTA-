@@ -1,0 +1,478 @@
+[
+  {
+    "id": "petra-neeap-2035",
+    "title": "National Energy Efficiency Action Plan (NEEAP) 2.0, 2026–2035",
+    "publisher": "PETRA",
+    "kind": "Action plan",
+    "officialUrl": "https://www.petra.gov.my/uploads/content-downloads/file_20260806091628.pdf"
+  },
+  {
+    "id": "petra-act-861-ms",
+    "title": "Akta 861 - Akta Kecekapan dan Konservasi Tenaga 2024",
+    "publisher": "PETRA",
+    "kind": "Act",
+    "officialUrl": "https://www.petra.gov.my/uploads/content-downloads/file_20250908083720.pdf"
+  },
+  {
+    "id": "petra-act-861-en",
+    "title": "Act 861 - Energy Efficiency and Conservation Act 2024",
+    "publisher": "PETRA",
+    "kind": "Act",
+    "officialUrl": "https://www.petra.gov.my/uploads/content-downloads/file_20250908083903.pdf"
+  },
+  {
+    "id": "petra-national-energy-policy",
+    "title": "Dasar Tenaga Negara 2022-2040",
+    "publisher": "PETRA",
+    "kind": "Policy",
+    "officialUrl": "https://www.petra.gov.my/uploads/content-downloads/file_20241014205854.pdf"
+  },
+  {
+    "id": "petra-act-447",
+    "title": "Akta Bekalan Elektrik 1990 (Akta 447)",
+    "publisher": "PETRA",
+    "kind": "Act",
+    "officialUrl": "https://www.petra.gov.my/uploads/content-downloads/file_20241014205938.pdf"
+  },
+  {
+    "id": "petra-act-610",
+    "title": "Akta Suruhanjaya Tenaga 2001 (Akta 610)",
+    "publisher": "PETRA",
+    "kind": "Act",
+    "officialUrl": "https://www.petra.gov.my/uploads/content-downloads/file_20241014210010.pdf"
+  },
+  {
+    "id": "petra-gas-supply-act",
+    "title": "Akta Bekalan Gas 1993",
+    "publisher": "PETRA",
+    "kind": "Act",
+    "officialUrl": "https://www.petra.gov.my/uploads/content-downloads/file_20241014210038.pdf"
+  },
+  {
+    "id": "petra-licensee-supply-regulations",
+    "title": "Peraturan – Peraturan Bekalan Pemegang Lesen 1990",
+    "publisher": "PETRA",
+    "kind": "Regulations",
+    "officialUrl": "https://www.petra.gov.my/uploads/content-downloads/file_20241014210641.pdf"
+  },
+  {
+    "id": "petra-electricity-regulations",
+    "title": "Peraturan - Peraturan Elektrik 1990",
+    "publisher": "PETRA",
+    "kind": "Regulations",
+    "officialUrl": "https://www.petra.gov.my/uploads/content-downloads/file_20241014210735.pdf"
+  },
+  {
+    "id": "petra-act-725",
+    "title": "Akta Tenaga Boleh Baharu 2011 [Akta 725]",
+    "publisher": "PETRA",
+    "kind": "Act",
+    "officialUrl": "https://www.petra.gov.my/uploads/content-downloads/file_20241014210856.pdf"
+  },
+  {
+    "id": "petra-neeap-2025",
+    "title": "Pelan Tindakan Kecekapan Tenaga Negara (2016-2025)",
+    "publisher": "PETRA",
+    "kind": "Action plan",
+    "officialUrl": "https://www.petra.gov.my/uploads/content-downloads/file_20241014211032.pdf"
+  },
+  {
+    "id": "petra-renewable-energy-policy",
+    "title": "Dasar Tenaga Boleh Baharu Negara (2010)",
+    "publisher": "PETRA",
+    "kind": "Policy",
+    "officialUrl": "https://www.petra.gov.my/uploads/content-downloads/file_20241014211343.pdf"
+  },
+  {
+    "id": "petra-act-726",
+    "title": "Akta Pihak Berkuasa Pembangunan Tenaga Lestari 2011 [Akta 726]",
+    "publisher": "PETRA",
+    "kind": "Act",
+    "officialUrl": "https://www.petra.gov.my/uploads/content-downloads/file_20241014211527.pdf"
+  },
+  {
+    "id": "petra-electricity-industry-fund",
+    "title": "Perintah Bekalan Elektrik (Kumpulan Wang Industri Elektrik) 2019",
+    "publisher": "PETRA",
+    "kind": "Order",
+    "officialUrl": "https://www.petra.gov.my/uploads/content-downloads/file_20241014211949.pdf"
+  },
+  {
+    "id": "nres-biodiversity-policy-en",
+    "title": "National Policy on Biological Diversity 2022–2030 (spread view)",
+    "publisher": "NRES",
+    "kind": "Policy",
+    "officialUrl": "https://www.nres.gov.my/ms-my/pustakamedia/Penerbitan/NPBD%202022-2030%20(Spread%20View).pdf"
+  },
+  {
+    "id": "nres-biodiversity-policy-ms",
+    "title": "Dasar Kepelbagaian Biologi Kebangsaan (DKBK) 2022-2030",
+    "publisher": "NRES",
+    "kind": "Policy",
+    "officialUrl": "https://www.nres.gov.my/ms-my/pustakamedia/Penerbitan/Dasar%20Kepelbagaian%20Biologi%20Kebangsaan%20(DKBK)%202022-2030.pdf"
+  },
+  {
+    "id": "nres-forestry-policy-v2",
+    "title": "Malaysia Policy on Forestry (Ver 2.0)",
+    "publisher": "NRES",
+    "kind": "Policy",
+    "officialUrl": "https://www.nres.gov.my/ms-my/pustakamedia/Penerbitan/Malaysia%20Policy%20on%20Forestry%20(Ver%202.0).pdf"
+  },
+  {
+    "id": "nres-forestry-policy-original",
+    "title": "Malaysia Policy on Forestry",
+    "publisher": "NRES",
+    "kind": "Policy",
+    "officialUrl": "https://www.nres.gov.my/ms-my/pustakamedia/Penerbitan/Malaysia%20Policy%20on%20Forestry.pdf"
+  },
+  {
+    "id": "nres-forestry-policy-v2-ms",
+    "title": "Dasar Perhutanan Malaysia (V2.0) BM",
+    "publisher": "NRES",
+    "kind": "Policy",
+    "officialUrl": "https://www.nres.gov.my/ms-my/pustakamedia/Penerbitan/Dasar%20Perhutanan%20Malaysia%20(V2.0)%20BM.pdf"
+  },
+  {
+    "id": "nres-social-forestry-plan",
+    "title": "Pelan Strategik Perhutanan Sosial 2021-2025",
+    "publisher": "NRES",
+    "kind": "Action plan",
+    "officialUrl": "https://www.nres.gov.my/ms-my/pustakamedia/Penerbitan/Pelan%20Strategik%20Perhutanan%20Sosial%202021-2025.pdf"
+  },
+  {
+    "id": "nres-forestry-policy-original-ms",
+    "title": "Dasar Perhutanan Malaysia",
+    "publisher": "NRES",
+    "kind": "Policy",
+    "officialUrl": "https://www.nres.gov.my/ms-my/pustakamedia/Penerbitan/Dasar%20Perhutanan%20Malaysia.pdf"
+  },
+  {
+    "id": "nres-wildlife-sop",
+    "title": "SOP PKP PENGURUSAN HIDUPAN LIAR DAN KAWASAN PERLINDUNGAN",
+    "publisher": "NRES",
+    "kind": "SOP",
+    "officialUrl": "https://www.nres.gov.my/ms-my/pustakamedia/Penerbitan/SOP%20PKP%20PENGURUSAN%20HIDUPAN%20LIAR%20DAN%20KAWASAN%20PERLINDUNGAN.pdf"
+  },
+  {
+    "id": "nres-forest-carbon-guidance",
+    "title": "National Guidance on Forest Carbon Market",
+    "publisher": "NRES",
+    "kind": "Guidance",
+    "officialUrl": "https://www.nres.gov.my/ms-my/pustakamedia/Penerbitan/National%20Guidance%20on%20Forest%20Carbon%20Market.pdf"
+  },
+  {
+    "id": "nres-forest-voluntary-carbon-guidance",
+    "title": "Panduan Pasaran Karbon Sukarela Sektor Hutan",
+    "publisher": "NRES",
+    "kind": "Guidance",
+    "officialUrl": "https://www.nres.gov.my/ms-my/pustakamedia/Penerbitan/Panduan%20Pasaran%20Karbon%20Sukarela%20Sektor%20Hutan.pdf"
+  },
+  {
+    "id": "nres-ecotourism-sop",
+    "title": "KeTSA PPN Fasa 3 - SOP Ekopelancongan Sumber Asli Kemaskini 17 September 2021",
+    "publisher": "NRES",
+    "kind": "SOP",
+    "officialUrl": "https://www.nres.gov.my/ms-my/pustakamedia/Penerbitan/KeTSA%20PPN%20Fasa%203%20-%20SOP%20Ekopelancongan%20Sumber%20Asli%20Kemaskini%2017%20September%202021.pdf"
+  },
+  {
+    "id": "nres-forest-plantation-sop",
+    "title": "KeTSA PPN Fasa 2 - SOP Perladangan Hutan Dalam Hutan Simpanan Kekal (HSK) Kemaskini 17 September 2021",
+    "publisher": "NRES",
+    "kind": "SOP",
+    "officialUrl": "https://www.nres.gov.my/ms-my/pustakamedia/Penerbitan/KeTSA%20PPN%20Fasa%202%20-%20SOP%20Perladangan%20Hutan%20Dalam%20Hutan%20Simpanan%20Kekal%20(HSK)%20Kemaskini%2017%20September%202021.pdf"
+  },
+  {
+    "id": "nres-logging-sop",
+    "title": "KeTSA PPN Fasa 2 - SOP Pengusahasilan Hutan (Pembalakan) Kemaskini 17 September 2021",
+    "publisher": "NRES",
+    "kind": "SOP",
+    "officialUrl": "https://www.nres.gov.my/ms-my/pustakamedia/Penerbitan/KeTSA%20PPN%20Fasa%202%20-%20SOP%20Pengusahasilan%20Hutan%20(Pembalakan)%20Kemaskini%2017%20September%202021.pdf"
+  },
+  {
+    "id": "nres-forest-development-sop",
+    "title": "KeTSA PPN Fasa 2 - SOP Pembangunan Hutan Rolling Plan 1 (RP1) Kemaskini 17 September 2021",
+    "publisher": "NRES",
+    "kind": "SOP",
+    "officialUrl": "https://www.nres.gov.my/ms-my/pustakamedia/Penerbitan/KeTSA%20PPN%20Fasa%202%20-%20SOP%20Pembangunan%20Hutan%20Rolling%20Plan%201%20(RP1)%20Kemaskini%2017%20September%202021.pdf"
+  },
+  {
+    "id": "nres-non-timber-harvest-sop",
+    "title": "KeTSA PPN Fasa 2 - SOP Pengusahasilan Hutan (Hasil Hutan Bukan Kayu) Kemaskini 17 September 2021",
+    "publisher": "NRES",
+    "kind": "SOP",
+    "officialUrl": "https://www.nres.gov.my/ms-my/pustakamedia/Penerbitan/KeTSA%20PPN%20Fasa%202%20-%20SOP%20Pengusahasilan%20Hutan%20(Hasil%20Hutan%20Bukan%20Kayu)%20Kemaskini%2017%20September%202021.pdf"
+  },
+  {
+    "id": "nres-federal-land-roadmap",
+    "title": "HALA TUJU BAHARU PENGURUSAN TANAH PERSEKUTUAN 2021-2030 (HTPTP)",
+    "publisher": "NRES",
+    "kind": "Action plan",
+    "officialUrl": "https://www.nres.gov.my/ms-my/pustakamedia/Penerbitan/HALA%20TUJU%20BAHARU%20PENGURUSAN%20TANAH%20PERSEKUTUAN%202021-2030%20(HTPTP)%20.pdf"
+  },
+  {
+    "id": "nres-raw-rare-earth-export-guide",
+    "title": "GARIS PANDUAN PERTIMBANGAN PERMOHONANPENGEKSPORTAN UNSUR NADIR BUMI MENTAH BAGI TUJUAN PEMBANGUNAN RANTAIAN NILAI INDUSTRI DALAM NEGARA (I) PENYELIDIKAN DAN PEMBANGUNAN ATAU (II) PEMPROSESAN",
+    "publisher": "NRES",
+    "kind": "Guidance",
+    "officialUrl": "https://www.nres.gov.my/ms-my/pustakamedia/Penerbitan/GARIS%20PANDUAN%20PERTIMBANGAN%20PERMOHONANPENGEKSPORTAN%20UNSUR%20NADIR%20BUMI%20MENTAH%20BAGI%20TUJUAN%20PEMBANGUNAN%20RANTAIAN%20NILAI%20INDUSTRI%20DALAM%20NEGARA%20%20(I)%20PENYELIDIKAN%20DAN%20PEMBANGUNAN%20ATAU%20(II)%20PEMPROSESAN.pdf"
+  },
+  {
+    "id": "nres-rare-earth-business-model",
+    "title": "Business Model for the Development of Ion-Adsorption Clay Rare Earths Industry in Malaysia",
+    "publisher": "NRES",
+    "kind": "Report",
+    "officialUrl": "https://www.nres.gov.my/ms-my/pustakamedia/Penerbitan/Business%20Model%20for%20the%20Development%20of%20Ion-Adsorption%20Clay%20Rare%20Earths%20Industry%20in%20Malaysia.pdf"
+  },
+  {
+    "id": "nres-perak-rare-earth-mining-sop",
+    "title": "PROSEDUR OPERASI STANDARD (SOP) AKTIVITI PERLOMBONGAN UNSUR NADIR BUMI BUKAN RADIOAKTIF (NR-REE) DI NEGERI PERAK",
+    "publisher": "NRES",
+    "kind": "SOP",
+    "officialUrl": "https://www.nres.gov.my/ms-my/pustakamedia/Penerbitan/PROSEDUR%20OPERASI%20STANDARD%20(SOP)%20AKTIVITI%20PERLOMBONGAN%20UNSUR%20NADIR%20BUMI%20BUKAN%20RADIOAKTIF%20(NR-REE)%20DI%20NEGERI%20PERAK.pdf"
+  },
+  {
+    "id": "nres-mineral-transformation-framework",
+    "title": "Kerangka Pelan Transformasi Industri Mineral Negara 2021-2030",
+    "publisher": "NRES",
+    "kind": "Action plan",
+    "officialUrl": "https://www.nres.gov.my/ms-my/pustakamedia/Penerbitan/Kerangka%20Pelan%20Transformasi%20Industri%20Mineral%20Negara%202021-2030.pdf"
+  },
+  {
+    "id": "nres-mining-maintenance-sop",
+    "title": "SOP Penjagaan dan Penyelenggaraan Sektor Perlombongan dan Pengkuarian",
+    "publisher": "NRES",
+    "kind": "SOP",
+    "officialUrl": "https://www.nres.gov.my/ms-my/pustakamedia/Penerbitan/SOP%20Penjagaan%20dan%20Penyelenggaraan%20Sektor%20Perlombongan%20dan%20Pengkuarian.pdf"
+  },
+  {
+    "id": "nres-mining-july-2021-sop",
+    "title": "KeTSA PPN Fasa 2 - SOP Perlombongan dan Pengkuarian Kemaskini 8 Julai 2021",
+    "publisher": "NRES",
+    "kind": "SOP",
+    "officialUrl": "https://www.nres.gov.my/ms-my/pustakamedia/Penerbitan/KeTSA%20PPN%20Fasa%202%20-%20SOP%20Perlombongan%20dan%20Pengkuarian%20Kemaskini%208%20Julai%202021.pdf"
+  },
+  {
+    "id": "nres-mining-phase-1-sop",
+    "title": "KeTSA PPN Fasa 1 - SOP Perlombongan dan Pengkuarian Kemaskini 8 September 2021",
+    "publisher": "NRES",
+    "kind": "SOP",
+    "officialUrl": "https://www.nres.gov.my/ms-my/pustakamedia/Penerbitan/KeTSA%20PPN%20Fasa%201%20-%20SOP%20Perlombongan%20dan%20Pengkuarian%20Kemaskini%208%20September%202021.pdf"
+  },
+  {
+    "id": "nres-mining-phase-2-sop",
+    "title": "KeTSA PPN Fasa 2 - SOP Perlombongan dan Pengkuarian Kemaskini 8 September 2021",
+    "publisher": "NRES",
+    "kind": "SOP",
+    "officialUrl": "https://www.nres.gov.my/ms-my/pustakamedia/Penerbitan/KeTSA%20PPN%20Fasa%202%20-%20SOP%20Perlombongan%20dan%20Pengkuarian%20Kemaskini%208%20September%202021.pdf"
+  },
+  {
+    "id": "nres-mining-phase-3-sop",
+    "title": "KeTSA PPN Fasa 3 - SOP Perlombongan dan Pengkuarian Kemaskini 8 September 2021",
+    "publisher": "NRES",
+    "kind": "SOP",
+    "officialUrl": "https://www.nres.gov.my/ms-my/pustakamedia/Penerbitan/KeTSA%20PPN%20Fasa%203%20-%20SOP%20Perlombongan%20dan%20Pengkuarian%20Kemaskini%208%20September%202021.pdf"
+  },
+  {
+    "id": "nres-pahang-bauxite-sop",
+    "title": "Prosedur Operasi Standard (SOP) Aktiviti Perlombongan Dan Pengeksportan Bauksit Negeri Pahang",
+    "publisher": "NRES",
+    "kind": "SOP",
+    "officialUrl": "https://www.nres.gov.my/ms-my/pustakamedia/Penerbitan/Prosedur%20Operasi%20Standard%20(SOP)%20Aktiviti%20Perlombongan%20Dan%20Pengeksportan%20Bauksit%20Negeri%20Pahang.pdf"
+  },
+  {
+    "id": "nres-mineral-policy",
+    "title": "Dasar Mineral Negara 2",
+    "publisher": "NRES",
+    "kind": "Policy",
+    "officialUrl": "https://www.nres.gov.my/ms-my/pustakamedia/Penerbitan/Dasar%20Mineral%20Negara%202.pdf"
+  },
+  {
+    "id": "nres-icpt-2024",
+    "title": "Imbalance Cost Pass-Through (ICPT)” bagi tempoh 1 Januari 2024 hingga 30 Jun 2024",
+    "publisher": "NRES",
+    "kind": "Measure",
+    "officialUrl": "https://www.nres.gov.my/ms-my/pustakamedia/Penerbitan/Imbalance%20Cost%20Pass-Through%20(ICPT)%E2%80%9D%20bagi%20tempoh%201%20Januari%202024%20hingga%2030%20Jun%202024.pdf"
+  },
+  {
+    "id": "nres-generation-plan-2039",
+    "title": "Report on Peninsular Malaysia Generation Development Plan 2020 (2021-2039)",
+    "publisher": "NRES",
+    "kind": "Report",
+    "officialUrl": "https://www.nres.gov.my/ms-my/pustakamedia/Penerbitan/Report%20on%20Peninsular%20Malaysia%20Generation%20Development%20Plan%202020%20(2021-2039).pdf"
+  },
+  {
+    "id": "nres-green-office-guidelines",
+    "title": "APD KSU BIL 1 2023 GARIS PANDUAN PENGURUSAN PEJABAT LESTARI DAN GAYA HIDUP HIJAU",
+    "publisher": "NRES",
+    "kind": "Guidance",
+    "officialUrl": "https://www.nres.gov.my/ms-my/pustakamedia/Penerbitan/APD%20KSU%20BIL%201%202023%20GARIS%20PANDUAN%20PENGURUSAN%20PEJABAT%20LESTARI%20DAN%20GAYA%20HIDUP%20HIJAU.pdf"
+  },
+  {
+    "id": "nres-xev-battery-afterlife",
+    "title": "Guide on xEV Battery Afterlife Management",
+    "publisher": "NRES",
+    "kind": "Guidance",
+    "officialUrl": "https://www.nres.gov.my/ms-my/pustakamedia/Penerbitan/Guide%20on%20xEV%20Battery%20Afterlife%20Management.pdf"
+  },
+  {
+    "id": "nres-carbon-market-policy",
+    "title": "National Carbon Market Policy (DPKK)_NRES_2026",
+    "publisher": "NRES",
+    "kind": "Policy",
+    "officialUrl": "https://www.nres.gov.my/ms-my/pustakamedia/Penerbitan/National%20Carbon%20Market%20Policy%20(DPKK)_NRES_2026.pdf"
+  },
+  {
+    "id": "nres-malaysia-third-ndc",
+    "title": "Malaysia’s Third Iteration of the Nationally Determined Contribution",
+    "publisher": "NRES",
+    "kind": "Commitment",
+    "officialUrl": "https://www.nres.gov.my/ms-my/pustakamedia/Penerbitan/Malaysia%E2%80%99s%20Third%20Iteration%20of%20the%20Nationally%20Determined%20Contribution.pdf"
+  },
+  {
+    "id": "nres-malaysia-third-ndc-booklet",
+    "title": "(Booklet) Malaysia’s Third Iteration of the Nationally Determined Contribution",
+    "publisher": "NRES",
+    "kind": "Booklet",
+    "officialUrl": "https://www.nres.gov.my/ms-my/pustakamedia/Penerbitan/(Booklet)%20Malaysia%E2%80%99s%20Third%20Iteration%20of%20the%20Nationally%20Determined%20Contribution.pdf"
+  },
+  {
+    "id": "nres-biennial-transparency-report",
+    "title": "MALAYSIA FIRST BIENNIAL TRANSPARENCY REPORT (BTR1)",
+    "publisher": "NRES",
+    "kind": "Report",
+    "officialUrl": "https://www.nres.gov.my/ms-my/pustakamedia/Penerbitan/MALAYSIA%20FIRST%20BIENNIAL%20TRANSPARENCY%20REPORT%20(BTR1).pdf"
+  },
+  {
+    "id": "nres-ev-transition-guide",
+    "title": "Garis Panduan Peralihan ke EV",
+    "publisher": "NRES",
+    "kind": "Guidance",
+    "officialUrl": "https://www.nres.gov.my/ms-my/pustakamedia/Penerbitan/Garis%20Panduan%20Peralihan%20ke%20EV.pdf"
+  },
+  {
+    "id": "nres-climate-bill-consultation-ms",
+    "title": "Kertas Konsultasi Awam Rang Undang-Undang Perubahan Iklim (RUUPIN)",
+    "publisher": "NRES",
+    "kind": "Consultation",
+    "officialUrl": "https://www.nres.gov.my/ms-my/pustakamedia/Penerbitan/Kertas%20Konsultasi%20Awam%20Rang%20Undang-Undang%20Perubahan%20Iklim%20(RUUPIN).pdf"
+  },
+  {
+    "id": "nres-climate-bill-consultation-en",
+    "title": "NRES Consultation Paper Rang Undang Undang Perubahan Iklim (RUUPIN)",
+    "publisher": "NRES",
+    "kind": "Consultation",
+    "officialUrl": "https://www.nres.gov.my/ms-my/pustakamedia/Penerbitan/NRES%20Consultation%20Paper%20Rang%20Undang%20Undang%20Perubahan%20Iklim%20(RUUPIN).pdf"
+  },
+  {
+    "id": "nres-climate-policy-v2",
+    "title": "National Policy on Climate Change 2.0",
+    "publisher": "NRES",
+    "kind": "Policy",
+    "officialUrl": "https://www.nres.gov.my/ms-my/pustakamedia/Penerbitan/National%20Policy%20on%20Climate%20Change%202.0.pdf"
+  },
+  {
+    "id": "nres-low-carbon-cities-masterplan",
+    "title": "National Low Carbon Cities Masterplan",
+    "publisher": "NRES",
+    "kind": "Action plan",
+    "officialUrl": "https://www.nres.gov.my/ms-my/pustakamedia/Penerbitan/National%20Low%20Carbon%20Cities%20Masterplan.pdf"
+  },
+  {
+    "id": "nres-low-carbon-mobility",
+    "title": "Low Carbon Mobility Blueprint",
+    "publisher": "NRES",
+    "kind": "Action plan",
+    "officialUrl": "https://www.nres.gov.my/ms-my/pustakamedia/Penerbitan/Low%20Carbon%20Mobility%20Blueprint.pdf"
+  },
+  {
+    "id": "nres-green-procurement-guide",
+    "title": "Garis Panduan Perolehan Hijau Kerajaan 3.0",
+    "publisher": "NRES",
+    "kind": "Guidance",
+    "officialUrl": "https://www.nres.gov.my/ms-my/pustakamedia/Penerbitan/Garis%20Panduan%20Perolehan%20Hijau%20Kerajaan%203.0.pdf"
+  },
+  {
+    "id": "nres-low-carbon-cities-framework",
+    "title": "Low Carbon Cities Framework",
+    "publisher": "NRES",
+    "kind": "Guidance",
+    "officialUrl": "https://www.nres.gov.my/ms-my/pustakamedia/Penerbitan/Low%20Carbon%20Cities%20Framework.pdf"
+  },
+  {
+    "id": "nres-climate-policy-original",
+    "title": "Dasar Perubahan Iklim Negara",
+    "publisher": "NRES",
+    "kind": "Policy",
+    "officialUrl": "https://www.nres.gov.my/ms-my/pustakamedia/Penerbitan/Dasar%20Perubahan%20Iklim%20Negara.pdf"
+  },
+  {
+    "id": "nres-npoa-2025-2030",
+    "title": "Malaysia NPOA 2 2025-2030",
+    "publisher": "NRES",
+    "kind": "Action plan",
+    "officialUrl": "https://www.nres.gov.my/ms-my/pustakamedia/Penerbitan/Malaysia%20NPOA%202%202025-2030.pdf"
+  },
+  {
+    "id": "nres-asean-sustainability-guidance",
+    "title": "GARIS PANDUAN PELAKSANAAN INISIATIF ASEAN LESTARI (ASEAN 2025)",
+    "publisher": "NRES",
+    "kind": "Guidance",
+    "officialUrl": "https://www.nres.gov.my/ms-my/pustakamedia/Penerbitan/GARIS%20PANDUAN%20PELAKSANAAN%20INISIATIF%20ASEAN%20LESTARI%20(ASEAN%202025).pdf"
+  },
+  {
+    "id": "nres-green-ramadan-bazaar",
+    "title": "Panduan Amalan Hijau Bazar Ramadan",
+    "publisher": "NRES",
+    "kind": "Guidance",
+    "officialUrl": "https://www.nres.gov.my/ms-my/pustakamedia/Penerbitan/Panduan%20Amalan%20Hijau%20Bazar%20Ramadan.pdf"
+  },
+  {
+    "id": "nres-sustainable-open-house",
+    "title": "PANDUAN AMALAN HIJAU MAJLIS RUMAH TERBUKA LESTARI",
+    "publisher": "NRES",
+    "kind": "Guidance",
+    "officialUrl": "https://www.nres.gov.my/ms-my/pustakamedia/Penerbitan/PANDUAN%20AMALAN%20HIJAU%20MAJLIS%20RUMAH%20TERBUKA%20LESTARI.pdf"
+  },
+  {
+    "id": "nres-single-use-plastics-circular",
+    "title": "Surat Pekeliling Am Bil. 6 Tahun 2024_Strategi Pelaksanaan Menghindari Plastik Sekali Guna",
+    "publisher": "NRES",
+    "kind": "Circular",
+    "officialUrl": "https://www.nres.gov.my/ms-my/pustakamedia/Penerbitan/Surat%20Pekeliling%20Am%20Bil.%206%20Tahun%202024_Strategi%20Pelaksanaan%20Menghindari%20Plastik%20Sekali%20Guna.pdf"
+  },
+  {
+    "id": "nres-biosafety-qa",
+    "title": "Biosafety Q and A Kit",
+    "publisher": "NRES",
+    "kind": "Guidance",
+    "officialUrl": "https://www.nres.gov.my/ms-my/pustakamedia/Penerbitan/Biosafety%20Q%20and%20A%20Kit.pdf"
+  },
+  {
+    "id": "nres-biosafety-act-en",
+    "title": "Biosafety Act 2007",
+    "publisher": "NRES",
+    "kind": "Act",
+    "officialUrl": "https://www.nres.gov.my/ms-my/pustakamedia/Penerbitan/Biosafety%20Act%202007.pdf"
+  },
+  {
+    "id": "nres-biosafety-publication",
+    "title": "The Biosafety Act of Malaysia 2008",
+    "publisher": "NRES",
+    "kind": "Booklet",
+    "officialUrl": "https://www.nres.gov.my/ms-my/pustakamedia/Penerbitan/The%20Biosafety%20Act%20of%20Malaysia%202008.pdf"
+  },
+  {
+    "id": "nres-biosafety-act-ms",
+    "title": "AKTA 678 -AKTA BIOKESELAMATAN 2007",
+    "publisher": "NRES",
+    "kind": "Act",
+    "officialUrl": "https://www.nres.gov.my/ms-my/pustakamedia/Penerbitan/AKTA%20678%20-AKTA%20BIOKESELAMATAN%202007.pdf"
+  },
+  {
+    "id": "nres-water-resources-policy",
+    "title": "Dasar Sumber Air Negara",
+    "publisher": "NRES",
+    "kind": "Policy",
+    "officialUrl": "https://www.nres.gov.my/ms-my/pustakamedia/Penerbitan/Dasar%20Sumber%20Air%20Negara.pdf"
+  }
+]

@@ -1,0 +1,40 @@
+{
+  "cptpp-20-13": [
+    {"referenceId": "nres-biodiversity-policy-en", "locator": "Goals, Targets and Actions"},
+    {"referenceId": "nres-biosafety-act-en", "locator": "Part III · Approval for release and import", "pdfPage": 14}
+  ],
+  "cptpp-20-14": [
+    {"referenceId": "nres-biodiversity-policy-en", "locator": "Target 13 · Invasive alien species", "pdfPage": 38}
+  ],
+  "cptpp-20-15": [
+    {"referenceId": "petra-act-861-en", "locator": "Sections 5–9 · Energy management, reporting and audits", "pdfPage": 13},
+    {"referenceId": "petra-act-725", "locator": "Section 3 · Feed-in tariff system", "pdfPage": 10},
+    {"referenceId": "nres-climate-policy-v2", "locator": "Strategic Thrusts · Mitigation", "pdfPage": 59}
+  ],
+  "cptpp-20-17": [
+    {"referenceId": "nres-forestry-policy-v2", "locator": "Policy Implementation", "pdfPage": 14},
+    {"referenceId": "nres-biodiversity-policy-en", "locator": "Goals, Targets and Actions"}
+  ],
+  "cptpp-20-18": [
+    {"referenceId": "petra-act-725", "locator": "Section 3 · Feed-in tariff system", "pdfPage": 10},
+    {"referenceId": "nres-green-procurement-guide", "locator": "Government green procurement guidelines"}
+  ],
+  "meepa-12-7": [
+    {"referenceId": "petra-act-861-en", "locator": "Sections 5–9 · Energy management, reporting and audits", "pdfPage": 13},
+    {"referenceId": "petra-act-725", "locator": "Section 3 · Feed-in tariff system", "pdfPage": 10},
+    {"referenceId": "nres-green-procurement-guide", "locator": "Government green procurement guidelines"}
+  ],
+  "meepa-12-9": [
+    {"referenceId": "nres-forestry-policy-v2", "locator": "Policy Implementation", "pdfPage": 14},
+    {"referenceId": "nres-forest-carbon-guidance", "locator": "Forest carbon market guidance"}
+  ],
+  "meepa-12-10": [
+    {"referenceId": "nres-climate-policy-v2", "locator": "Strategic Thrusts · Mitigation", "pdfPage": 59},
+    {"referenceId": "nres-malaysia-third-ndc", "locator": "Malaysia’s third nationally determined contribution"},
+    {"referenceId": "nres-carbon-market-policy", "locator": "National carbon market policy"}
+  ],
+  "meepa-12-11": [
+    {"referenceId": "nres-biodiversity-policy-en", "locator": "Goals, Targets and Actions"},
+    {"referenceId": "nres-biosafety-act-en", "locator": "Part III · Approval for release and import", "pdfPage": 14}
+  ]
+}
