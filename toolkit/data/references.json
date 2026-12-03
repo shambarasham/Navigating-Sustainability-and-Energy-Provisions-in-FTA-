@@ -474,5 +474,54 @@
     "publisher": "NRES",
     "kind": "Policy",
     "officialUrl": "https://www.nres.gov.my/ms-my/pustakamedia/Penerbitan/Dasar%20Sumber%20Air%20Negara.pdf"
+  },
+  {
+    "id": "agc-forestry-act-313",
+    "title": "National Forestry Act 1984 (Act 313)",
+    "publisher": "Attorney General’s Chambers",
+    "kind": "Act",
+    "officialUrl": "https://lom.agc.gov.my/ilims/upload/portal/akta/outputaktap/2849977_BI/Act%20313%20%28Online%202025%29.pdf"
+  },
+  {
+    "id": "doe-eia-order-2015",
+    "title": "Environmental Quality (Prescribed Activities) (Environmental Impact Assessment) Order 2015",
+    "publisher": "Department of Environment",
+    "kind": "Order",
+    "officialUrl": "https://eswis.doe.gov.my/helpDocs/No.4%20-%202015/Perintah-Kualiti-Alam-Sekeliling-Aktiviti-Yang-Ditetapkan-Eia-2015_EN.pdf"
+  },
+  {
+    "id": "mmea-fisheries-act-317",
+    "title": "Fisheries Act 1985 (Act 317)",
+    "publisher": "Malaysian Maritime Enforcement Agency",
+    "kind": "Act",
+    "officialUrl": "https://www.mmea.gov.my/artikel/Akta/akta_perikanan_1985.pdf"
+  },
+  {
+    "id": "jtk-employment-act-265",
+    "title": "Employment Act 1955 (Act 265)",
+    "publisher": "Department of Labour Peninsular Malaysia",
+    "kind": "Act",
+    "officialUrl": "https://jtksm.mohr.gov.my/sites/default/files/2023-11/Akta%20Kerja%201955%20%28Akta%20265%29.pdf"
+  },
+  {
+    "id": "wildlife-trade-act-686",
+    "title": "International Trade in Endangered Species Act 2008 (Act 686)",
+    "publisher": "Department of Wildlife and National Parks",
+    "kind": "Act",
+    "officialUrl": "https://files.wildlife.gov.my/wildlife-wp-media/2026/02/24080430/Act-686_BI.pdf"
+  },
+  {
+    "id": "st-electricity-supply-act-447-en",
+    "title": "Electricity Supply Act 1990 (Act 447), English text",
+    "publisher": "Energy Commission",
+    "kind": "Act",
+    "officialUrl": "https://st.gov.my/sites/default/files/2026-02/Act-447---Electricity-Supply-Act-1990.pdf"
+  },
+  {
+    "id": "st-energy-commission-act-610-en",
+    "title": "Energy Commission Act 2001 (Act 610), English text",
+    "publisher": "Energy Commission",
+    "kind": "Act",
+    "officialUrl": "https://www.st.gov.my/contents/2020/AKTA/Act%20610%20-%20Energy%20Commission%20Act%202001.pdf"
   }
 ]

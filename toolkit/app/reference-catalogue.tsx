@@ -7,6 +7,7 @@ import type { ReferenceDocument } from "./reference-document";
 export default function ReferenceCatalogue({ documents }: { documents: ReferenceDocument[] }) {
   const [query, setQuery] = useState("");
   const [publisher, setPublisher] = useState("");
+  const publishers = [...new Set(documents.map((document) => document.publisher))];
   const search = query.trim().toLowerCase();
   const results = documents.filter((document) =>
     (!publisher || document.publisher === publisher) &&
@@ -28,9 +29,8 @@ export default function ReferenceCatalogue({ documents }: { documents: Reference
         <label htmlFor="reference-publisher">Listed by</label>
         <select id="reference-publisher" value={publisher}
           onChange={(event) => setPublisher(event.target.value)}>
-          <option value="">Both ministries</option>
-          <option value="PETRA">PETRA</option>
-          <option value="NRES">NRES</option>
+          <option value="">All publishers</option>
+          {publishers.map((item) => <option key={item}>{item}</option>)}
         </select>
         <p role="status">{results.length} {results.length === 1 ? "document" : "documents"}</p>
       </div>
