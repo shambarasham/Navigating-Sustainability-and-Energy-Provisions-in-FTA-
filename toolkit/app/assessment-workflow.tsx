@@ -38,7 +38,7 @@ export default function AssessmentWorkflow({
       heading.current?.focus();
       return;
     }
-    if (dirty.current && !window.confirm("Start a new assessment? This will clear the current ratings, reasons and evidence.")) {
+    if (dirty.current && !window.confirm("Start a new assessment? This will clear the current ratings, reasons, evidence and draft position.")) {
       return;
     }
 

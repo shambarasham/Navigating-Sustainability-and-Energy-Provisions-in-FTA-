@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import type { FormEvent, RefObject } from "react";
 import type { AssessmentSource } from "./assessment-workflow";
 import { ReferenceLink } from "./reference-document";
+import PositionForm from "./position-form";
 import type { ReferenceDocument } from "./reference-document";
 
 const checks = [
@@ -32,6 +33,7 @@ export default function AssessmentForm({
   const [nextReference, setNextReference] = useState("");
   const [attempted, setAttempted] = useState(false);
   const [complete, setComplete] = useState(false);
+  const [drafting, setDrafting] = useState(false);
 
   useEffect(() => { heading.current?.focus(); }, [heading, source]);
 
@@ -41,6 +43,7 @@ export default function AssessmentForm({
     ));
     onEdit();
     setComplete(false);
+    setDrafting(false);
   }
 
   function checkAssessment(event: FormEvent<HTMLFormElement>) {
@@ -134,12 +137,22 @@ export default function AssessmentForm({
             })}
           </ul>
         </fieldset>
-        <button className="proposal-button" type="submit">Check assessment</button>
+        <div className="position-actions">
+          <button className="proposal-button" type="submit">Check assessment</button>
+          {complete && !drafting && <button type="button" onClick={() => setDrafting(true)}>
+            Draft a position
+          </button>}
+        </div>
         <p role="status" className={attempted ? "proposal-error" : "assessment-status"}>
           {complete ? "Assessment ready." : attempted ? "Complete the highlighted ratings and reasons." : ""}
         </p>
       </form>
-      <p className="proposal-note">Your assessment stays on this page until you refresh or close it.</p>
+      <PositionForm visible={complete && drafting} sourceTitle={source.title} onEdit={onEdit}
+        onBack={() => {
+          setDrafting(false);
+          heading.current?.focus();
+        }} />
+      <p className="proposal-note">Your assessment and draft position stay on this page until you refresh or close it.</p>
     </section>
   );
 }
