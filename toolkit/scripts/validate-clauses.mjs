@@ -72,12 +72,56 @@ export function validateClauses(clauses) {
   }
 }
 
+export function validateReferences(documents, articleReferences, clauses) {
+  if (!Array.isArray(documents) || documents.length === 0) {
+    throw new Error("Reference catalogue: expected at least one document");
+  }
+  const documentIds = new Set();
+  for (const document of documents) {
+    const label = `Reference ${document?.id ?? "(missing ID)"}`;
+    for (const field of ["id", "title", "publisher", "kind", "officialUrl"]) {
+      if (typeof document?.[field] !== "string" || !document[field].trim()) {
+        throw new Error(`${label}: missing or empty ${field}`);
+      }
+    }
+    if (documentIds.has(document.id)) throw new Error(`${label}: duplicate ID`);
+    documentIds.add(document.id);
+    validateSource(document.officialUrl, label);
+    if (document.blobUrl !== undefined) validateSource(document.blobUrl, label);
+  }
+
+  if (!articleReferences || typeof articleReferences !== "object" || Array.isArray(articleReferences)) {
+    throw new Error("Article references: expected an object keyed by clause ID");
+  }
+  const clauseIds = new Set(clauses.map((clause) => clause.id));
+  for (const [clauseId, links] of Object.entries(articleReferences)) {
+    if (!clauseIds.has(clauseId)) throw new Error(`Unknown clause ID: ${clauseId}`);
+    if (!Array.isArray(links) || !links.length) throw new Error(`${clauseId}: expected reference links`);
+    for (const link of links) {
+      if (!documentIds.has(link?.referenceId)) {
+        throw new Error(`${clauseId}: unknown reference ID ${link?.referenceId}`);
+      }
+      if (typeof link.locator !== "string" || !link.locator.trim()) {
+        throw new Error(`${clauseId} / ${link.referenceId}: missing locator`);
+      }
+      if (link.pdfPage !== undefined && (!Number.isSafeInteger(link.pdfPage) || link.pdfPage < 1)) {
+        throw new Error(`${clauseId} / ${link.referenceId}: invalid PDF page`);
+      }
+    }
+  }
+}
+
+function readData(filename) {
+  return JSON.parse(readFileSync(new URL(`../data/${filename}`, import.meta.url), "utf8"));
+}
+
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   try {
-    const file = new URL("../data/clauses.json", import.meta.url);
-    validateClauses(JSON.parse(readFileSync(file, "utf8")));
+    const clauses = readData("clauses.json");
+    validateClauses(clauses);
+    validateReferences(readData("references.json"), readData("article-references.json"), clauses);
   } catch (error) {
-    console.error(`Clause data validation failed: ${error.message}`);
+    console.error(`Toolkit data validation failed: ${error.message}`);
     process.exitCode = 1;
   }
 }

@@ -106,3 +106,30 @@ blockquote {
 a { color: var(--teal); font-weight: 650; text-underline-offset: .2em; }
 a span { font-weight: 400; }
 :focus-visible { outline: 3px solid #00729a; outline-offset: 3px; }
+
+.reference-jump { margin: 0 0 1.4rem; }
+.reference-catalogue {
+  margin-top: 2rem;
+  padding-top: 1.6rem;
+  border-top: 1px solid var(--line);
+}
+.reference-catalogue h2 { margin: 0; font-size: 1.5rem; }
+.reference-catalogue input {
+  max-width: 100%;
+  border: 1px solid #769298;
+  border-radius: .45rem;
+  padding: .45rem .6rem;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+}
+.article-references { margin-top: 1.25rem; }
+.article-references h3 { margin: 0 0 .4rem; font-size: 1rem; }
+.reference-list { list-style: none; padding: 0; margin: 0; }
+.reference-list li {
+  padding-block: .55rem;
+  border-bottom: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+.reference-list li:last-child { border-bottom: 0; }
+.reference-meta { display: block; color: var(--muted); font-size: .9rem; }

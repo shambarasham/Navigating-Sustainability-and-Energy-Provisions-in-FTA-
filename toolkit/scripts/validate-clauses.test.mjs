@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
-import { validateClauses } from "./validate-clauses.mjs";
+import { validateClauses, validateReferences } from "./validate-clauses.mjs";
 
 const file = new URL("../data/clauses.json", import.meta.url);
 const clauses = JSON.parse(readFileSync(file, "utf8"));
@@ -33,4 +33,16 @@ test("the four original paragraph excerpts remain under their parent articles", 
     clauses.flatMap((clause) => (clause.provisions ?? []).map((provision) => provision.article)),
     ["20.15(2)", "20.17(3)(a)", "12.7(1)", "12.9(2)(c)"],
   );
+});
+
+test("the ministry catalogue and article references agree", () => {
+  const data = (name) => JSON.parse(readFileSync(new URL(`../data/${name}`, import.meta.url), "utf8"));
+  const documents = data("references.json");
+  const links = data("article-references.json");
+  assert.equal(documents.filter((document) => document.publisher === "PETRA").length, 14);
+  assert.ok(documents.some((document) => document.publisher === "NRES"));
+  assert.doesNotThrow(() => validateReferences(documents, links, clauses));
+  assert.throws(() => validateReferences(documents, {
+    "cptpp-20-15": [{ referenceId: "missing", locator: "Section 3" }],
+  }, clauses), /unknown reference ID missing/);
 });

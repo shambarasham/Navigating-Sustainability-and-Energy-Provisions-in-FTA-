@@ -3,7 +3,19 @@
 import { useState } from "react";
 import type publishedClauses from "../data/clauses.json";
 
-export default function ClauseList({ clauses }: { clauses: typeof publishedClauses }) {
+import { ReferenceLink } from "./reference-document";
+import type { ArticleReference, ReferenceDocument } from "./reference-document";
+
+export default function ClauseList({
+  clauses,
+  documents,
+  references,
+}: {
+  clauses: typeof publishedClauses;
+  documents: ReferenceDocument[];
+  references: Record<string, ArticleReference[]>;
+}) {
+  const documentById = new Map(documents.map((document) => [document.id, document]));
   const [topic, setTopic] = useState("");
   const [agreement, setAgreement] = useState("");
   const agreements = [...new Set(clauses.map((clause) => clause.agreement))];
@@ -67,6 +79,18 @@ export default function ClauseList({ clauses }: { clauses: typeof publishedClaus
                   </a>
                 </div>
               ))}
+              {references[clause.id] && (
+                <section className="article-references" aria-label="Malaysian references">
+                  <h3>Malaysian references</h3>
+                  <ul className="reference-list">
+                    {references[clause.id].map(({ referenceId, locator, pdfPage }) => {
+                      const document = documentById.get(referenceId);
+                      return document && <ReferenceLink key={referenceId} document={document}
+                        locator={locator} pdfPage={pdfPage} />;
+                    })}
+                  </ul>
+                </section>
+              )}
             </section>
           </details>
         ))}
