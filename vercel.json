@@ -1,7 +1,7 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
-  "buildCommand": "",
-  "installCommand": "",
-  "outputDirectory": "mockup"
+  "installCommand": "npm --prefix toolkit ci",
+  "buildCommand": "npm --prefix toolkit run build",
+  "outputDirectory": "toolkit/out"
 }
