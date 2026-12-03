@@ -24,16 +24,19 @@ export default function PositionForm({
   visible,
   sourceTitle,
   assessmentText,
+  suggestedDisposition,
   onEdit,
   onBack,
 }: {
   visible: boolean;
   sourceTitle: string;
   assessmentText: string;
+  suggestedDisposition?: string;
   onEdit: () => void;
   onBack: () => void;
 }) {
-  const [values, setValues] = useState<Partial<Record<Field, string>>>({});
+  const [edits, setEdits] = useState<Partial<Record<Field, string>>>({});
+  const values = { disposition: suggestedDisposition, ...edits };
   const [attempted, setAttempted] = useState(false);
   const [complete, setComplete] = useState(false);
   const [reviewing, setReviewing] = useState(false);
@@ -44,7 +47,7 @@ export default function PositionForm({
   }, [visible, reviewing]);
 
   function updateField(field: Field, value: string) {
-    setValues((previous) => ({ ...previous, [field]: value }));
+    setEdits((previous) => ({ ...previous, [field]: value }));
     setComplete(false);
     onEdit();
   }

@@ -1,0 +1,155 @@
+{
+  "energy-efficiency": {
+    "referenceId": "petra-act-861-en",
+    "locator": "Sections 5–9",
+    "summary": "Covered energy consumers must appoint a registered energy manager, implement an energy management system and comply with reporting and audit requirements.",
+    "pdfPage": 13
+  },
+  "renewable-tariff": {
+    "referenceId": "petra-act-725",
+    "locator": "Section 3",
+    "summary": "Establishes a feed-in tariff scheme covering connection, purchase and distribution for eligible renewable installations.",
+    "pdfPage": 10
+  },
+  "renewable-connection": {
+    "referenceId": "petra-act-725",
+    "locator": "Sections 13–15",
+    "summary": "Sets connection, priority purchase and technical requirements for eligible feed-in approval holders."
+  },
+  "electricity-pricing": {
+    "referenceId": "st-electricity-supply-act-447-en",
+    "locator": "Section 26(1)",
+    "summary": "Provides for the Energy Commission to determine tariffs and charges by a licensee, subject to the conditions in the Act.",
+    "pdfPage": 45
+  },
+  "energy-regulator": {
+    "referenceId": "st-energy-commission-act-610-en",
+    "locator": "Section 14",
+    "summary": "Sets out the Commission’s energy supply functions, including advice and regulation.",
+    "pdfPage": 16
+  },
+  "climate-transition": {
+    "referenceId": "nres-climate-policy-v2",
+    "locator": "Strategic Thrust 2, Strategy 1, actions ST2S1KA3–KA11",
+    "summary": "Calls for more renewable electricity, stronger energy efficiency, a just transition and study of the role of fuels such as hydrogen.",
+    "pdfPage": 60
+  },
+  "climate-fuels": {
+    "referenceId": "nres-climate-policy-v2",
+    "locator": "Strategic Thrust 2, action ST2S1KA18",
+    "summary": "Supports diffusion of lower-emission technologies and energy resources, including low-carbon hydrogen production.",
+    "pdfPage": 61
+  },
+  "climate-cooperation": {
+    "referenceId": "nres-climate-policy-v2",
+    "locator": "Strategic Thrust 5, Strategy 2",
+    "summary": "Supports cooperation suited to national circumstances, including finance and collaboration on low-carbon technology.",
+    "pdfPage": 76
+  },
+  "climate-science": {
+    "referenceId": "nres-climate-policy-v2",
+    "locator": "Strategic Thrust 3, Strategy 3",
+    "summary": "Calls for using available science and data to inform climate decisions.",
+    "pdfPage": 68
+  },
+  "ndc-target": {
+    "referenceId": "nres-malaysia-third-ndc",
+    "locator": "ICTU, sections 1(d) and 2",
+    "summary": "States Malaysia’s 2035 economy-wide emissions reduction target relative to peak emissions and the implementation period.",
+    "pdfPage": 2
+  },
+  "ndc-consultation": {
+    "referenceId": "nres-malaysia-third-ndc",
+    "locator": "ICTU, section 4(a)",
+    "summary": "Describes the consultation and participation used to prepare the NDC, including with state governments and civil society.",
+    "pdfPage": 4
+  },
+  "carbon-markets": {
+    "referenceId": "nres-carbon-market-policy",
+    "locator": "Article 6 participation and implementation",
+    "summary": "Describes steps to participate in international carbon markets under Article 6 of the Paris Agreement.",
+    "pdfPage": 31
+  },
+  "forest-coordination": {
+    "referenceId": "nres-forestry-policy-v2",
+    "locator": "Policy Implementation, printed page 7",
+    "summary": "Provides for federal coordination with state governments, with implementation adapted through relevant forest policies and regulations.",
+    "pdfPage": 14
+  },
+  "forest-enforcement": {
+    "referenceId": "nres-forestry-policy-v2",
+    "locator": "Thrust 5, Strategy 1, printed page 42",
+    "summary": "Calls for stronger enforcement, inter-agency information sharing, monitoring and resources.",
+    "pdfPage": 49
+  },
+  "forest-licensing": {
+    "referenceId": "agc-forestry-act-313",
+    "locator": "Section 15(1)",
+    "summary": "Restricts taking forest produce from permanent reserved forest or State land to specified authorisations and exceptions.",
+    "pdfPage": 24
+  },
+  "forest-industry": {
+    "referenceId": "nres-forestry-policy-v2",
+    "locator": "Strategy 3, printed page 40",
+    "summary": "Calls for closer coordination on forest-industry licensing and enforcement.",
+    "pdfPage": 47
+  },
+  "biodiversity-mainstreaming": {
+    "referenceId": "nres-biodiversity-policy-en",
+    "locator": "Target 4, actions 4.1 and 4.2",
+    "summary": "Calls for integrating biodiversity into economic development and planning frameworks.",
+    "pdfPage": 23
+  },
+  "biodiversity-fisheries": {
+    "referenceId": "nres-biodiversity-policy-en",
+    "locator": "Target 6, Action 6.2",
+    "summary": "Addresses biodiversity impacts of fisheries and management measures for marine and inland fisheries.",
+    "pdfPage": 26
+  },
+  "biodiversity-invasive": {
+    "referenceId": "nres-biodiversity-policy-en",
+    "locator": "Target 13, actions 13.1–13.3",
+    "summary": "Sets actions for prevention, monitoring and control of invasive alien species.",
+    "pdfPage": 39
+  },
+  "biodiversity-illegal-trade": {
+    "referenceId": "nres-biodiversity-policy-en",
+    "locator": "Target 12 and Action 12.3",
+    "summary": "Calls for reducing poaching, illegal harvesting and illegal trade in flora and fauna.",
+    "pdfPage": 38
+  },
+  "wildlife-permits": {
+    "referenceId": "wildlife-trade-act-686",
+    "locator": "Section 10",
+    "summary": "Makes the import or export of scheduled species without a permit an offence.",
+    "pdfPage": 14
+  },
+  "eia": {
+    "referenceId": "doe-eia-order-2015",
+    "locator": "Paragraphs 3–4 and the First and Second Schedules",
+    "summary": "Identifies activities subject to assessment, requires public comment for Second Schedule reports and specifies particular application in Sabah and Sarawak.",
+    "pdfPage": 3
+  },
+  "fish-licences": {
+    "referenceId": "mmea-fisheries-act-317",
+    "locator": "Part IV, sections 8–9",
+    "summary": "Provides for licensing of domestic fishing activities and prior review of applications for certain new vessels."
+  },
+  "labour-equality": {
+    "referenceId": "jtk-employment-act-265",
+    "locator": "Section 69F",
+    "summary": "Gives the Director General authority to inquire into and decide employment discrimination disputes.",
+    "pdfPage": 82
+  },
+  "forced-labour": {
+    "referenceId": "jtk-employment-act-265",
+    "locator": "Section 90B",
+    "summary": "Creates a forced labour offence where the elements set out in the provision are met."
+  },
+  "mineral-strategy": {
+    "referenceId": "nres-mineral-transformation-framework",
+    "locator": "Five strategic thrusts and action plans",
+    "summary": "Sets priorities for mineral sector governance, sustainable development, inventory, technology and value chain development.",
+    "pdfPage": 31
+  }
+}

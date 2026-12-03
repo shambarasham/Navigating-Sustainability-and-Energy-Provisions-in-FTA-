@@ -1,10 +1,24 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
-import { validateClauses, validateReferences } from "./validate-clauses.mjs";
+import { validateAssessments, validateClauses, validateReferences } from "./validate-clauses.mjs";
 
 const file = new URL("../data/clauses.json", import.meta.url);
 const clauses = JSON.parse(readFileSync(file, "utf8"));
+const readData = (name) => JSON.parse(readFileSync(new URL(`../data/${name}.json`, import.meta.url), "utf8"));
+
+test("each published article and excerpt has an assessment with resolvable evidence references", () => {
+  const assessments = readData("clause-assessments");
+  const passages = readData("assessment-passages");
+  const documents = readData("references");
+  assert.doesNotThrow(() => validateAssessments(assessments, passages, documents, clauses));
+  const { "cptpp-20-15:20.15(2)": energy, ...missingExcerpt } = assessments;
+  assert.throws(() => validateAssessments(missingExcerpt, passages, documents, clauses),
+    /Missing assessment for cptpp-20-15:20\.15\(2\)/);
+  assert.throws(() => validateAssessments({
+    ...assessments, "cptpp-20-15:20.15(2)": { ...energy, passages: [] },
+  }, passages, documents, clauses), /Acceptable requires cited evidence/);
+});
 
 test("the published clauses pass validation", () => {
   assert.doesNotThrow(() => validateClauses(clauses));

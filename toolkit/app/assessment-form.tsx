@@ -6,6 +6,7 @@ import type { AssessmentSource } from "./assessment-workflow";
 import { ReferenceLink, officialReferenceUrl } from "./reference-document";
 import PositionForm from "./position-form";
 import type { ReferenceDocument } from "./reference-document";
+import { getAssessmentDraft } from "./assessment-draft";
 
 const checks = [
   ["Existing commitments", "How does the wording fit Malaysia’s existing commitments?"],
@@ -34,8 +35,24 @@ export default function AssessmentForm({
   const [attempted, setAttempted] = useState(false);
   const [complete, setComplete] = useState(false);
   const [drafting, setDrafting] = useState(false);
+  const [generated, setGenerated] = useState(false);
+  const suggestion = getAssessmentDraft(source.id, documents);
+  const draft = generated ? suggestion : undefined;
 
   useEffect(() => { heading.current?.focus(); }, [heading, source]);
+
+  function generateAssessment() {
+    if (!suggestion) return;
+    setResults((previous) => previous.map((result, index) => ({
+      rating: result.rating || suggestion.checks[index].rating,
+      reason: result.reason.trim() ? result.reason : suggestion.checks[index].reason,
+    })));
+    setGenerated(true);
+    onEdit();
+    setAttempted(false);
+    setComplete(false);
+    setDrafting(false);
+  }
 
   function updateResult(index: number, field: "rating" | "reason", value: string) {
     setResults((previous) => previous.map((result, position) =>
@@ -77,6 +94,15 @@ export default function AssessmentForm({
     "",
     "Assessment",
     ...checks.map(([name], index) => `${name}: ${results[index].rating} — ${results[index].reason.trim()}`),
+    ...(draft ? [
+      "", `System recommendation: ${draft.label}`,
+      draft.finding,
+      `Follow-up: ${draft.gap}`,
+      "", "Evidence used for the suggestion",
+      ...(draft.passages.length ? draft.passages.map(({ document, locator, pdfPage, summary }) =>
+        `${document.title} (${document.publisher}) · ${locator}\n${summary}\n${officialReferenceUrl(document, pdfPage)}`
+      ) : ["No verified passage is mapped to this clause."]),
+    ] : []),
     ...(evidenceNote.trim() ? ["", "Evidence notes", evidenceNote.trim()] : []),
     ...(evidenceReferences.length ? [
       "", "Malaysian references",
@@ -101,6 +127,22 @@ ${officialReferenceUrl(document, reference?.pdfPage)}`;
       {source.sourceUrl && <p><a href={source.sourceUrl} target="_blank" rel="noopener">
         Open official treaty PDF (new tab)
       </a></p>}
+      {suggestion && !draft && <button className="proposal-button assessment-start" type="button"
+        onClick={generateAssessment}>Generate assessment</button>}
+      {draft && <section className="proposal-topics assessment-check" aria-labelledby="evidence-draft-heading">
+        <h3 id="evidence-draft-heading">Evidence-based assessment</h3>
+        <p role="status"><strong>Suggested disposition</strong> <span data-rating={draft.disposition}>{draft.label}</span></p>
+        <p>Review the indexed evidence below and edit the suggested ratings and reasons as needed.</p>
+        <p>{draft.finding}</p>
+        <p><strong>What to verify</strong> {draft.gap}</p>
+        {draft.passages.length ? <ul className="reference-list">
+          {draft.passages.map(({ id, document, locator, pdfPage, summary }) =>
+            <ReferenceLink key={id} document={document} locator={locator} pdfPage={pdfPage}>
+              <p>{summary}</p>
+            </ReferenceLink>
+          )}
+        </ul> : <p>No verified passage is mapped to this clause.</p>}
+      </section>}
       <form onSubmit={checkAssessment} noValidate>
         <p className="intro">Green means no material concern. Amber means further information, consultation or safeguards are needed. Red means a material concern requires review.</p>
         {checks.map(([name, prompt], index) => {
@@ -175,6 +217,7 @@ ${officialReferenceUrl(document, reference?.pdfPage)}`;
         </p>
       </form>
       <PositionForm visible={complete && drafting} sourceTitle={source.title} assessmentText={assessmentText} onEdit={onEdit}
+        suggestedDisposition={draft?.disposition}
         onBack={() => {
           setDrafting(false);
           heading.current?.focus();

@@ -112,6 +112,42 @@ export function validateReferences(documents, articleReferences, clauses) {
   }
 }
 
+export function validateAssessments(assessments, passages, documents, clauses) {
+  const documentIds = new Set(documents.map(({ id }) => id));
+  for (const [id, passage] of Object.entries(passages)) {
+    if (!documentIds.has(passage.referenceId) || !passage.locator?.trim() || !passage.summary?.trim()) {
+      throw new Error(`Assessment passage ${id}: expected a catalogue document, locator and summary`);
+    }
+    if (passage.pdfPage !== undefined && (!Number.isSafeInteger(passage.pdfPage) || passage.pdfPage < 1)) {
+      throw new Error(`Assessment passage ${id}: invalid PDF page`);
+    }
+  }
+
+  const clauseIds = new Set(clauses.flatMap(({ id, provisions = [] }) =>
+    [id, ...provisions.map(({ article }) => `${id}:${article}`)],
+  ));
+  for (const id of clauseIds) {
+    if (!Object.hasOwn(assessments, id)) throw new Error(`Missing assessment for ${id}`);
+  }
+  for (const [id, assessment] of Object.entries(assessments)) {
+    if (!clauseIds.has(id)) throw new Error(`Unknown assessment source ${id}`);
+    if (!assessment.finding?.trim() || !assessment.gap?.trim()) {
+      throw new Error(`Assessment ${id}: expected a finding and a follow-up`);
+    }
+    if (!Array.isArray(assessment.passages) ||
+        assessment.passages.some((key) => !Object.hasOwn(passages, key)) ||
+        new Set(assessment.passages).size !== assessment.passages.length) {
+      throw new Error(`Assessment ${id}: invalid evidence passages`);
+    }
+    if (assessment.acceptable !== undefined && typeof assessment.acceptable !== "boolean") {
+      throw new Error(`Assessment ${id}: invalid acceptable flag`);
+    }
+    if (assessment.acceptable && !assessment.passages.length) {
+      throw new Error(`Assessment ${id}: Acceptable requires cited evidence`);
+    }
+  }
+}
+
 function readData(filename) {
   return JSON.parse(readFileSync(new URL(`../data/${filename}`, import.meta.url), "utf8"));
 }
@@ -119,8 +155,10 @@ function readData(filename) {
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   try {
     const clauses = readData("clauses.json");
+    const documents = readData("references.json");
     validateClauses(clauses);
-    validateReferences(readData("references.json"), readData("article-references.json"), clauses);
+    validateReferences(documents, readData("article-references.json"), clauses);
+    validateAssessments(readData("clause-assessments.json"), readData("assessment-passages.json"), documents, clauses);
   } catch (error) {
     console.error(`Toolkit data validation failed: ${error.message}`);
     process.exitCode = 1;
