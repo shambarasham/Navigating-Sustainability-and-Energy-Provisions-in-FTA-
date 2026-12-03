@@ -2,11 +2,45 @@
   {
     "id": "cptpp-20-15-2",
     "agreement": "CPTPP",
+    "chapter": "Chapter 20 · Environment",
     "article": "20.15(2)",
     "title": "Transition to a Low Emissions and Resilient Economy",
     "wordingKind": "excerpt",
     "wording": "Parties shall cooperate to address matters of joint or common interest.",
     "topics": ["Energy and electricity", "Climate change"],
     "sourceUrl": "https://www.dfat.gov.au/sites/default/files/20-environment.pdf#page=13"
+  },
+  {
+    "id": "cptpp-20-17-3-a",
+    "agreement": "CPTPP",
+    "chapter": "Chapter 20 · Environment",
+    "article": "20.17(3)(a)",
+    "title": "Conservation and Trade",
+    "wordingKind": "excerpt",
+    "wording": "including combating illegal logging and associated illegal trade",
+    "topics": ["Forestry", "Biodiversity"],
+    "sourceUrl": "https://www.dfat.gov.au/sites/default/files/20-environment.pdf#page=19"
+  },
+  {
+    "id": "meepa-12-7-1",
+    "agreement": "MEEPA",
+    "chapter": "Chapter 12 · Trade and Sustainable Development",
+    "article": "12.7(1)",
+    "title": "Promotion of Trade and Investment Favouring Sustainable Development",
+    "wordingKind": "excerpt",
+    "wording": "sustainable renewable energy, energy efficient and ecolabelled goods and services",
+    "topics": ["Energy and electricity"],
+    "sourceUrl": "https://fta.miti.gov.my/miti-fta/resources/MEEPA/MEEPA_-_Main_Agreement.pdf#page=75"
+  },
+  {
+    "id": "meepa-12-9-2-c",
+    "agreement": "MEEPA",
+    "chapter": "Chapter 12 · Trade and Sustainable Development",
+    "article": "12.9(2)(c)",
+    "title": "Sustainable Forest Management and Associated Trade",
+    "wordingKind": "excerpt",
+    "wording": "by ensuring that only legally sourced timber is traded among the Parties",
+    "topics": ["Forestry"],
+    "sourceUrl": "https://fta.miti.gov.my/miti-fta/resources/MEEPA/MEEPA_-_Main_Agreement.pdf#page=76"
   }
 ]

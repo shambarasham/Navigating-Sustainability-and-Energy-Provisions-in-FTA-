@@ -35,6 +35,24 @@ h1 {
   letter-spacing: -.035em;
 }
 .intro { margin: .55rem 0 1.4rem; color: var(--muted); }
+.clause-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem .8rem;
+  margin-bottom: 1rem;
+}
+.clause-filter label { font-weight: 650; }
+.clause-filter select {
+  max-width: 100%;
+  border: 1px solid #769298;
+  border-radius: .45rem;
+  background: #fff;
+  color: var(--ink);
+  padding: .45rem .6rem;
+  font: inherit;
+}
+.clause-filter p { margin: 0; color: var(--muted); }
 .clause-list { display: grid; gap: .75rem; }
 .clause {
   border: 1px solid var(--line);
@@ -55,6 +73,7 @@ summary:hover, details[open] > summary { background: var(--mint); }
   padding: 1rem 1.2rem 1.25rem;
   border-top: 1px solid var(--line);
 }
+.chapter { margin: 0 0 .65rem; color: var(--muted); }
 .tags {
   display: flex;
   flex-wrap: wrap;

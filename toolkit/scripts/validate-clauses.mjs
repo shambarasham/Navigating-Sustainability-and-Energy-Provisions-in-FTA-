@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 
-const requiredText = ["id", "agreement", "article", "title", "wording", "sourceUrl"];
+const requiredText = ["id", "agreement", "chapter", "article", "title", "wording", "sourceUrl"];
 const topics = new Set([
   "Energy and electricity",
   "Climate change",

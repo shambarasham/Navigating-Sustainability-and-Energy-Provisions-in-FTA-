@@ -6,7 +6,7 @@ import { validateClauses } from "./validate-clauses.mjs";
 const file = new URL("../data/clauses.json", import.meta.url);
 const clauses = JSON.parse(readFileSync(file, "utf8"));
 
-test("the published CPTPP example passes validation", () => {
+test("the published CPTPP and MEEPA clauses pass validation", () => {
   assert.doesNotThrow(() => validateClauses(clauses));
 });
 
