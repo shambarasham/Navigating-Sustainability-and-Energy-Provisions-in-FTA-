@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { FormEvent } from "react";
+import type { AssessmentSource } from "./assessment-workflow";
 
 const topicOptions = [
   "Energy and electricity",
@@ -12,7 +13,7 @@ const topicOptions = [
 ] as const;
 type Topic = (typeof topicOptions)[number];
 
-export default function ProposalForm() {
+export default function ProposalForm({ onAssess }: { onAssess: (source: AssessmentSource) => void }) {
   const [wording, setWording] = useState("");
   const [topics, setTopics] = useState<Topic[]>([]);
   const [attempted, setAttempted] = useState(false);
@@ -65,6 +66,13 @@ export default function ProposalForm() {
               restoreWordingFocus.current = true;
               setReviewing(false);
             }}>Edit proposal</button>
+            <button className="proposal-button assessment-start" type="button" onClick={() => onAssess({
+              id: "illustrative-proposal",
+              title: "Illustrative proposal",
+              wording,
+              wordingLabel: "Proposal wording",
+              topics: topicOptions.filter((topic) => topics.includes(topic)),
+            })}>Assess proposal</button>
           </section>
         ) : (
           <form onSubmit={reviewProposal} noValidate>

@@ -1,0 +1,145 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import type { FormEvent, RefObject } from "react";
+import type { AssessmentSource } from "./assessment-workflow";
+import { ReferenceLink } from "./reference-document";
+import type { ReferenceDocument } from "./reference-document";
+
+const checks = [
+  ["Existing commitments", "How does the wording fit Malaysia’s existing commitments?"],
+  ["Policy space", "Could the wording limit Malaysia’s choices under current or planned policies?"],
+  ["Ability to implement", "Can the responsible authorities put the provision into practice?"],
+  ["Energy security", "Could the provision affect energy supply, reliability or transition plans?"],
+  ["Economic impact", "What costs, benefits or competitiveness effects could follow?"],
+] as const;
+const ratings = ["Green", "Amber", "Red"] as const;
+
+export default function AssessmentForm({
+  source,
+  documents,
+  heading,
+  onEdit,
+}: {
+  source: AssessmentSource;
+  documents: ReferenceDocument[];
+  heading: RefObject<HTMLHeadingElement | null>;
+  onEdit: () => void;
+}) {
+  const [results, setResults] = useState(() => checks.map(() => ({ rating: "", reason: "" })));
+  const [evidenceNote, setEvidenceNote] = useState("");
+  const [evidenceIds, setEvidenceIds] = useState<string[]>([]);
+  const [nextReference, setNextReference] = useState("");
+  const [attempted, setAttempted] = useState(false);
+  const [complete, setComplete] = useState(false);
+
+  useEffect(() => { heading.current?.focus(); }, [heading, source]);
+
+  function updateResult(index: number, field: "rating" | "reason", value: string) {
+    setResults((previous) => previous.map((result, position) =>
+      index === position ? { ...result, [field]: value } : result,
+    ));
+    onEdit();
+    setComplete(false);
+  }
+
+  function checkAssessment(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const firstMissing = results.findIndex(({ rating, reason }) => !rating || !reason.trim());
+    if (firstMissing >= 0) {
+      setAttempted(true);
+      const missingField = results[firstMissing].rating ? "reason" : "rating";
+      document.getElementById(`assessment-${missingField}-${firstMissing}`)?.focus();
+      return;
+    }
+    setAttempted(false);
+    setComplete(true);
+  }
+
+  return (
+    <section className="clause assessment" aria-labelledby="assessment-heading">
+      <h2 ref={heading} id="assessment-heading" tabIndex={-1}>Assess the clause</h2>
+      <h3>{source.title}</h3>
+      <ul className="tags" aria-label="Assessment topics">
+        {source.topics.map((topic) => <li key={topic}>{topic}</li>)}
+      </ul>
+      <p className="wording-label">{source.wordingLabel}</p>
+      <p className="proposal-wording">{source.wording}</p>
+      {source.sourceUrl && <p><a href={source.sourceUrl} target="_blank" rel="noopener">
+        Open official treaty PDF (new tab)
+      </a></p>}
+      <form onSubmit={checkAssessment} noValidate>
+        <p className="intro">Green means no material concern. Amber means further information, consultation or safeguards are needed. Red means a material concern requires review.</p>
+        {checks.map(([name, prompt], index) => {
+          const { rating, reason } = results[index];
+          const ratingId = `assessment-rating-${index}`;
+          const reasonId = `assessment-reason-${index}`;
+          const missingRating = attempted && !rating;
+          const missingReason = attempted && !reason.trim();
+          return (
+            <fieldset className="proposal-topics assessment-check" key={name}>
+              <legend>{name}</legend>
+              <p>{prompt}</p>
+              <label htmlFor={ratingId}>Rating</label>
+              <select id={ratingId} value={rating} required data-rating={rating}
+                aria-invalid={missingRating}
+                aria-describedby={missingRating ? ratingId + "-error" : undefined}
+                onChange={(event) => updateResult(index, "rating", event.target.value)}>
+                <option value="">Select a rating</option>
+                {ratings.map((option) => <option key={option}>{option}</option>)}
+                {name === "Energy security" && <option>Not applicable</option>}
+              </select>
+              {missingRating && <p className="proposal-error" id={ratingId + "-error"}>Select a rating.</p>}
+              <label htmlFor={reasonId}>Reason</label>
+              <textarea id={reasonId} value={reason} rows={2} required
+                aria-invalid={missingReason}
+                aria-describedby={missingReason ? reasonId + "-error" : undefined}
+                onChange={(event) => updateResult(index, "reason", event.target.value)} />
+              {missingReason && <p className="proposal-error" id={reasonId + "-error"}>Enter a reason.</p>}
+            </fieldset>
+          );
+        })}
+        <fieldset className="proposal-topics assessment-check">
+          <legend>Evidence (optional)</legend>
+          <label htmlFor="assessment-evidence-note">Evidence notes</label>
+          <textarea id="assessment-evidence-note" rows={3} value={evidenceNote}
+            onChange={(event) => { setEvidenceNote(event.target.value); onEdit(); }} />
+          <label htmlFor="assessment-reference">Malaysian reference</label>
+          <div className="assessment-reference-picker">
+            <select id="assessment-reference" value={nextReference}
+              onChange={(event) => setNextReference(event.target.value)}>
+              <option value="">Select a reference</option>
+              {documents.filter((document) => !evidenceIds.includes(document.id)).map((document) => (
+                <option key={document.id} value={document.id}>{document.title}</option>
+              ))}
+            </select>
+            <button type="button" disabled={!nextReference} onClick={() => {
+              setEvidenceIds((previous) => [...previous, nextReference]);
+              setNextReference("");
+              onEdit();
+            }}>Add reference</button>
+          </div>
+          <ul className="reference-list assessment-evidence">
+            {evidenceIds.map((id) => {
+              const document = documents.find((item) => item.id === id);
+              if (!document) return null;
+              const reference = source.references?.find((item) => item.referenceId === id);
+              return <ReferenceLink key={id} document={document} locator={reference?.locator}
+                pdfPage={reference?.pdfPage}>
+                <button type="button" aria-label={`Remove ${document.title}`} onClick={() => {
+                  setEvidenceIds((previous) => previous.filter((item) => item !== id));
+                  onEdit();
+                }}>Remove</button>
+              </ReferenceLink>;
+            })}
+          </ul>
+        </fieldset>
+        <button className="proposal-button" type="submit">Check assessment</button>
+        <p role="status" className={attempted ? "proposal-error" : "assessment-status"}>
+          {complete ? "Assessment ready." : attempted ? "Complete the highlighted ratings and reasons." : ""}
+        </p>
+      </form>
+      <p className="proposal-note">Your assessment stays on this page until you refresh or close it.</p>
+    </section>
+  );
+}
