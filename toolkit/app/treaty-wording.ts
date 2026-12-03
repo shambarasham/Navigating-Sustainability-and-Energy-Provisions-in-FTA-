@@ -16,8 +16,12 @@ const articleHeading = /^article\s+(\d+\.\d+)(?:\s*:\s*.+)?$/i;
 const nextSection = /^(?:annex\s+\d+-[a-z](?:\s*:\s*.+)?|chapter\s+\d+)$/i;
 
 async function readChapter({ path, firstPage, lastPage }: TreatyDocument, chapter: string) {
+  // Fetch the small source PDF in one request so extraction does not rely on
+  // the upstream host handling PDF.js range requests consistently.
+  const response = await fetch(`/treaty-documents/${path}`);
+  if (!response.ok) throw new Error(`Treaty PDF request failed (${response.status})`);
   const loading = getDocument({
-    url: `/treaty-documents/${path}`,
+    data: new Uint8Array(await response.arrayBuffer()),
     enableXfa: false,
   });
   try {
