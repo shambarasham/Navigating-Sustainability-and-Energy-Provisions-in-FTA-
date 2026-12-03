@@ -3,6 +3,7 @@
 import { useState } from "react";
 import type publishedClauses from "../data/clauses.json";
 import type { AssessmentSource } from "./assessment-workflow";
+import TreatyArticle from "./treaty-article";
 
 import { ReferenceLink } from "./reference-document";
 import type { ArticleReference, ReferenceDocument } from "./reference-document";
@@ -22,6 +23,7 @@ export default function ClauseList({
   const [topic, setTopic] = useState("");
   const [agreement, setAgreement] = useState("");
   const [excerptsOnly, setExcerptsOnly] = useState(false);
+  const [openArticles, setOpenArticles] = useState<string[]>([]);
   const agreements = [...new Set(clauses.map((clause) => clause.agreement))];
   const availableTopics = [...new Set(clauses.flatMap((clause) => clause.topics))].sort();
   const matchesSelection = (clause: (typeof clauses)[number]) =>
@@ -35,6 +37,14 @@ export default function ClauseList({
     <details
       className="clause"
       key={clause.id}
+      open={openArticles.includes(clause.id)}
+      onToggle={(event) => {
+        const isOpen = event.currentTarget.open;
+        setOpenArticles((previous) => {
+          if (previous.includes(clause.id) === isOpen) return previous;
+          return isOpen ? [...previous, clause.id] : previous.filter((id) => id !== clause.id);
+        });
+      }}
     >
       <summary>
         <span className="article">{clause.agreement} · Article {clause.article}</span>
@@ -61,6 +71,7 @@ export default function ClauseList({
           sourceStatus: clause.sourceStatus,
           references: references[clause.id],
         })}>Assess article</button>
+        {openArticles.includes(clause.id) && <TreatyArticle article={clause.article} sourceUrl={clause.sourceUrl} />}
         {clause.provisions?.map((provision) => (
           <div className="provision" key={provision.article}>
             <p className="wording-label">Treaty excerpt · Article {provision.article}</p>

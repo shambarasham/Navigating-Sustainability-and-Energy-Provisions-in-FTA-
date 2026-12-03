@@ -215,6 +215,19 @@ summary:hover, details[open] > summary { background: var(--mint); }
 }
 .wording-label { margin: 0; font-weight: 650; }
 .article-summary { margin: .3rem 0 .8rem; }
+.treaty-article { margin-top: 1rem; }
+.treaty-article h3 { margin: 0 0 .4rem; font-size: 1.05rem; }
+.treaty-wording {
+  max-height: 27rem;
+  overflow: auto;
+  padding: .8rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: .5rem;
+  background: #f6fbf9;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.treaty-article p { margin: .3rem 0; }
 .provision {
   margin-top: 1rem;
   padding-top: .85rem;

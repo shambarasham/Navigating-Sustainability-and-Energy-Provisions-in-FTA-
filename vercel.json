@@ -3,5 +3,19 @@
   "framework": null,
   "installCommand": "npm --prefix toolkit ci",
   "buildCommand": "npm --prefix toolkit run build",
-  "outputDirectory": "toolkit/out"
+  "outputDirectory": "toolkit/out",
+  "rewrites": [
+    {
+      "source": "/treaty-documents/cptpp-environment.pdf",
+      "destination": "https://www.mfat.govt.nz/assets/Trade-agreements/TPP/Text-ENGLISH/20.-Environment-Chapter.pdf"
+    },
+    {
+      "source": "/treaty-documents/meepa-main-agreement.pdf",
+      "destination": "https://fta.miti.gov.my/miti-fta/resources/MEEPA/MEEPA_-_Main_Agreement.pdf"
+    },
+    {
+      "source": "/treaty-documents/australia-eu-provisional.pdf",
+      "destination": "https://edit.wti.org/wti-filesystem/20260409/cfd92d82-acc2-46de-923f-481d101ddf60/Australia%20-%20EU%20FTA%20%282026%29_compressed.pdf"
+    }
+  ]
 }
