@@ -3,6 +3,7 @@ import documents from "../data/references.json";
 import articleReferences from "../data/article-references.json";
 import ReferenceCatalogue from "./reference-catalogue";
 import ClauseList from "./clause-list";
+import ProposalForm from "./proposal-form";
 
 export default function ClauseBank() {
   return (
@@ -17,6 +18,7 @@ export default function ClauseBank() {
         <h1>Clause bank</h1>
         <p className="intro">Browse the CPTPP Environment and MEEPA Trade and Sustainable Development chapters.</p>
         <p className="reference-jump"><a href="#reference-documents">Browse Malaysian reference documents</a></p>
+        <ProposalForm />
         <ClauseList clauses={clauses} documents={documents} references={articleReferences} />
         <ReferenceCatalogue documents={documents} />
       </main>
