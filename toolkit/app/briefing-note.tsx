@@ -27,7 +27,7 @@ export default function BriefingNote({
   }
 
   return (
-    <section className="position-draft" aria-labelledby="briefing-heading">
+    <section className="workflow-panel position-draft" aria-labelledby="briefing-heading">
       <h2 id="briefing-heading" ref={heading} tabIndex={-1}>Review and copy</h2>
       <label className="wording-label" htmlFor="briefing-preview">Draft for review</label>
       <textarea id="briefing-preview" className="briefing-preview" ref={preview}

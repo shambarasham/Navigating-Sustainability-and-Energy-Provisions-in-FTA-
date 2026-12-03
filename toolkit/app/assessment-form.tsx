@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import type { FormEvent, RefObject } from "react";
-import type { AssessmentSource } from "./assessment-workflow";
+import { useEffect, useRef, useState } from "react";
+import type { FormEvent } from "react";
+import type { AssessmentSource, AssessmentStep } from "./assessment-workflow";
 import { ReferenceLink, officialReferenceUrl } from "./reference-document";
 import PositionForm from "./position-form";
 import type { ReferenceDocument } from "./reference-document";
@@ -20,12 +20,18 @@ const ratings = ["Green", "Amber", "Red"] as const;
 export default function AssessmentForm({
   source,
   documents,
-  heading,
+  step,
+  onStep,
+  onAssessmentReady,
+  onPositionReady,
   onEdit,
 }: {
   source: AssessmentSource;
   documents: ReferenceDocument[];
-  heading: RefObject<HTMLHeadingElement | null>;
+  step: AssessmentStep;
+  onStep: (step: AssessmentStep) => void;
+  onAssessmentReady: (ready: boolean) => void;
+  onPositionReady: (ready: boolean) => void;
   onEdit: () => void;
 }) {
   const [results, setResults] = useState(() => checks.map(() => ({ rating: "", reason: "" })));
@@ -33,13 +39,20 @@ export default function AssessmentForm({
   const [evidenceIds, setEvidenceIds] = useState<string[]>([]);
   const [nextReference, setNextReference] = useState("");
   const [attempted, setAttempted] = useState(false);
-  const [complete, setComplete] = useState(false);
-  const [drafting, setDrafting] = useState(false);
   const [generated, setGenerated] = useState(false);
+  const heading = useRef<HTMLHeadingElement>(null);
   const suggestion = getAssessmentDraft(source.id, documents);
   const draft = generated ? suggestion : undefined;
 
-  useEffect(() => { heading.current?.focus(); }, [heading, source]);
+  useEffect(() => {
+    if (step === 1) heading.current?.focus();
+  }, [step]);
+
+  function invalidateAssessment() {
+    onEdit();
+    onAssessmentReady(false);
+    onPositionReady(false);
+  }
 
   function generateAssessment() {
     if (!suggestion) return;
@@ -48,19 +61,15 @@ export default function AssessmentForm({
       reason: result.reason.trim() ? result.reason : suggestion.checks[index].reason,
     })));
     setGenerated(true);
-    onEdit();
     setAttempted(false);
-    setComplete(false);
-    setDrafting(false);
+    invalidateAssessment();
   }
 
   function updateResult(index: number, field: "rating" | "reason", value: string) {
     setResults((previous) => previous.map((result, position) =>
       index === position ? { ...result, [field]: value } : result,
     ));
-    onEdit();
-    setComplete(false);
-    setDrafting(false);
+    invalidateAssessment();
   }
 
   function checkAssessment(event: FormEvent<HTMLFormElement>) {
@@ -73,7 +82,8 @@ export default function AssessmentForm({
       return;
     }
     setAttempted(false);
-    setComplete(true);
+    onAssessmentReady(true);
+    onStep(2);
   }
 
   const evidenceReferences = evidenceIds.flatMap((id) => {
@@ -128,126 +138,128 @@ ${officialReferenceUrl(document, reference?.pdfPage)}`;
   ].join("\n");
 
   return (
-    <section className="clause assessment" aria-labelledby="assessment-heading">
-      <h2 ref={heading} id="assessment-heading" tabIndex={-1}>Assess the clause</h2>
-      <h3>{source.title}</h3>
-      {source.sourceStatus && <p>{source.sourceStatus}</p>}
-      <ul className="tags" aria-label="Assessment topics">
-        {source.topics.map((topic) => <li key={topic}>{topic}</li>)}
-      </ul>
-      <p className="wording-label">{source.wordingLabel}</p>
-      <p className="proposal-wording">{source.wording}</p>
-      {source.sourceUrl && <p><a href={source.sourceUrl} target="_blank" rel="noopener">
-        Open official treaty PDF (new tab)
-      </a></p>}
-      {suggestion && !draft && <button className="proposal-button assessment-start" type="button"
-        onClick={generateAssessment}>Generate assessment</button>}
-      {draft && <section className="proposal-topics assessment-check" aria-labelledby="evidence-draft-heading">
-        <h3 id="evidence-draft-heading">Evidence-based assessment</h3>
-        <p role="status"><strong>Suggested disposition</strong> <span data-rating={draft.disposition}>{draft.label}</span></p>
-        <p>Review the indexed evidence below and edit the suggested ratings and reasons as needed.</p>
-        <p>{draft.finding}</p>
-        <p><strong>What to verify</strong> {draft.gap}</p>
-        <p>
-          <a href="#reference-documents">Browse the Malaysian reference catalogue</a>.
-        </p>
-        {draft.passages.length ? <ul className="reference-list">
-          {draft.passages.map(({ id, document, locator, pdfPage, summary }) =>
-            <ReferenceLink key={id} document={document} locator={locator} pdfPage={pdfPage}>
-              <p>{summary}</p>
-            </ReferenceLink>
-          )}
-        </ul> : <p>No verified passage is mapped to this clause.</p>}
-        {relatedReferences.length > 0 && <>
-          <h4>Related documents for follow-up</h4>
-          <ul className="reference-list">
-            {relatedReferences.map(({ document, reference }) =>
-              <ReferenceLink key={document.id} document={document} locator={reference.locator}
-                pdfPage={reference.pdfPage} />
-            )}
-          </ul>
-        </>}
-      </section>}
-      <form onSubmit={checkAssessment} noValidate>
-        <p className="intro">Green means no material concern. Amber means further information, consultation or safeguards are needed. Red means a material concern requires review.</p>
-        {checks.map(([name, prompt], index) => {
-          const { rating, reason } = results[index];
-          const ratingId = `assessment-rating-${index}`;
-          const reasonId = `assessment-reason-${index}`;
-          const missingRating = attempted && !rating;
-          const missingReason = attempted && !reason.trim();
-          return (
-            <fieldset className="proposal-topics assessment-check" key={name}>
-              <legend>{name}</legend>
-              <p>{prompt}</p>
-              <label htmlFor={ratingId}>Rating</label>
-              <select id={ratingId} value={rating} required data-rating={rating}
-                aria-invalid={missingRating}
-                aria-describedby={missingRating ? ratingId + "-error" : undefined}
-                onChange={(event) => updateResult(index, "rating", event.target.value)}>
-                <option value="">Select a rating</option>
-                {ratings.map((option) => <option key={option}>{option}</option>)}
-                {name === "Energy security" && <option>Not applicable</option>}
-              </select>
-              {missingRating && <p className="proposal-error" id={ratingId + "-error"}>Select a rating.</p>}
-              <label htmlFor={reasonId}>Reason</label>
-              <textarea id={reasonId} value={reason} rows={2} required
-                aria-invalid={missingReason}
-                aria-describedby={missingReason ? reasonId + "-error" : undefined}
-                onChange={(event) => updateResult(index, "reason", event.target.value)} />
-              {missingReason && <p className="proposal-error" id={reasonId + "-error"}>Enter a reason.</p>}
-            </fieldset>
-          );
-        })}
-        <fieldset className="proposal-topics assessment-check">
-          <legend>Evidence (optional)</legend>
-          <label htmlFor="assessment-evidence-note">Evidence notes</label>
-          <textarea id="assessment-evidence-note" rows={3} value={evidenceNote}
-            onChange={(event) => { setEvidenceNote(event.target.value); onEdit(); }} />
-          <label htmlFor="assessment-reference">Malaysian reference</label>
-          <div className="assessment-reference-picker">
-            <select id="assessment-reference" value={nextReference}
-              onChange={(event) => setNextReference(event.target.value)}>
-              <option value="">Select a reference</option>
-              {documents.filter((document) => !evidenceIds.includes(document.id)).map((document) => (
-                <option key={document.id} value={document.id}>{document.title}</option>
-              ))}
-            </select>
-            <button type="button" disabled={!nextReference} onClick={() => {
-              setEvidenceIds((previous) => [...previous, nextReference]);
-              setNextReference("");
-              onEdit();
-            }}>Add reference</button>
-          </div>
-          <ul className="reference-list assessment-evidence">
-            {evidenceReferences.map(({ document, reference }) => {
-              return <ReferenceLink key={document.id} document={document} locator={reference?.locator}
-                pdfPage={reference?.pdfPage}>
-                <button type="button" aria-label={`Remove ${document.title}`} onClick={() => {
-                  setEvidenceIds((previous) => previous.filter((item) => item !== document.id));
-                  onEdit();
-                }}>Remove</button>
-              </ReferenceLink>;
+    <>
+      <section className="workflow-panel assessment" aria-labelledby="assessment-heading" hidden={step !== 1}>
+        <div className={draft ? "assessment-grid" : undefined}>
+          <header className="assessment-summary screen-header">
+            <h2 ref={heading} id="assessment-heading" tabIndex={-1}>Assess the clause</h2>
+            <h3>{source.title}</h3>
+            {source.sourceStatus && <p>{source.sourceStatus}</p>}
+            <ul className="tags" aria-label="Assessment topics">
+              {source.topics.map((topic) => <li key={topic}>{topic}</li>)}
+            </ul>
+            <p className="wording-label">{source.wordingLabel}</p>
+            <p className="proposal-wording">{source.wording}</p>
+            {source.sourceUrl && <p><a href={source.sourceUrl} target="_blank" rel="noopener">
+              Open official treaty PDF (new tab)
+            </a></p>}
+            {suggestion && !draft && <button className="proposal-button assessment-start" type="button"
+              onClick={generateAssessment}>Generate assessment</button>}
+          </header>
+          {draft && <aside className="assessment-context" aria-labelledby="evidence-draft-heading">
+            <h3 id="evidence-draft-heading">Evidence-based assessment</h3>
+            <p role="status"><strong>Suggested disposition</strong> <span data-rating={draft.disposition}>{draft.label}</span></p>
+            <p>Review the indexed evidence below and edit the suggested ratings and reasons as needed.</p>
+            <p>{draft.finding}</p>
+            <p><strong>What to verify</strong> {draft.gap}</p>
+            <p>
+              <a href="#reference-documents">Browse the Malaysian reference catalogue</a>.
+            </p>
+            {draft.passages.length ? <ul className="reference-list">
+              {draft.passages.map(({ id, document, locator, pdfPage, summary }) =>
+                <ReferenceLink key={id} document={document} locator={locator} pdfPage={pdfPage}>
+                  <p>{summary}</p>
+                </ReferenceLink>
+              )}
+            </ul> : <p>No verified passage is mapped to this clause.</p>}
+            {relatedReferences.length > 0 && <>
+              <h4>Related documents for follow-up</h4>
+              <ul className="reference-list">
+                {relatedReferences.map(({ document, reference }) =>
+                  <ReferenceLink key={document.id} document={document} locator={reference.locator}
+                    pdfPage={reference.pdfPage} />
+                )}
+              </ul>
+            </>}
+          </aside>}
+          <form className="assessment-ratings" onSubmit={checkAssessment} noValidate>
+            <p className="intro">Green means no material concern. Amber means further information, consultation or safeguards are needed. Red means a material concern requires review.</p>
+            {checks.map(([name, prompt], index) => {
+              const { rating, reason } = results[index];
+              const ratingId = `assessment-rating-${index}`;
+              const reasonId = `assessment-reason-${index}`;
+              const missingRating = attempted && !rating;
+              const missingReason = attempted && !reason.trim();
+              return (
+                <fieldset className="proposal-topics assessment-check" key={name}>
+                  <legend>{name}</legend>
+                  <p>{prompt}</p>
+                  <label htmlFor={ratingId}>Rating</label>
+                  <select id={ratingId} value={rating} required data-rating={rating}
+                    aria-invalid={missingRating}
+                    aria-describedby={missingRating ? ratingId + "-error" : undefined}
+                    onChange={(event) => updateResult(index, "rating", event.target.value)}>
+                    <option value="">Select a rating</option>
+                    {ratings.map((option) => <option key={option}>{option}</option>)}
+                    {name === "Energy security" && <option>Not applicable</option>}
+                  </select>
+                  {missingRating && <p className="proposal-error" id={ratingId + "-error"}>Select a rating.</p>}
+                  <label htmlFor={reasonId}>Reason</label>
+                  <textarea id={reasonId} value={reason} rows={2} required
+                    aria-invalid={missingReason}
+                    aria-describedby={missingReason ? reasonId + "-error" : undefined}
+                    onChange={(event) => updateResult(index, "reason", event.target.value)} />
+                  {missingReason && <p className="proposal-error" id={reasonId + "-error"}>Enter a reason.</p>}
+                </fieldset>
+              );
             })}
-          </ul>
-        </fieldset>
-        <div className="position-actions">
-          <button className="proposal-button" type="submit">Check assessment</button>
-          {complete && !drafting && <button type="button" onClick={() => setDrafting(true)}>
-            Draft a position
-          </button>}
+            <fieldset className="proposal-topics assessment-check">
+              <legend>Evidence (optional)</legend>
+              <label htmlFor="assessment-evidence-note">Evidence notes</label>
+              <textarea id="assessment-evidence-note" rows={3} value={evidenceNote}
+                onChange={(event) => { setEvidenceNote(event.target.value); onEdit(); }} />
+              <label htmlFor="assessment-reference">Malaysian reference</label>
+              <div className="assessment-reference-picker">
+                <select id="assessment-reference" value={nextReference}
+                  onChange={(event) => setNextReference(event.target.value)}>
+                  <option value="">Select a reference</option>
+                  {documents.filter((document) => !evidenceIds.includes(document.id)).map((document) => (
+                    <option key={document.id} value={document.id}>{document.title}</option>
+                  ))}
+                </select>
+                <button type="button" disabled={!nextReference} onClick={() => {
+                  setEvidenceIds((previous) => [...previous, nextReference]);
+                  setNextReference("");
+                  onEdit();
+                }}>Add reference</button>
+              </div>
+              <ul className="reference-list assessment-evidence">
+                {evidenceReferences.map(({ document, reference }) => {
+                  return <ReferenceLink key={document.id} document={document} locator={reference?.locator}
+                    pdfPage={reference?.pdfPage}>
+                    <button type="button" aria-label={`Remove ${document.title}`} onClick={() => {
+                      setEvidenceIds((previous) => previous.filter((item) => item !== document.id));
+                      onEdit();
+                    }}>Remove</button>
+                  </ReferenceLink>;
+                })}
+              </ul>
+            </fieldset>
+            <div className="position-actions">
+              <button type="button" onClick={() => onStep(0)}>Back to clause selection</button>
+              <button className="proposal-button" type="submit">Continue to draft</button>
+            </div>
+            <p role="status" className={attempted ? "proposal-error" : "assessment-status"}>
+              {attempted ? "Complete the highlighted ratings and reasons." : ""}
+            </p>
+            <p className="proposal-note">Your assessment and draft position stay on this page until you refresh or close it.</p>
+          </form>
         </div>
-        <p role="status" className={attempted ? "proposal-error" : "assessment-status"}>
-          {complete ? "Assessment ready." : attempted ? "Complete the highlighted ratings and reasons." : ""}
-        </p>
-      </form>
-      <PositionForm visible={complete && drafting} sourceTitle={source.title} assessmentText={assessmentText} onEdit={onEdit}
-        suggestedDisposition={draft?.disposition}
-        onBack={() => {
-          setDrafting(false);
-          heading.current?.focus();
-        }} />
-      <p className="proposal-note">Your assessment and draft position stay on this page until you refresh or close it.</p>
-    </section>
+      </section>
+      <PositionForm step={step} sourceTitle={source.title} assessmentText={assessmentText}
+        suggestedDisposition={draft?.disposition} onStep={onStep}
+        onSuccess={() => onPositionReady(true)}
+        onEdit={() => { onPositionReady(false); onEdit(); }} />
+    </>
   );
 }
