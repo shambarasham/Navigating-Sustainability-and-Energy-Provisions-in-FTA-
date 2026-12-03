@@ -4,18 +4,11 @@ import { useEffect, useRef, useState } from "react";
 import type { FormEvent } from "react";
 import type { AssessmentSource } from "./assessment-workflow";
 
-const topicOptions = [
-  "Energy and electricity",
-  "Climate change",
-  "Biodiversity",
-  "Forestry",
-  "General provisions",
-] as const;
-type Topic = (typeof topicOptions)[number];
+import topicOptions from "../data/proposal-topics.json";
 
 export default function ProposalForm({ onAssess }: { onAssess: (source: AssessmentSource) => void }) {
   const [wording, setWording] = useState("");
-  const [topics, setTopics] = useState<Topic[]>([]);
+  const [topics, setTopics] = useState<string[]>([]);
   const [attempted, setAttempted] = useState(false);
   const [reviewing, setReviewing] = useState(false);
   const wordingInput = useRef<HTMLTextAreaElement>(null);

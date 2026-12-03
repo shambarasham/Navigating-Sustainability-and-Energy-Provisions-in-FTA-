@@ -52,6 +52,8 @@ h1 {
   padding: .45rem .6rem;
   font: inherit;
 }
+.excerpt-filter { display: flex; align-items: center; gap: .35rem; }
+.excerpt-filter input { accent-color: var(--teal); }
 .clause-filter p { margin: 0; color: var(--muted); }
 .clause-list { display: grid; gap: .75rem; }
 .clause {

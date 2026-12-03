@@ -3,10 +3,7 @@ import { pathToFileURL } from "node:url";
 
 const requiredText = ["id", "agreement", "chapter", "article", "title", "wording", "sourceUrl"];
 const topics = new Set([
-  "Energy and electricity",
-  "Climate change",
-  "Biodiversity",
-  "Forestry",
+  ...readData("proposal-topics.json"),
   "Circular economy",
   "Cooperation",
   "Environmental governance",

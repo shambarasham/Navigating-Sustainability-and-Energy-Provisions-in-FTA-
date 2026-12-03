@@ -29,10 +29,10 @@ test("both complete chapters are indexed in treaty order", () => {
 });
 
 test("the four original paragraph excerpts remain under their parent articles", () => {
-  assert.deepEqual(
-    clauses.flatMap((clause) => (clause.provisions ?? []).map((provision) => provision.article)),
-    ["20.15(2)", "20.17(3)(a)", "12.7(1)", "12.9(2)(c)"],
-  );
+  const ids = new Set(clauses.flatMap((clause) => (clause.provisions ?? []).map((provision) => provision.article)));
+  for (const article of ["20.15(2)", "20.17(3)(a)", "12.7(1)", "12.9(2)(c)"]) {
+    assert.ok(ids.has(article), `Missing original excerpt for Article ${article}`);
+  }
 });
 
 test("the ministry catalogue and article references agree", () => {
@@ -45,4 +45,13 @@ test("the ministry catalogue and article references agree", () => {
   assert.throws(() => validateReferences(documents, {
     "cptpp-20-15": [{ referenceId: "missing", locator: "Section 3" }],
   }, clauses), /unknown reference ID missing/);
+});
+
+
+test("the clause bank has at least one treaty excerpt for each proposal topic", () => {
+  const topics = JSON.parse(readFileSync(new URL("../data/proposal-topics.json", import.meta.url), "utf8"));
+  for (const topic of topics) {
+    assert.ok(clauses.some((clause) => clause.topics.includes(topic) && clause.provisions?.length),
+      `Missing treaty excerpt for ${topic}`);
+  }
 });
