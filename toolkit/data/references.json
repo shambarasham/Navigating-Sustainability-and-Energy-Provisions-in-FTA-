@@ -523,5 +523,82 @@
     "publisher": "Energy Commission",
     "kind": "Act",
     "officialUrl": "https://www.st.gov.my/contents/2020/AKTA/Act%20610%20-%20Energy%20Commission%20Act%202001.pdf"
+  },
+  {
+    "id": "doe-refrigerant-regs",
+    "title": "Environmental Quality (Refrigerant Management) Regulations 2020",
+    "publisher": "Department of Environment",
+    "kind": "Regulations",
+    "officialUrl": "https://www.doe.gov.my/wp-content/uploads/2021/10/pua_20200302_PUA-79-refrigeran-2020-1.pdf"
+  },
+  {
+    "id": "marine-pollution-amendment",
+    "title": "Merchant Shipping (Amendment) Act 1991 (Act A792)",
+    "publisher": "Marine Department Malaysia",
+    "kind": "Act",
+    "officialUrl": "https://www.marine.gov.my/wp-content/uploads/2023/02/20220704112032-7aa54-act-a792.pdf"
+  },
+  {
+    "id": "marine-marpollist",
+    "title": "Applicable conventions for Malaysian-flagged ships",
+    "publisher": "Marine Department Malaysia",
+    "kind": "Guidance",
+    "officialUrl": "https://www.marine.gov.my/jlm/wp-content/uploads/APPENDIX-04.pdf"
+  },
+  {
+    "id": "doe-complaints",
+    "title": "Department of Environment pollution complaints channels",
+    "publisher": "Department of Environment",
+    "kind": "Administrative measure",
+    "officialUrl": "https://www.doe.gov.my/hubungi-kami/"
+  },
+  {
+    "id": "bheuu-napbhr",
+    "title": "National Action Plan on Business and Human Rights 2025–2030",
+    "publisher": "Legal Affairs Division",
+    "kind": "Action plan",
+    "officialUrl": "https://strapi.bheuu.gov.my/uploads/Malaysia_s_National_Action_Plan_on_Business_and_Human_Rights_2025_2030_a37b95279e.pdf"
+  },
+  {
+    "id": "mgtc-myhijau",
+    "title": "MyHIJAU Mark and Directory",
+    "publisher": "Malaysian Green Technology and Climate Change Corporation",
+    "kind": "Certification and recognition measure",
+    "officialUrl": "https://www.mgtc.gov.my/what-we-do/my-hijau/myhijau-mark/"
+  },
+  {
+    "id": "mpob-licence-criteria",
+    "title": "Criteria and Guidelines on MPOB Licence Application",
+    "publisher": "Malaysian Palm Oil Board",
+    "kind": "Licensing measure",
+    "officialUrl": "https://e-lesen.mpob.gov.my/document/CRITERIA%20AND%20GUIDELINES%20ON%20MPOB%20LICENSE%20APPLICATION_EnglishVersion_latest.pdf"
+  },
+  {
+    "id": "doe-eqa-act-127",
+    "title": "Environmental Quality Act 1974 (Act 127)",
+    "publisher": "Department of Environment",
+    "kind": "Act",
+    "officialUrl": "https://www.doe.gov.my/wp-content/uploads/2022/11/Environmental_Quality_Act_1974_-_ACT_127.pdf"
+  },
+  {
+    "id": "marine-floaters",
+    "title": "Guideline for Offshore Floating Facilities",
+    "publisher": "Marine Department Malaysia",
+    "kind": "Guidance",
+    "officialUrl": "https://www.marine.gov.my/jlm/wp-content/uploads/2023/03/dc868-goff.pdf"
+  },
+  {
+    "id": "st-grid-main",
+    "title": "Grid Code for Peninsular Malaysia – Main Code 2025",
+    "publisher": "Energy Commission",
+    "kind": "Grid code",
+    "officialUrl": "https://www.st.gov.my/contents/2025/gridcode/01-MainCode.pdf"
+  },
+  {
+    "id": "st-grid-additional",
+    "title": "Grid Code for Peninsular Malaysia – Additional Code 2025",
+    "publisher": "Energy Commission",
+    "kind": "Grid code",
+    "officialUrl": "https://www.st.gov.my/sites/default/files/2026-03/02-AddCode_compressed.pdf"
   }
 ]

@@ -16,8 +16,18 @@ test("each published article and excerpt has an assessment with resolvable evide
   assert.throws(() => validateAssessments(missingExcerpt, passages, documents, clauses),
     /Missing assessment for cptpp-20-15:20\.15\(2\)/);
   assert.throws(() => validateAssessments({
-    ...assessments, "cptpp-20-15:20.15(2)": { ...energy, passages: [] },
-  }, passages, documents, clauses), /Acceptable requires cited evidence/);
+    ...assessments, "cptpp-20-15:20.15(2)": { ...energy, evidence: [] },
+  }, passages, documents, clauses), /Acceptable requires cited direct support/);
+  assert.throws(() => validateAssessments({
+    ...assessments, "cptpp-20-15:20.15(2)": {
+      ...energy, evidence: energy.evidence.map((item) => ({ ...item, level: "context" })),
+    },
+  }, passages, documents, clauses), /Acceptable requires cited direct support/);
+  assert.throws(() => validateAssessments({
+    ...assessments, "cptpp-20-15:20.15(2)": {
+      ...energy, evidence: [{ ...energy.evidence[0], relevance: "" }],
+    },
+  }, passages, documents, clauses), /invalid evidence passages/);
 });
 
 test("the published clauses pass validation", () => {

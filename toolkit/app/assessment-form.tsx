@@ -115,10 +115,15 @@ export default function AssessmentForm({
       "", `System recommendation: ${draft.label}`,
       draft.finding,
       `Follow-up: ${draft.gap}`,
-      "", "Evidence used for the suggestion",
-      ...(draft.passages.length ? draft.passages.map(({ document, locator, pdfPage, summary }) =>
-        `${document.title} (${document.publisher}) · ${locator}\n${summary}\n${officialReferenceUrl(document, pdfPage)}`
-      ) : ["No verified passage is mapped to this clause."]),
+      "", "Malaysian laws, policies and measures checked",
+      ...(draft.passages.length ? draft.passages.map(({ document, locator, pdfPage, summary, supportLabel, relevance }) =>
+        [
+          `${document.title} (${document.kind} · ${document.publisher}) · ${locator}`,
+          `What the source says: ${summary}`,
+          `${supportLabel}: ${relevance}`,
+          officialReferenceUrl(document, pdfPage),
+        ].join("\n")
+      ) : ["No verified Malaysian passage is mapped to this clause."]),
     ] : []),
     ...(evidenceNote.trim() ? ["", "Evidence notes", evidenceNote.trim()] : []),
     ...(evidenceReferences.length ? [
@@ -159,19 +164,22 @@ ${officialReferenceUrl(document, reference?.pdfPage)}`;
           {draft && <aside className="assessment-context" aria-labelledby="evidence-draft-heading">
             <h3 id="evidence-draft-heading">Evidence-based assessment</h3>
             <p role="status"><strong>Suggested disposition</strong> <span data-rating={draft.disposition}>{draft.label}</span></p>
-            <p>Review the indexed evidence below and edit the suggested ratings and reasons as needed.</p>
             <p>{draft.finding}</p>
             <p><strong>What to verify</strong> {draft.gap}</p>
             <p>
               <a href="#reference-documents">Browse the Malaysian reference catalogue</a>.
             </p>
-            {draft.passages.length ? <ul className="reference-list">
-              {draft.passages.map(({ id, document, locator, pdfPage, summary }) =>
-                <ReferenceLink key={id} document={document} locator={locator} pdfPage={pdfPage}>
-                  <p>{summary}</p>
-                </ReferenceLink>
-              )}
-            </ul> : <p>No verified passage is mapped to this clause.</p>}
+            {draft.passages.length ? <>
+              <h4>Malaysian laws, policies and measures checked</h4>
+              <ul className="reference-list">
+                {draft.passages.map(({ id, document, locator, pdfPage, summary, level, supportLabel, relevance }) =>
+                  <ReferenceLink key={id} document={document} locator={locator} pdfPage={pdfPage}>
+                    <p><strong>What the source says</strong> {summary}</p>
+                    <p><strong className="evidence-support" data-support={level}>{supportLabel}</strong> {relevance}</p>
+                  </ReferenceLink>
+                )}
+              </ul>
+            </> : <p>No verified Malaysian passage is mapped to this clause.</p>}
             {relatedReferences.length > 0 && <>
               <h4>Related documents for follow-up</h4>
               <ul className="reference-list">

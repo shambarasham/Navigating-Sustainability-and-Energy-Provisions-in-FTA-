@@ -140,6 +140,9 @@ h1 {
 }
 .assessment-context [data-rating="Green"] { background: var(--mint); color: #064e45; }
 .assessment-context [data-rating="Amber"] { background: #fff1d6; color: #683900; }
+.evidence-support { display: block; }
+.evidence-support[data-support="direct"] { color: #064e45; }
+.evidence-support[data-support="partial"] { color: #683900; }
 @media (min-width: 52rem) {
   .assessment-grid {
     grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);

@@ -151,5 +151,75 @@
     "locator": "Five strategic thrusts and action plans",
     "summary": "Sets priorities for mineral sector governance, sustainable development, inventory, technology and value chain development.",
     "pdfPage": 31
+  },
+  "refrigerant-controls": {
+    "referenceId": "doe-refrigerant-regs",
+    "locator": "Regulations 3–4 and First and Second Schedules",
+    "summary": "Restricts the use of listed refrigerants when manufacturing or assembling refrigeration or air-conditioning equipment. Certain uses require prior written approval.",
+    "pdfPage": 14
+  },
+  "ship-pollution-powers": {
+    "referenceId": "marine-pollution-amendment",
+    "locator": "Part VA of the Merchant Shipping Ordinance, sections 306D–306F",
+    "summary": "Gives the Director of Marine powers to issue notices in cases of actual or likely escapes of oil or harmful substances. It provides for offences tied to the relevant requirements.",
+    "pdfPage": 86
+  },
+  "ship-conventions": {
+    "referenceId": "marine-marpollist",
+    "locator": "List of Applicable Conventions",
+    "summary": "Lists MARPOL Annexes I, II and V among the conventions applicable to Malaysian-flagged ships.",
+    "pdfPage": 1
+  },
+  "environment-complaints": {
+    "referenceId": "doe-complaints",
+    "locator": "Aduan Pencemaran",
+    "summary": "The Department of Environment receives pollution complaints in writing, by phone and through state offices."
+  },
+  "business-human-rights": {
+    "referenceId": "bheuu-napbhr",
+    "locator": "Government expectations of businesses, printed page 17",
+    "summary": "Sets expectations for human-rights due diligence, policies and grievance mechanisms for businesses.",
+    "pdfPage": 17
+  },
+  "green-recognition": {
+    "referenceId": "mgtc-myhijau",
+    "locator": "MyHIJAU Mark and Directory",
+    "summary": "Recognises certified green products and services in a directory used for green purchasing, including government procurement."
+  },
+  "palm-oil-certification": {
+    "referenceId": "mpob-licence-criteria",
+    "locator": "Oil palm fruit from own plantation over 100 acres, licence conditions",
+    "summary": "The listed licence class has an MSPO certification condition. The condition specifies a six-month period from licence approval.",
+    "pdfPage": 12
+  },
+  "eia-statutory-duty": {
+    "referenceId": "doe-eqa-act-127",
+    "locator": "Section 34A(1)–(2)",
+    "summary": "Provides for prescribing activities with significant environmental impacts and requires an environmental report before approval of a prescribed activity.",
+    "pdfPage": 36
+  },
+  "offshore-floaters": {
+    "referenceId": "marine-floaters",
+    "locator": "Section 2.2, Primary Level Agency or Authority Regulatory Requirements",
+    "summary": "Describes responsibilities of regulators for the safety, health and operation of offshore floating facilities.",
+    "pdfPage": 21
+  },
+  "grid-scope": {
+    "referenceId": "st-grid-main",
+    "locator": "Part I, IP.2.1–IP.2.3",
+    "summary": "Defines the Peninsular grid code’s users and describes the scope of planning, connection, operation, and scheduling and dispatch arrangements.",
+    "pdfPage": 10
+  },
+  "grid-renewable-monitoring": {
+    "referenceId": "st-grid-additional",
+    "locator": "Connection Code, CC.6.6.3.3",
+    "summary": "Provides for specifying an energy-input signal for power park modules, including solar, so that the system operator can monitor variable generation.",
+    "pdfPage": 118
+  },
+  "agricommodity-biodiversity": {
+    "referenceId": "nres-biodiversity-policy-en",
+    "locator": "Target 6",
+    "summary": "Sets a policy target for managing agrofood, agricommodity and fisheries production in a way that reduces impacts on biodiversity.",
+    "pdfPage": 26
   }
 }
