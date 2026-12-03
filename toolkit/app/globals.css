@@ -182,7 +182,8 @@ a span { font-weight: 400; }
 .assessment h3 { margin: 0 0 .65rem; font-size: 1.05rem; }
 .assessment-start { display: inline-block; margin: .5rem 0 .2rem .6rem; }
 .assessment-check label { display: block; margin: .3rem 0; font-weight: 650; }
-.assessment select, .assessment textarea, .assessment button:not(.proposal-button) {
+.assessment select, .assessment textarea, .assessment input[type="text"],
+.assessment button:not(.proposal-button) {
   max-width: 100%;
   border: 1px solid #769298;
   border-radius: .45rem;
@@ -204,3 +205,14 @@ a span { font-weight: 400; }
 .assessment-status { margin: .3rem 0 0; color: var(--teal); font-weight: 650; }
 .assessment-check { min-inline-size: 0; }
 .assessment-reference-picker select { flex: 1 1 15rem; }
+
+.position-draft {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+}
+.position-field { margin: .8rem 0; }
+.position-field label { display: block; margin-bottom: .3rem; font-weight: 650; }
+.position-field label span { color: var(--muted); font-weight: 400; }
+.position-field input { width: min(100%, 32rem); }
+.position-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
