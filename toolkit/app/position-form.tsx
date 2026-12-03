@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { FormEvent } from "react";
+import BriefingNote from "./briefing-note";
 
 const dispositions = [
   ["Green", "Acceptable"],
@@ -22,22 +23,25 @@ type Field = (typeof fields)[number]["id"];
 export default function PositionForm({
   visible,
   sourceTitle,
+  assessmentText,
   onEdit,
   onBack,
 }: {
   visible: boolean;
   sourceTitle: string;
+  assessmentText: string;
   onEdit: () => void;
   onBack: () => void;
 }) {
   const [values, setValues] = useState<Partial<Record<Field, string>>>({});
   const [attempted, setAttempted] = useState(false);
   const [complete, setComplete] = useState(false);
+  const [reviewing, setReviewing] = useState(false);
   const heading = useRef<HTMLHeadingElement>(null);
 
   useEffect(() => {
-    if (visible) heading.current?.focus();
-  }, [visible]);
+    if (visible && !reviewing) heading.current?.focus();
+  }, [visible, reviewing]);
 
   function updateField(field: Field, value: string) {
     setValues((previous) => ({ ...previous, [field]: value }));
@@ -55,6 +59,20 @@ export default function PositionForm({
     }
     setAttempted(false);
     setComplete(true);
+  }
+
+  if (visible && reviewing) {
+    const positionText = fields.flatMap(({ id, label }) => {
+      const value = values[id]?.trim();
+      if (!value) return [];
+      if (id === "disposition") {
+        const meaning = dispositions.find(([rating]) => rating === value)?.[1];
+        return [`${label}: ${value} · ${meaning}`];
+      }
+      return [`${label}: ${value}`];
+    });
+    return <BriefingNote text={["Draft for review", "", assessmentText, "", "Proposed position", ...positionText].join("\n")}
+      onBack={() => setReviewing(false)} />;
   }
 
   return (
@@ -99,6 +117,7 @@ export default function PositionForm({
         <div className="position-actions">
           <button type="button" onClick={onBack}>Back to assessment</button>
           <button className="proposal-button" type="submit">Check draft position</button>
+          {complete && <button type="button" onClick={() => setReviewing(true)}>Review briefing note</button>}
         </div>
         <p role="status" className={attempted ? "proposal-error" : "assessment-status"}>
           {complete ? "Draft position ready." : attempted ? "Complete the highlighted fields." : ""}
