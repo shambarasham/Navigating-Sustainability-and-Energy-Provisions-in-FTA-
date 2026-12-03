@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type publishedClauses from "../data/clauses.json";
 import AssessmentForm from "./assessment-form";
 import ClauseList from "./clause-list";
@@ -18,6 +18,9 @@ export type AssessmentSource = {
   references?: ArticleReference[];
 };
 
+const stepLabels = ["Choose a clause", "Assess the clause", "Draft a position", "Review and copy"] as const;
+export type AssessmentStep = 0 | 1 | 2 | 3;
+
 export default function AssessmentWorkflow({
   clauses,
   documents,
@@ -28,15 +31,29 @@ export default function AssessmentWorkflow({
   references: Record<string, ArticleReference[]>;
 }) {
   const [source, setSource] = useState<AssessmentSource | null>(null);
+  const [step, setStep] = useState<AssessmentStep>(0);
+  const [assessmentReady, setAssessmentReady] = useState(false);
+  const [positionReady, setPositionReady] = useState(false);
+  const [showProposal, setShowProposal] = useState(false);
   const dirty = useRef(false);
-  const heading = useRef<HTMLHeadingElement>(null);
+  const chooseHeading = useRef<HTMLHeadingElement>(null);
+  const hasNavigated = useRef(false);
+
+  useEffect(() => {
+    if (step === 0 && hasNavigated.current) chooseHeading.current?.focus();
+  }, [step]);
+
+  function moveTo(next: AssessmentStep) {
+    hasNavigated.current = true;
+    setStep(next);
+  }
 
   function startAssessment(next: AssessmentSource) {
     const sameSource = source?.id === next.id &&
       source.wording === next.wording &&
       source.topics.join("\n") === next.topics.join("\n");
     if (sameSource) {
-      heading.current?.focus();
+      moveTo(1);
       return;
     }
     if (dirty.current && !window.confirm("Start a new assessment? This will clear the current ratings, reasons, evidence and draft position.")) {
@@ -44,20 +61,55 @@ export default function AssessmentWorkflow({
     }
 
     dirty.current = false;
+    setAssessmentReady(false);
+    setPositionReady(false);
     setSource(next);
+    moveTo(1);
   }
 
   return (
     <>
+      <nav className="workflow-steps" aria-label="Assessment steps">
+        {stepLabels.map((label, index) => (
+          <button className="workflow-step" key={label} type="button"
+            aria-current={step === index ? "step" : undefined}
+            disabled={index === 1 ? !source : index === 2 ? !assessmentReady : index === 3 && !positionReady}
+            onClick={() => moveTo(index as AssessmentStep)}>
+            <span aria-hidden="true">{index + 1}</span>{label}
+          </button>
+        ))}
+      </nav>
+      <section className="workflow-panel" aria-labelledby="choose-heading" hidden={step !== 0}>
+        <header className="screen-header">
+          <h2 id="choose-heading" ref={chooseHeading} tabIndex={-1}>Choose a clause</h2>
+          <p className="intro">Select a published article or paste an illustrative proposal.</p>
+        </header>
+        <div className="source-tools">
+          <div className="source-switch" aria-label="Clause source" role="group">
+            <button type="button" aria-pressed={!showProposal} aria-controls="published-source"
+              onClick={() => setShowProposal(false)}>Clause bank</button>
+            <button type="button" aria-pressed={showProposal} aria-controls="pasted-source"
+              onClick={() => setShowProposal(true)}>Paste a proposal</button>
+          </div>
+          <a href="#reference-documents">Malaysian reference catalogue</a>
+        </div>
+        <div id="published-source" hidden={showProposal}>
+          <ClauseList clauses={clauses} documents={documents} references={references} onAssess={startAssessment} />
+        </div>
+        <div id="pasted-source" hidden={!showProposal}>
+          <ProposalForm onAssess={startAssessment} />
+        </div>
+      </section>
       {source && <AssessmentForm
         key={JSON.stringify([source.id, source.wording, source.topics])}
         source={source}
         documents={documents}
-        heading={heading}
+        step={step}
+        onStep={moveTo}
+        onAssessmentReady={setAssessmentReady}
+        onPositionReady={setPositionReady}
         onEdit={() => { dirty.current = true; }}
       />}
-      <ProposalForm onAssess={startAssessment} />
-      <ClauseList clauses={clauses} documents={documents} references={references} onAssess={startAssessment} />
     </>
   );
 }

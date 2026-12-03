@@ -10,9 +10,10 @@
   font: 1rem/1.55 system-ui, sans-serif;
 }
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 body { margin: 0; }
 .shell {
-  width: min(100% - 2rem, 52rem);
+  width: min(100% - 2rem, 68rem);
   margin-inline: auto;
 }
 .masthead {
@@ -21,18 +22,141 @@ body { margin: 0; }
   background: var(--navy);
   color: #fff;
 }
-.masthead p { margin: 0; }
-.masthead p:first-child { color: #c9e6e0; }
-.product {
-  font-size: clamp(1.2rem, 4vw, 1.65rem);
-  font-weight: 700;
+.brand { display: flex; align-items: center; gap: .9rem; }
+.brand-mark {
+  display: grid;
+  place-items: center;
+  flex: 0 0 2.65rem;
+  height: 2.65rem;
+  border-radius: .65rem;
+  background: #1a514f;
 }
-main { padding-block: 2rem 3rem; }
+.brand-mark i {
+  width: 1.05rem;
+  height: 1.2rem;
+  border-left: 3px solid #b9e7da;
+  border-bottom: 3px solid #b9e7da;
+  transform: skew(-13deg);
+}
+main { padding-block: 1.5rem 2.25rem; }
 h1 {
   margin: 0;
-  font-size: clamp(1.75rem, 6vw, 2.5rem);
+  font-size: clamp(1.4rem, 3vw, 2rem);
   line-height: 1.15;
   letter-spacing: -.035em;
+}
+.workflow-steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: .6rem;
+  margin-bottom: 1.35rem;
+}
+.workflow-step, .source-switch button, .position-actions button:not(.proposal-button) {
+  padding: .55rem .8rem;
+  border: 1px solid var(--line);
+  border-radius: .55rem;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+.workflow-step {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  min-height: 3.45rem;
+  text-align: left;
+  font-size: .9rem;
+}
+.workflow-step span {
+  display: grid;
+  flex: 0 0 1.65rem;
+  height: 1.65rem;
+  place-items: center;
+  border-radius: 50%;
+  background: #f4f7f7;
+}
+.workflow-step:disabled { color: var(--muted); cursor: default; }
+.workflow-step[aria-current="step"], .source-switch button[aria-pressed="true"] {
+  border-color: #78ada3;
+  background: var(--mint);
+  color: #064d47;
+}
+.workflow-step[aria-current="step"] span { background: var(--teal); color: #fff; }
+.workflow-panel, .reference-drawer {
+  min-width: 0;
+  padding: clamp(1rem, 3vw, 1.5rem);
+  border: 1px solid var(--line);
+  border-radius: .8rem;
+  background: #fff;
+  box-shadow: 0 2px 5px #102b3b07;
+}
+.workflow-panel h2 {
+  margin: 0 0 .55rem;
+  font-size: clamp(1.45rem, 4vw, 2rem);
+  line-height: 1.15;
+  letter-spacing: -.035em;
+}
+.screen-header { margin-bottom: 1.2rem; }
+.screen-header > :last-child { margin-bottom: 0; }
+.source-tools, .source-switch { display: flex; flex-wrap: wrap; gap: .5rem; }
+.source-tools { justify-content: space-between; align-items: center; margin-bottom: 1rem; }
+.agreement-group { margin-top: 1.25rem; }
+.agreement-group h3 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .4rem .85rem;
+  margin: 0;
+  padding: .55rem .8rem;
+  border-radius: .5rem;
+  background: var(--navy);
+  color: #fff;
+}
+.agreement-group small { color: #d0e9e5; font-weight: 500; }
+.agreement-chapter { margin-top: .8rem; }
+.agreement-chapter h4 { margin: 0 0 .45rem; }
+.agreement-chapter summary { background: #f6fbf9; }
+.assessment-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.assessment-ratings { min-width: 0; }
+.assessment-context {
+  min-width: 0;
+  margin-bottom: 1rem;
+  padding: 1rem;
+  border: 1px solid #9abfb6;
+  border-radius: .55rem;
+  background: #f6fbf9;
+}
+.assessment-context h4, .assessment-context p { margin: .55rem 0; }
+.assessment-context [data-rating] {
+  display: inline-block;
+  padding: .1rem .5rem;
+  border-radius: 1rem;
+  font-weight: 650;
+}
+.assessment-context [data-rating="Green"] { background: var(--mint); color: #064e45; }
+.assessment-context [data-rating="Amber"] { background: #fff1d6; color: #683900; }
+.evidence-support { display: block; }
+.evidence-support[data-support="direct"] { color: #064e45; }
+.evidence-support[data-support="partial"] { color: #683900; }
+@media (min-width: 52rem) {
+  .assessment-grid {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    grid-template-areas: "summary context" "ratings context";
+    column-gap: 1.1rem;
+    align-items: start;
+  }
+  .assessment-summary { grid-area: summary; }
+  .assessment-context { grid-area: context; }
+  .assessment-ratings { grid-area: ratings; }
+}
+@media (max-width: 40rem) {
+  .workflow-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .brand { gap: .6rem; }
 }
 .intro { margin: .55rem 0 1.4rem; color: var(--muted); }
 .clause-filter {
@@ -94,6 +218,19 @@ summary:hover, details[open] > summary { background: var(--mint); }
 }
 .wording-label { margin: 0; font-weight: 650; }
 .article-summary { margin: .3rem 0 .8rem; }
+.treaty-article { margin-top: 1rem; }
+.treaty-article h3 { margin: 0 0 .4rem; font-size: 1.05rem; }
+.treaty-wording {
+  max-height: 27rem;
+  overflow: auto;
+  padding: .8rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: .5rem;
+  background: #f6fbf9;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.treaty-article p { margin: .3rem 0; }
 .provision {
   margin-top: 1rem;
   padding-top: .85rem;
@@ -109,7 +246,9 @@ a { color: var(--teal); font-weight: 650; text-underline-offset: .2em; }
 a span { font-weight: 400; }
 :focus-visible { outline: 3px solid #00729a; outline-offset: 3px; }
 
-.reference-jump { margin: 0 0 1.4rem; }
+.reference-drawer { margin-top: 1.25rem; padding: 0; }
+.reference-drawer > summary { font-weight: 650; }
+.reference-drawer .reference-catalogue { margin: 0; padding: 1rem 1.2rem 1.25rem; }
 .reference-catalogue {
   margin-top: 2rem;
   padding-top: 1.6rem;
@@ -179,13 +318,11 @@ a span { font-weight: 400; }
 .proposal-note { margin: .8rem 0 0; color: var(--muted); font-size: .9rem; }
 .proposal .proposal-error { margin: .3rem 0 .65rem; color: #982d38; font-weight: 650; }
 
-.assessment { padding: 1rem 1.2rem; margin-bottom: 1.4rem; }
-.assessment h2 { margin: 0 0 .55rem; }
 .assessment h3 { margin: 0 0 .65rem; font-size: 1.05rem; }
 .assessment-start { display: inline-block; margin: .5rem 0 .2rem .6rem; }
 .assessment-check label { display: block; margin: .3rem 0; font-weight: 650; }
-.assessment select, .assessment textarea, .assessment input[type="text"],
-.assessment button:not(.proposal-button) {
+.assessment select, .workflow-panel textarea, .position-draft select, .position-draft input[type="text"],
+.assessment-reference-picker button, .assessment-evidence button {
   max-width: 100%;
   border: 1px solid #769298;
   border-radius: .45rem;
@@ -194,8 +331,9 @@ a span { font-weight: 400; }
   background: #fff;
   font: inherit;
 }
-.assessment textarea { display: block; width: 100%; resize: vertical; }
-.assessment [aria-invalid="true"] { border-color: #982d38; }
+.workflow-panel textarea { display: block; width: 100%; resize: vertical; }
+.workflow-panel [aria-invalid="true"] { border-color: #982d38; }
+.workflow-panel .proposal-error { color: #982d38; font-weight: 650; }
 .assessment select[data-rating="Green"] { background: var(--mint); color: #064e45; }
 .assessment select[data-rating="Amber"] { background: #fff1d6; color: #683900; }
 .assessment select[data-rating="Red"] { background: #fbe5e8; color: #811d2a; }
@@ -208,18 +346,13 @@ a span { font-weight: 400; }
 .assessment-check { min-inline-size: 0; }
 .assessment-reference-picker select { flex: 1 1 15rem; }
 
-.position-draft {
-  margin-top: 1.25rem;
-  padding-top: 1rem;
-  border-top: 1px solid var(--line);
-}
 .position-field { margin: .8rem 0; }
 .position-field label { display: block; margin-bottom: .3rem; font-weight: 650; }
 .position-field label span { color: var(--muted); font-weight: 400; }
 .position-field input { width: min(100%, 32rem); }
-.position-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+.position-actions { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: .5rem; }
 
-.assessment .briefing-preview {
+.position-draft .briefing-preview {
   margin-top: .4rem;
   background: #f4f7f7;
   font-family: ui-monospace, monospace;

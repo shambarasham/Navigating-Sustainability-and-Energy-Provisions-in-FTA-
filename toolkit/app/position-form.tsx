@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { FormEvent } from "react";
 import BriefingNote from "./briefing-note";
+import type { AssessmentStep } from "./assessment-workflow";
 
 const dispositions = [
   ["Green", "Acceptable"],
@@ -21,34 +22,33 @@ const fields = [
 type Field = (typeof fields)[number]["id"];
 
 export default function PositionForm({
-  visible,
+  step,
   sourceTitle,
   assessmentText,
   suggestedDisposition,
   onEdit,
-  onBack,
+  onStep,
+  onSuccess,
 }: {
-  visible: boolean;
+  step: AssessmentStep;
   sourceTitle: string;
   assessmentText: string;
   suggestedDisposition?: string;
   onEdit: () => void;
-  onBack: () => void;
+  onStep: (step: AssessmentStep) => void;
+  onSuccess: () => void;
 }) {
   const [edits, setEdits] = useState<Partial<Record<Field, string>>>({});
   const values = { disposition: suggestedDisposition, ...edits };
   const [attempted, setAttempted] = useState(false);
-  const [complete, setComplete] = useState(false);
-  const [reviewing, setReviewing] = useState(false);
   const heading = useRef<HTMLHeadingElement>(null);
 
   useEffect(() => {
-    if (visible && !reviewing) heading.current?.focus();
-  }, [visible, reviewing]);
+    if (step === 2) heading.current?.focus();
+  }, [step]);
 
   function updateField(field: Field, value: string) {
     setEdits((previous) => ({ ...previous, [field]: value }));
-    setComplete(false);
     onEdit();
   }
 
@@ -61,10 +61,11 @@ export default function PositionForm({
       return;
     }
     setAttempted(false);
-    setComplete(true);
+    onSuccess();
+    onStep(3);
   }
 
-  if (visible && reviewing) {
+  if (step === 3) {
     const positionText = fields.flatMap(({ id, label }) => {
       const value = values[id]?.trim();
       if (!value) return [];
@@ -75,11 +76,11 @@ export default function PositionForm({
       return [`${label}: ${value}`];
     });
     return <BriefingNote text={["Draft for review", "", assessmentText, "", "Proposed position", ...positionText].join("\n")}
-      onBack={() => setReviewing(false)} />;
+      onBack={() => onStep(2)} />;
   }
 
   return (
-    <section className="position-draft" aria-labelledby="position-heading" hidden={!visible}>
+    <section className="workflow-panel position-draft" aria-labelledby="position-heading" hidden={step !== 2}>
       <h2 ref={heading} id="position-heading" tabIndex={-1}>Draft a position</h2>
       <p>{sourceTitle}</p>
       <form onSubmit={checkPosition} noValidate>
@@ -118,12 +119,11 @@ export default function PositionForm({
           );
         })}
         <div className="position-actions">
-          <button type="button" onClick={onBack}>Back to assessment</button>
-          <button className="proposal-button" type="submit">Check draft position</button>
-          {complete && <button type="button" onClick={() => setReviewing(true)}>Review briefing note</button>}
+          <button type="button" onClick={() => onStep(1)}>Back to assessment</button>
+          <button className="proposal-button" type="submit">Review briefing note</button>
         </div>
         <p role="status" className={attempted ? "proposal-error" : "assessment-status"}>
-          {complete ? "Draft position ready." : attempted ? "Complete the highlighted fields." : ""}
+          {attempted ? "Complete the highlighted fields." : ""}
         </p>
       </form>
     </section>

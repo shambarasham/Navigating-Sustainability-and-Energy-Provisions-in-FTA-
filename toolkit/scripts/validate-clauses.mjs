@@ -134,16 +134,18 @@ export function validateAssessments(assessments, passages, documents, clauses) {
     if (!assessment.finding?.trim() || !assessment.gap?.trim()) {
       throw new Error(`Assessment ${id}: expected a finding and a follow-up`);
     }
-    if (!Array.isArray(assessment.passages) ||
-        assessment.passages.some((key) => !Object.hasOwn(passages, key)) ||
-        new Set(assessment.passages).size !== assessment.passages.length) {
+    if (!Array.isArray(assessment.evidence) ||
+        assessment.evidence.some((item) => !item || !Object.hasOwn(passages, item.passageId) ||
+          !["direct", "partial", "context"].includes(item.level) ||
+          typeof item.relevance !== "string" || !item.relevance.trim()) ||
+        new Set(assessment.evidence.map(({ passageId }) => passageId)).size !== assessment.evidence.length) {
       throw new Error(`Assessment ${id}: invalid evidence passages`);
     }
     if (assessment.acceptable !== undefined && typeof assessment.acceptable !== "boolean") {
       throw new Error(`Assessment ${id}: invalid acceptable flag`);
     }
-    if (assessment.acceptable && !assessment.passages.length) {
-      throw new Error(`Assessment ${id}: Acceptable requires cited evidence`);
+    if (assessment.acceptable && !assessment.evidence.some(({ level }) => level === "direct")) {
+      throw new Error(`Assessment ${id}: Acceptable requires cited direct support`);
     }
   }
 }

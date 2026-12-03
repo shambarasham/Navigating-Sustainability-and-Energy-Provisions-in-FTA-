@@ -1,612 +1,1191 @@
 {
   "cptpp-20-1": {
-    "passages": [],
     "finding": "The chapter defines the environmental terms used to interpret its obligations.",
-    "gap": "Compare coverage of Malaysian environmental laws and any treaty exclusions."
+    "gap": "Compare coverage of Malaysian environmental laws and any treaty exclusions.",
+    "evidence": []
   },
   "cptpp-20-2": {
-    "passages": [
-      "biodiversity-mainstreaming",
-      "climate-transition"
-    ],
     "finding": "Malaysian policy integrates environmental objectives into development and energy planning.",
-    "gap": "Confirm how trade and environmental agencies jointly track these objectives."
+    "gap": "Confirm how trade and environmental agencies jointly track these objectives.",
+    "evidence": [
+      {
+        "passageId": "biodiversity-mainstreaming",
+        "level": "partial",
+        "relevance": "Integrating biodiversity into development planning supports the conservation objective."
+      },
+      {
+        "passageId": "climate-transition",
+        "level": "partial",
+        "relevance": "Renewable electricity and energy-efficiency measures support the chapter’s environmental objectives in the energy sector."
+      }
+    ]
   },
   "cptpp-20-3": {
-    "passages": [
-      "eia",
-      "forest-enforcement"
-    ],
     "finding": "Sector measures provide examples of environmental protection and enforcement.",
-    "gap": "Check for waivers or recurring enforcement failures affecting trade."
+    "gap": "Check for waivers or recurring enforcement failures affecting trade.",
+    "evidence": [
+      {
+        "passageId": "eia-statutory-duty",
+        "level": "partial",
+        "relevance": "The reporting duty is an example of maintaining domestic environmental protection before approvals."
+      },
+      {
+        "passageId": "eia",
+        "level": "partial",
+        "relevance": "Identifies the project categories to which that assessment regime applies."
+      },
+      {
+        "passageId": "forest-enforcement",
+        "level": "context",
+        "relevance": "The strategy identifies enforcement priorities to check when assessing effective enforcement in practice."
+      }
+    ]
   },
   "cptpp-20-4": {
-    "passages": [
-      "ndc-target",
-      "wildlife-permits"
-    ],
     "finding": "The NDC and scheduled-species controls illustrate measures relevant to multilateral agreements.",
-    "gap": "Check Malaysia’s implementation status agreement by agreement."
+    "gap": "Check Malaysia’s implementation status agreement by agreement.",
+    "evidence": [
+      {
+        "passageId": "ndc-target",
+        "level": "partial",
+        "relevance": "The NDC records one climate commitment relevant to implementation of multilateral environmental agreements."
+      },
+      {
+        "passageId": "wildlife-permits",
+        "level": "partial",
+        "relevance": "Scheduled-species permit offences give an example of domestic implementation for international wildlife trade."
+      }
+    ]
   },
   "cptpp-20-5": {
-    "passages": [],
-    "finding": "Ozone protection measures require verification.",
-    "gap": "Verify current controls for ozone-depleting substances, import licensing and relevant Montreal Protocol schedules."
+    "finding": "Malaysia regulates the use of specified refrigerants in equipment manufacturing and assembly.",
+    "gap": "Match the regulated substances and activities against the provision and the Montreal Protocol. Verify applicable import controls, exceptions and enforcement records.",
+    "evidence": [
+      {
+        "passageId": "refrigerant-controls",
+        "level": "direct",
+        "relevance": "The manufacturing and assembly restrictions are concrete controls for the listed refrigerants relevant to ozone protection."
+      }
+    ]
   },
   "cptpp-20-6": {
-    "passages": [],
-    "finding": "Ship-source pollution measures require verification.",
-    "gap": "Check port enforcement, maritime pollution legislation and relevant MARPOL annexes."
+    "finding": "Malaysia has powers to address actual or likely ship-source discharges and publishes applicable MARPOL conventions for its flagged ships.",
+    "gap": "Confirm obligations by MARPOL annex and ship class, including discharge limits, port reception facilities and enforcement practice.",
+    "evidence": [
+      {
+        "passageId": "ship-pollution-powers",
+        "level": "direct",
+        "relevance": "The Marine Director’s notice powers address escapes or likely escapes from ships within the statutory scope."
+      },
+      {
+        "passageId": "ship-conventions",
+        "level": "partial",
+        "relevance": "The guidance identifies applicable MARPOL annexes for Malaysian-flagged ships, leaving port enforcement and other coverage to verify."
+      }
+    ]
   },
   "cptpp-20-7": {
-    "passages": [
-      "eia"
-    ],
     "finding": "The EIA order provides a procedure for prescribed projects.",
-    "gap": "Verify access to remedies and procedural rights across environmental enforcement proceedings."
+    "gap": "Verify access to remedies and procedural rights across environmental enforcement proceedings.",
+    "evidence": [
+      {
+        "passageId": "eia-statutory-duty",
+        "level": "context",
+        "relevance": "The Act establishes a project reporting duty before approval. Access to enforcement proceedings and remedies needs separate evidence."
+      },
+      {
+        "passageId": "eia",
+        "level": "context",
+        "relevance": "Public comment on prescribed reports is a project procedure. The article also concerns procedural rights in enforcement matters."
+      }
+    ]
   },
   "cptpp-20-8": {
-    "passages": [
-      "eia",
-      "ndc-consultation"
-    ],
     "finding": "Malaysia has project-specific public comment and climate-policy consultation mechanisms.",
-    "gap": "Check public access to information and participation across the wider scope of this article."
+    "gap": "Check public access to information and participation across the wider scope of this article.",
+    "evidence": [
+      {
+        "passageId": "eia",
+        "level": "direct",
+        "relevance": "The duty to display Second Schedule reports and obtain comments provides a route for public participation on covered projects."
+      },
+      {
+        "passageId": "ndc-consultation",
+        "level": "partial",
+        "relevance": "The consultation record illustrates participation in climate-policy development."
+      }
+    ]
   },
   "cptpp-20-9": {
-    "passages": [],
-    "finding": "A chapter-specific public submissions process requires verification.",
-    "gap": "Identify the responsible authority, submission channels and response practice."
+    "finding": "Malaysia operates pollution complaints channels. Evidence is needed for the CPTPP procedure for written submissions and responses.",
+    "gap": "Confirm which authority receives CPTPP-related submissions, the submission requirements, how responses are issued and published, and the relevant timelines.",
+    "evidence": [
+      {
+        "passageId": "environment-complaints",
+        "level": "context",
+        "relevance": "Pollution complaints may provide enforcement leads. The treaty’s written submissions and response procedure still needs separate confirmation."
+      }
+    ]
   },
   "cptpp-20-10": {
-    "passages": [],
-    "finding": "Evidence of a cross-sector voluntary corporate social responsibility mechanism is missing.",
-    "gap": "Identify applicable guidance and sector-specific implementation."
+    "finding": "The national business and human rights plan supports voluntary uptake of responsible business practices.",
+    "gap": "Check sector-specific environmental responsibility programmes, how firms are encouraged to use them, and evidence of participation.",
+    "evidence": [
+      {
+        "passageId": "business-human-rights",
+        "level": "partial",
+        "relevance": "The national plan encourages business policies and due diligence, relevant to promoting responsible business practices. Environmental CSR uptake needs evidence."
+      }
+    ]
   },
   "cptpp-20-11": {
-    "passages": [
-      "energy-efficiency"
-    ],
-    "finding": "The Act provides mandatory energy reporting and management as context for environmental performance measures.",
-    "gap": "Identify voluntary labels and market incentives and verify how the measures are used.",
-    "energySecurity": "Check overlap between voluntary measures and statutory energy-efficiency duties."
+    "finding": "MyHIJAU provides a voluntary recognition and directory mechanism. Mandatory energy management provides a separate performance baseline.",
+    "gap": "Check where the label is used, how verification works and evidence that the applicable mechanisms improve environmental performance.",
+    "energySecurity": "Check overlap between voluntary measures and statutory energy-efficiency duties.",
+    "evidence": [
+      {
+        "passageId": "green-recognition",
+        "level": "direct",
+        "relevance": "The recognition and directory provide a market-based mechanism for identifying products and services meeting environmental standards."
+      },
+      {
+        "passageId": "energy-efficiency",
+        "level": "context",
+        "relevance": "The energy-management duties are statutory requirements. They provide a baseline when evaluating voluntary energy-performance mechanisms."
+      }
+    ]
   },
   "cptpp-20-12": {
-    "passages": [
-      "climate-cooperation",
-      "forest-coordination"
-    ],
     "finding": "Malaysian policy includes examples of cooperation and intergovernmental coordination.",
-    "gap": "Confirm available resources, counterpart interest and lead ministries."
+    "gap": "Confirm available resources, counterpart interest and lead ministries.",
+    "evidence": [
+      {
+        "passageId": "climate-cooperation",
+        "level": "partial",
+        "relevance": "International climate collaboration is an existing area for developing cooperation activities under the chapter."
+      },
+      {
+        "passageId": "forest-coordination",
+        "level": "context",
+        "relevance": "Federal–state coordination could help agree forestry work domestically. Treaty counterparts and resources remain to be confirmed."
+      }
+    ]
   },
   "cptpp-20-13": {
-    "passages": [
-      "biodiversity-mainstreaming",
-      "biodiversity-illegal-trade"
-    ],
     "finding": "Biodiversity policy integrates conservation into development and targets illicit trade.",
-    "gap": "Verify implementation, applicable access and benefit-sharing rules and consultation with affected communities."
+    "gap": "Verify implementation, applicable access and benefit-sharing rules and consultation with affected communities.",
+    "evidence": [
+      {
+        "passageId": "biodiversity-mainstreaming",
+        "level": "partial",
+        "relevance": "Planning actions give effect to the policy objective of integrating biodiversity into development."
+      },
+      {
+        "passageId": "biodiversity-illegal-trade",
+        "level": "partial",
+        "relevance": "The target addresses illegal trade as one of the pressures on biodiversity."
+      }
+    ]
   },
   "cptpp-20-14": {
-    "passages": [
-      "biodiversity-invasive"
-    ],
     "finding": "Malaysia has policy actions to prevent and control invasive alien species.",
-    "gap": "Verify controls for trade pathways, responsible authorities, early warning and cross-border coordination."
+    "gap": "Verify controls for trade pathways, responsible authorities, early warning and cross-border coordination.",
+    "evidence": [
+      {
+        "passageId": "biodiversity-invasive",
+        "level": "direct",
+        "relevance": "Target 13 identifies actions corresponding to prevention, detection and control of invasive species. Trade-pathway cooperation still needs verification."
+      }
+    ]
   },
   "cptpp-20-15": {
-    "passages": [
-      "climate-cooperation",
-      "climate-transition",
-      "energy-efficiency"
-    ],
     "finding": "Climate policy and energy efficiency measures support low-emissions cooperation.",
     "gap": "Confirm coverage of adaptation and resilience cooperation and the resources for the specific activity.",
-    "energySecurity": "Screen proposed activities for reliability, affordability and transition sequencing."
+    "energySecurity": "Screen proposed activities for reliability, affordability and transition sequencing.",
+    "evidence": [
+      {
+        "passageId": "climate-cooperation",
+        "level": "direct",
+        "relevance": "The policy expressly provides for international low-carbon collaboration, one of the cooperation elements."
+      },
+      {
+        "passageId": "climate-transition",
+        "level": "partial",
+        "relevance": "Renewable electricity and efficiency priorities identify potential areas for low-emissions projects."
+      },
+      {
+        "passageId": "energy-efficiency",
+        "level": "partial",
+        "relevance": "Domestic energy-management and audit duties provide a practical subject for technical exchange."
+      }
+    ]
   },
   "cptpp-20-16": {
-    "passages": [
-      "fish-licences",
-      "biodiversity-fisheries"
-    ],
     "finding": "Domestic licensing and biodiversity policy support fisheries management.",
-    "gap": "Verify subsidies, illegal-fishing controls, reporting and stock data for the fleets concerned."
+    "gap": "Verify subsidies, illegal-fishing controls, reporting and stock data for the fleets concerned.",
+    "evidence": [
+      {
+        "passageId": "fish-licences",
+        "level": "partial",
+        "relevance": "Local fishing licences support effort control. Subsidy disciplines and international reporting require separate evidence."
+      },
+      {
+        "passageId": "biodiversity-fisheries",
+        "level": "partial",
+        "relevance": "The policy calls for reducing fisheries impacts, relevant to sustainable stock and ecosystem management."
+      }
+    ]
   },
   "cptpp-20-17": {
-    "passages": [
-      "forest-enforcement",
-      "forest-licensing",
-      "wildlife-permits"
-    ],
     "finding": "Forest controls and scheduled-species permits address particular conservation and trade risks.",
-    "gap": "Verify trade enforcement outcomes, state coverage and the relevant wildlife and timber product channels."
+    "gap": "Verify trade enforcement outcomes, state coverage and the relevant wildlife and timber product channels.",
+    "evidence": [
+      {
+        "passageId": "forest-enforcement",
+        "level": "partial",
+        "relevance": "The strategy calls for stronger enforcement and information-sharing, relevant to forest-related conservation risks."
+      },
+      {
+        "passageId": "forest-licensing",
+        "level": "direct",
+        "relevance": "Section 15 supplies a lawful-harvest control for specified lands and authorisations."
+      },
+      {
+        "passageId": "wildlife-permits",
+        "level": "direct",
+        "relevance": "The permit offence addresses import or export of scheduled species, one element of conservation and trade."
+      }
+    ]
   },
   "cptpp-20-18": {
-    "passages": [
-      "renewable-tariff",
-      "climate-transition"
-    ],
     "finding": "Domestic measures promote renewable energy and energy efficiency.",
     "gap": "Identify the trade barriers and scope of goods or services before assessing a particular solution.",
-    "energySecurity": "Check access to equipment and deployment costs."
+    "energySecurity": "Check access to equipment and deployment costs.",
+    "evidence": [
+      {
+        "passageId": "renewable-tariff",
+        "level": "partial",
+        "relevance": "The feed-in tariff supports domestic deployment of renewable equipment and services. Border barriers need separate evidence."
+      },
+      {
+        "passageId": "climate-transition",
+        "level": "context",
+        "relevance": "The energy policy identifies relevant sectors for cooperation on environmental goods and services."
+      },
+      {
+        "passageId": "green-recognition",
+        "level": "partial",
+        "relevance": "The directory offers a route to identify environmental goods and services for domestic purchasing."
+      }
+    ]
   },
   "cptpp-20-19": {
-    "passages": [],
     "finding": "The article establishes the committee and contact-point arrangements.",
-    "gap": "Confirm Malaysia’s current contact point, representation and reporting practice."
+    "gap": "Confirm Malaysia’s current contact point, representation and reporting practice.",
+    "evidence": []
   },
   "cptpp-20-20": {
-    "passages": [],
     "finding": "The article defines a treaty consultation path.",
-    "gap": "Confirm which Malaysian agencies respond, the contact point and internal deadlines."
+    "gap": "Confirm which Malaysian agencies respond, the contact point and internal deadlines.",
+    "evidence": []
   },
   "cptpp-20-21": {
-    "passages": [],
     "finding": "The article provides for escalation to senior representatives.",
-    "gap": "Confirm Malaysia’s representatives, timing and internal clearance."
+    "gap": "Confirm Malaysia’s representatives, timing and internal clearance.",
+    "evidence": []
   },
   "cptpp-20-22": {
-    "passages": [],
     "finding": "The article provides for escalation to ministers.",
-    "gap": "Confirm ministerial representation, briefing and decision authority."
+    "gap": "Confirm ministerial representation, briefing and decision authority.",
+    "evidence": []
   },
   "cptpp-20-23": {
-    "passages": [],
     "finding": "The article provides for possible recourse to treaty dispute settlement.",
-    "gap": "Verify the procedural prerequisites, exceptions and responsibility for legal coordination."
+    "gap": "Verify the procedural prerequisites, exceptions and responsibility for legal coordination.",
+    "evidence": []
   },
   "meepa-12-1": {
-    "passages": [
-      "climate-transition",
-      "biodiversity-mainstreaming"
-    ],
     "finding": "Malaysia has climate and biodiversity objectives relevant to sustainable development.",
-    "gap": "Check how current measures connect these objectives with the chapter’s labour and trade components."
+    "gap": "Check how current measures connect these objectives with the chapter’s labour and trade components.",
+    "evidence": [
+      {
+        "passageId": "climate-transition",
+        "level": "partial",
+        "relevance": "The energy-transition actions support the environmental dimension of the chapter’s sustainable-development objectives."
+      },
+      {
+        "passageId": "biodiversity-mainstreaming",
+        "level": "partial",
+        "relevance": "Existing biodiversity planning actions show how development can incorporate conservation objectives."
+      }
+    ]
   },
   "meepa-12-2": {
-    "passages": [],
     "finding": "The article establishes the reach of the chapter.",
-    "gap": "Identify the Malaysian measures affecting trade and investment that fall within scope."
+    "gap": "Identify the Malaysian measures affecting trade and investment that fall within scope.",
+    "evidence": []
   },
   "meepa-12-3": {
-    "passages": [
-      "eia",
-      "labour-equality"
-    ],
     "finding": "Malaysia has domestic environmental and labour measures illustrating regulatory discretion.",
-    "gap": "Review constraints on changing protection levels and check which domestic regimes fall within scope."
+    "gap": "Review constraints on changing protection levels and check which domestic regimes fall within scope.",
+    "evidence": [
+      {
+        "passageId": "eia-statutory-duty",
+        "level": "context",
+        "relevance": "The Malaysian reporting duty illustrates domestic environmental regulation. The source does not resolve treaty constraints on changing protection levels."
+      },
+      {
+        "passageId": "labour-equality",
+        "level": "context",
+        "relevance": "Section 69F illustrates a domestic labour protection relevant to the regulatory baseline."
+      }
+    ]
   },
   "meepa-12-4": {
-    "passages": [
-      "forest-enforcement",
-      "forced-labour"
-    ],
     "finding": "The selected sources illustrate sector enforcement powers and policy action.",
-    "gap": "Check whether relevant protections have been weakened or left unenforced in ways affecting trade or investment."
+    "gap": "Check whether relevant protections have been weakened or left unenforced in ways affecting trade or investment.",
+    "evidence": [
+      {
+        "passageId": "forest-enforcement",
+        "level": "context",
+        "relevance": "The policy identifies intended enforcement measures. Enforcement records are needed to assess the article’s effective enforcement requirement."
+      },
+      {
+        "passageId": "forced-labour",
+        "level": "partial",
+        "relevance": "The offence provides one enforceable labour protection. Case and inspection records are needed to assess application."
+      }
+    ]
   },
   "meepa-12-5": {
-    "passages": [
-      "forced-labour",
-      "labour-equality"
-    ],
     "finding": "Employment law covers certain forced labour and discrimination issues.",
-    "gap": "Verify current ILO ratifications, territorial coverage and enforcement of fundamental labour rights."
+    "gap": "Verify current ILO ratifications, territorial coverage and enforcement of fundamental labour rights.",
+    "evidence": [
+      {
+        "passageId": "forced-labour",
+        "level": "direct",
+        "relevance": "The Act creates a forced labour offence for the specified conduct, supporting the forced-labour component."
+      },
+      {
+        "passageId": "labour-equality",
+        "level": "partial",
+        "relevance": "The complaint mechanism addresses employment discrimination within the Act’s scope, one part of the labour standards issue."
+      }
+    ]
   },
   "meepa-12-6": {
-    "passages": [
-      "ndc-target",
-      "wildlife-permits"
-    ],
     "finding": "The sources show measures relevant to climate and endangered-species agreements.",
-    "gap": "Map relevant agreements and principles to current national and state measures."
+    "gap": "Map relevant agreements and principles to current national and state measures.",
+    "evidence": [
+      {
+        "passageId": "ndc-target",
+        "level": "partial",
+        "relevance": "The NDC provides evidence for one multilateral climate agreement."
+      },
+      {
+        "passageId": "wildlife-permits",
+        "level": "partial",
+        "relevance": "Scheduled-species permitting addresses a part of domestic implementation of international wildlife-trade controls."
+      }
+    ]
   },
   "meepa-12-7": {
-    "passages": [
-      "renewable-tariff",
-      "energy-efficiency"
-    ],
     "finding": "Malaysia supports renewable generation and energy efficiency through domestic instruments.",
     "gap": "Check ecolabels, market barriers and the goods and services covered by each measure.",
-    "energySecurity": "Review availability and cost of clean-energy technologies."
+    "energySecurity": "Review availability and cost of clean-energy technologies.",
+    "evidence": [
+      {
+        "passageId": "renewable-tariff",
+        "level": "partial",
+        "relevance": "The scheme supports domestic renewable electricity deployment, one relevant area for sustainable investment."
+      },
+      {
+        "passageId": "energy-efficiency",
+        "level": "partial",
+        "relevance": "Energy management and audits create domestic demand for efficiency services. Trade barriers and access are separate issues."
+      },
+      {
+        "passageId": "green-recognition",
+        "level": "direct",
+        "relevance": "The recognised directory covers green goods and services, including a route for ecolabelled products to be identified in purchasing."
+      }
+    ]
   },
   "meepa-12-8": {
-    "passages": [
-      "labour-equality"
-    ],
     "finding": "The Employment Act provides a remedy for employment discrimination within its scope.",
-    "gap": "Verify trade-specific measures and outcomes for women-led businesses."
+    "gap": "Verify trade-specific measures and outcomes for women-led businesses.",
+    "evidence": [
+      {
+        "passageId": "labour-equality",
+        "level": "partial",
+        "relevance": "Discrimination dispute resolution supports equality at work. Access to exporting, finance and business networks needs separate evidence."
+      }
+    ]
   },
   "meepa-12-9": {
-    "passages": [
-      "forest-licensing",
-      "forest-coordination",
-      "forest-industry"
-    ],
     "finding": "Malaysia has forest licensing and intergovernmental implementation mechanisms.",
-    "gap": "Verify timber legality and traceability across jurisdictions, processing and exports."
+    "gap": "Verify timber legality and traceability across jurisdictions, processing and exports.",
+    "evidence": [
+      {
+        "passageId": "forest-licensing",
+        "level": "direct",
+        "relevance": "Authorisations are a checkpoint for lawful harvest. Applicability is limited to the lands and jurisdictions covered by the Act."
+      },
+      {
+        "passageId": "forest-coordination",
+        "level": "partial",
+        "relevance": "Federal–state coordination provides a basis for aligning forest management, subject to the applicable state rules."
+      },
+      {
+        "passageId": "forest-industry",
+        "level": "partial",
+        "relevance": "Industry licensing addresses processing and oversight. Traceability through trade still needs verification."
+      }
+    ]
   },
   "meepa-12-10": {
-    "passages": [
-      "ndc-target",
-      "climate-transition",
-      "carbon-markets"
-    ],
     "finding": "Malaysia has a mitigation target, sector policies and a framework for Article 6 carbon-market participation.",
     "gap": "Confirm adaptation, trade and climate cooperation measures and their implementation.",
-    "energySecurity": "Check implications for the transition timetable and technology access."
+    "energySecurity": "Check implications for the transition timetable and technology access.",
+    "evidence": [
+      {
+        "passageId": "ndc-target",
+        "level": "direct",
+        "relevance": "The documented NDC target supports the Paris Agreement mitigation component."
+      },
+      {
+        "passageId": "climate-transition",
+        "level": "partial",
+        "relevance": "Power-sector and efficiency actions identify domestic measures relevant to mitigation and trade."
+      },
+      {
+        "passageId": "carbon-markets",
+        "level": "partial",
+        "relevance": "The policy addresses steps for Article 6 participation, relevant to carbon-market cooperation where applicable."
+      }
+    ]
   },
   "meepa-12-11": {
-    "passages": [
-      "biodiversity-mainstreaming",
-      "biodiversity-illegal-trade"
-    ],
     "finding": "Malaysia’s biodiversity policy supports conservation and action against illicit trade.",
-    "gap": "Verify implementation relevant to the affected goods and communities."
+    "gap": "Verify implementation relevant to the affected goods and communities.",
+    "evidence": [
+      {
+        "passageId": "biodiversity-mainstreaming",
+        "level": "direct",
+        "relevance": "Target 4 supports integrating biodiversity into development decisions, a component of the article."
+      },
+      {
+        "passageId": "biodiversity-illegal-trade",
+        "level": "partial",
+        "relevance": "Target 12 addresses illegal harvesting and trade relevant to conservation outcomes."
+      }
+    ]
   },
   "meepa-12-12": {
-    "passages": [
-      "biodiversity-fisheries"
-    ],
-    "finding": "Target 6 promotes sustainable production in agriculture, commodities and fisheries.",
-    "gap": "Verify vegetable-oil certification, legal traceability, producer coverage and enforcement."
+    "finding": "Malaysia combines a biodiversity policy target for agricommodities with MSPO certification conditions for specified oil palm licences.",
+    "gap": "Verify licensing categories, certification and market coverage, traceability through processing and exports, and requirements for other vegetable oils.",
+    "evidence": [
+      {
+        "passageId": "agricommodity-biodiversity",
+        "level": "partial",
+        "relevance": "Target 6 gives a biodiversity objective for sustainable agricommodity production."
+      },
+      {
+        "passageId": "palm-oil-certification",
+        "level": "direct",
+        "relevance": "The licence condition gives a concrete sustainability certification requirement for the specified class of palm oil grower. Other oils and chain-of-custody coverage need separate checks."
+      }
+    ]
   },
   "meepa-12-13": {
-    "passages": [],
-    "finding": "Evidence specific to the responsible-business standards in this article requires verification.",
-    "gap": "Identify Malaysian due diligence, reporting and access-to-remedy arrangements."
+    "finding": "Malaysia’s business and human rights action plan addresses due diligence and access to grievance mechanisms.",
+    "gap": "Compare actual implementation, reporting and access to remedy with the instruments and sectors covered by the article.",
+    "evidence": [
+      {
+        "passageId": "business-human-rights",
+        "level": "direct",
+        "relevance": "The plan expressly encourages due diligence and grievance mechanisms, corresponding to human-rights elements of responsible business conduct."
+      }
+    ]
   },
   "meepa-12-14": {
-    "passages": [
-      "climate-cooperation",
-      "forest-coordination"
-    ],
     "finding": "Malaysian policies support climate cooperation and coordination across jurisdictions.",
-    "gap": "Confirm agencies, budget, counterparts and deliverables."
+    "gap": "Confirm agencies, budget, counterparts and deliverables.",
+    "evidence": [
+      {
+        "passageId": "climate-cooperation",
+        "level": "partial",
+        "relevance": "Climate collaboration is a defined subject for future trade and sustainable-development cooperation."
+      },
+      {
+        "passageId": "forest-coordination",
+        "level": "context",
+        "relevance": "The forestry policy describes how relevant Malaysian authorities coordinate domestically, which can inform project design."
+      }
+    ]
   },
   "meepa-12-15": {
-    "passages": [
-      "ndc-consultation",
-      "climate-science"
-    ],
     "finding": "These policy examples support consultation and use of science in climate decisions.",
-    "gap": "Verify chapter-wide contact points, participation and implementation procedures."
+    "gap": "Verify chapter-wide contact points, participation and implementation procedures.",
+    "evidence": [
+      {
+        "passageId": "ndc-consultation",
+        "level": "context",
+        "relevance": "The documented NDC process illustrates participation. Chapter-specific points of contact and consultation procedures need evidence."
+      },
+      {
+        "passageId": "climate-science",
+        "level": "partial",
+        "relevance": "The policy’s use of science supports evidence-informed decision making on climate measures."
+      }
+    ]
   },
   "meepa-12-16": {
-    "passages": [],
     "finding": "The article provides for intergovernmental consultations.",
-    "gap": "Confirm contact points, deadlines and coordination of responses."
+    "gap": "Confirm contact points, deadlines and coordination of responses.",
+    "evidence": []
   },
   "meepa-12-17": {
-    "passages": [],
     "finding": "The article sets out the panel-of-experts process.",
-    "gap": "Verify expert selection, legal coordination and follow-up on reports."
+    "gap": "Verify expert selection, legal coordination and follow-up on reports.",
+    "evidence": []
   },
   "meepa-12-18": {
-    "passages": [],
     "finding": "The article establishes chapter review.",
-    "gap": "Confirm timing, responsible bodies and evidence available for the review."
+    "gap": "Confirm timing, responsible bodies and evidence available for the review.",
+    "evidence": []
   },
   "australia-eu-12-1": {
-    "passages": [
-      "climate-transition",
-      "mineral-strategy"
-    ],
     "finding": "Malaysia also pursues energy transition and mineral development objectives.",
     "gap": "Compare environmental, social and trade objectives before adopting similar wording.",
-    "energySecurity": "Check the balance between reliability, affordability and decarbonisation."
+    "energySecurity": "Check the balance between reliability, affordability and decarbonisation.",
+    "evidence": [
+      {
+        "passageId": "climate-transition",
+        "level": "partial",
+        "relevance": "Renewable power, efficiency and transition actions address the energy-transition objective in the comparator."
+      },
+      {
+        "passageId": "mineral-strategy",
+        "level": "partial",
+        "relevance": "Domestic mineral planning addresses governance and sustainable industry development, relevant to the resources objective."
+      }
+    ]
   },
   "australia-eu-12-2": {
-    "passages": [
-      "mineral-strategy"
-    ],
     "finding": "Malaysia’s mineral plan addresses resource governance and development.",
     "gap": "Confirm allocation of federal and state exploration and production powers for the covered resources.",
-    "energySecurity": "Check domestic access to energy resources if comparable wording is adopted."
+    "energySecurity": "Check domestic access to energy resources if comparable wording is adopted.",
+    "evidence": [
+      {
+        "passageId": "mineral-strategy",
+        "level": "context",
+        "relevance": "The plan identifies governance priorities. Federal and state exploration and production powers require a separate legal comparison."
+      }
+    ]
   },
   "australia-eu-12-3": {
-    "passages": [],
     "finding": "Coverage depends on the defined energy goods, resources and infrastructure.",
     "gap": "Map definitions and annex coverage to Malaysian statutes and sector terminology.",
-    "energySecurity": "Check whether grids, pipelines or excluded resources are covered."
+    "energySecurity": "Check whether grids, pipelines or excluded resources are covered.",
+    "evidence": []
   },
   "australia-eu-12-4": {
-    "passages": [
-      "electricity-pricing"
-    ],
     "finding": "Malaysian law provides a domestic electricity tariff-setting mechanism.",
     "gap": "Verify electricity and gas pricing transparency, non-discrimination and applicable exceptions.",
-    "energySecurity": "Check affordability, cross-subsidies and the basis for reliability investment."
+    "energySecurity": "Check affordability, cross-subsidies and the basis for reliability investment.",
+    "evidence": [
+      {
+        "passageId": "electricity-pricing",
+        "level": "partial",
+        "relevance": "Section 26(1) supplies the domestic electricity tariff mechanism to compare with the article. Gas pricing, transparency and non-discrimination remain separate questions."
+      }
+    ]
   },
   "australia-eu-12-5": {
-    "passages": [
-      "mineral-strategy",
-      "eia"
-    ],
     "finding": "Malaysia has minerals governance priorities and prescribed environmental assessment procedures.",
     "gap": "Verify licensing, publication requirements, applicable preferences and federal and state arrangements.",
-    "energySecurity": "Check security of supply if authorisation rules change."
+    "energySecurity": "Check security of supply if authorisation rules change.",
+    "evidence": [
+      {
+        "passageId": "mineral-strategy",
+        "level": "context",
+        "relevance": "The strategic plan describes mineral governance. It does not establish which authorities issue licences or publish conditions."
+      },
+      {
+        "passageId": "eia-statutory-duty",
+        "level": "partial",
+        "relevance": "Prescribed projects face a Malaysian environmental reporting requirement before approval. The requirement covers one stage of project authorisation."
+      }
+    ]
   },
   "australia-eu-12-6": {
-    "passages": [
-      "eia"
-    ],
     "finding": "Malaysia has assessment schedules and public comment procedures for specified projects.",
     "gap": "Match treaty annex activities and thresholds to current federal and state requirements.",
-    "energySecurity": "Check implications for infrastructure and resource project approvals."
+    "energySecurity": "Check implications for infrastructure and resource project approvals.",
+    "evidence": [
+      {
+        "passageId": "eia-statutory-duty",
+        "level": "direct",
+        "relevance": "Section 34A provides the statutory basis for assessment of prescribed activities, directly relevant to the article’s assessment duty."
+      },
+      {
+        "passageId": "eia",
+        "level": "direct",
+        "relevance": "The schedules, public comment requirements and territorial application identify where the Malaysian procedures can be compared with Annex 12-B."
+      }
+    ]
   },
   "australia-eu-12-7": {
-    "passages": [],
-    "finding": "Evidence for Malaysia’s offshore incident prevention and response framework requires verification.",
-    "gap": "Confirm regulator responsibilities, relevant offshore laws and environmental protection measures.",
-    "energySecurity": "Check measures that reduce offshore supply interruption."
+    "finding": "Malaysian offshore floating-facility guidance identifies regulators responsible for safety and process facility operations.",
+    "gap": "Confirm current statutory duties and the reach of prevention, emergency response and incident-reporting requirements across fixed and floating offshore facilities.",
+    "energySecurity": "Check measures that reduce offshore supply interruption.",
+    "evidence": [
+      {
+        "passageId": "offshore-floaters",
+        "level": "partial",
+        "relevance": "Sections on Malaysia’s floating facilities identify regulator responsibilities. Current statutory powers, incident prevention and reporting for all covered installations still need verification."
+      }
+    ]
   },
   "australia-eu-12-8": {
-    "passages": [
-      "forest-coordination"
-    ],
     "finding": "The forestry policy illustrates federal–state coordination in Malaysian resource governance.",
-    "gap": "Compare relevant Indigenous and native customary land rights and consultation measures by jurisdiction."
+    "gap": "Compare relevant Indigenous and native customary land rights and consultation measures by jurisdiction.",
+    "evidence": [
+      {
+        "passageId": "forest-coordination",
+        "level": "context",
+        "relevance": "Federal–state forestry coordination identifies which levels of government may need to be consulted. It does not establish native customary rights or consent standards."
+      }
+    ]
   },
   "australia-eu-12-9": {
-    "passages": [
-      "energy-regulator",
-      "renewable-connection"
-    ],
     "finding": "Malaysia has energy regulation and specific grid access rights for eligible installations.",
     "gap": "Verify access rights, charges, exceptions and operator obligations for electricity and gas networks.",
-    "energySecurity": "Assess congestion, network costs and gas supply arrangements."
+    "energySecurity": "Assess congestion, network costs and gas supply arrangements.",
+    "evidence": [
+      {
+        "passageId": "grid-scope",
+        "level": "partial",
+        "relevance": "The code identifies users and interconnection arrangements for the Peninsular power grid. General non-discrimination rules and gas infrastructure need separate evidence."
+      },
+      {
+        "passageId": "renewable-connection",
+        "level": "partial",
+        "relevance": "Only eligible feed-in projects have the cited specific connection framework."
+      },
+      {
+        "passageId": "energy-regulator",
+        "level": "context",
+        "relevance": "The Commission’s functions identify a regulatory authority to consult about tariffs and network access."
+      }
+    ]
   },
   "australia-eu-12-10": {
-    "passages": [
-      "energy-regulator"
-    ],
     "finding": "Malaysia has a statutory Energy Commission with specified functions.",
     "gap": "Confirm its powers, separation and appeal mechanisms for third-party access disputes.",
-    "energySecurity": "Check dispute handling for continuity of network access."
+    "energySecurity": "Check dispute handling for continuity of network access.",
+    "evidence": [
+      {
+        "passageId": "energy-regulator",
+        "level": "partial",
+        "relevance": "The Commission’s functions provide a regulatory starting point. They do not by themselves establish how access disputes are resolved or the authority’s independence for all covered networks."
+      }
+    ]
   },
   "australia-eu-12-11": {
-    "passages": [
-      "renewable-connection",
-      "climate-transition"
-    ],
-    "finding": "Malaysia has policy and statutory measures supporting eligible renewable generation.",
-    "gap": "Verify coverage beyond feed-in approvals and rules for dispatch, grid access and balancing services.",
-    "energySecurity": "Check grid flexibility, curtailment, storage and backup needs."
+    "finding": "Malaysia has feed-in connection rules, a Peninsular grid monitoring measure for intermittent generation and a policy priority to increase renewable electricity.",
+    "gap": "Confirm coverage of non-feed-in facilities, grids outside Peninsular Malaysia, and actual balancing, dispatch and curtailment arrangements.",
+    "energySecurity": "Check grid flexibility, curtailment, storage and backup needs.",
+    "evidence": [
+      {
+        "passageId": "renewable-connection",
+        "level": "direct",
+        "relevance": "Sections 13–15 give eligible renewable installations a framework for connection, priority purchase and distribution, relevant to technical integration."
+      },
+      {
+        "passageId": "grid-renewable-monitoring",
+        "level": "direct",
+        "relevance": "The Connection Code addresses system operator visibility of intermittent generation, a concrete integration measure."
+      },
+      {
+        "passageId": "climate-transition",
+        "level": "partial",
+        "relevance": "The target for more renewable generation supports the policy objective. It does not set grid connection or balancing terms."
+      }
+    ]
   },
   "australia-eu-12-12": {
-    "passages": [
-      "climate-cooperation",
-      "climate-fuels"
-    ],
     "finding": "Malaysia’s climate policy supports low-carbon technology diffusion and cooperation.",
     "gap": "Confirm research funding, intellectual property arrangements and partner commitments.",
-    "energySecurity": "Check whether work addresses resilience and cost of operation."
+    "energySecurity": "Check whether work addresses resilience and cost of operation.",
+    "evidence": [
+      {
+        "passageId": "climate-cooperation",
+        "level": "partial",
+        "relevance": "International low-carbon technology collaboration is a basis for cooperative research."
+      },
+      {
+        "passageId": "climate-fuels",
+        "level": "partial",
+        "relevance": "Technology diffusion and low-carbon hydrogen identify fields for research and innovation. Funding and intellectual property remain open."
+      }
+    ]
   },
   "australia-eu-12-13": {
-    "passages": [
-      "climate-cooperation",
-      "mineral-strategy"
-    ],
     "finding": "Malaysia has climate cooperation and mineral development policy foundations.",
     "gap": "Confirm priorities, resources and agencies for the cooperation proposed.",
-    "energySecurity": "Check how work would strengthen local capability and supply resilience."
+    "energySecurity": "Check how work would strengthen local capability and supply resilience.",
+    "evidence": [
+      {
+        "passageId": "climate-cooperation",
+        "level": "partial",
+        "relevance": "The national policy provides an existing channel for international climate and energy collaboration."
+      },
+      {
+        "passageId": "mineral-strategy",
+        "level": "partial",
+        "relevance": "The strategic plan identifies areas for resource cooperation. Specific projects and commitments need confirmation."
+      }
+    ]
   },
   "australia-eu-12-14": {
-    "passages": [
-      "mineral-strategy"
-    ],
     "finding": "Malaysia’s mineral plan covers governance, sustainability and industry development.",
     "gap": "Verify critical-mineral scope, responsible sourcing, export measures and partner commitments.",
-    "energySecurity": "Check upstream availability of minerals for the energy transition."
+    "energySecurity": "Check upstream availability of minerals for the energy transition.",
+    "evidence": [
+      {
+        "passageId": "mineral-strategy",
+        "level": "partial",
+        "relevance": "Mineral governance and sustainable value-chain priorities provide a policy basis for cooperation. Responsible sourcing criteria and export measures need documentation."
+      }
+    ]
   },
   "australia-eu-12-15": {
-    "passages": [
-      "climate-fuels",
-      "climate-cooperation"
-    ],
     "finding": "Climate policy supports low-carbon hydrogen and technology cooperation.",
     "gap": "Compare fuel definitions, certification, emissions intensity and costs across pathways.",
-    "energySecurity": "Check fuel availability, transport, storage and demand."
+    "energySecurity": "Check fuel availability, transport, storage and demand.",
+    "evidence": [
+      {
+        "passageId": "climate-fuels",
+        "level": "direct",
+        "relevance": "The relevant climate action covers low-carbon hydrogen production, one example of a renewable-fuel cooperation area subject to the definitions used."
+      },
+      {
+        "passageId": "climate-cooperation",
+        "level": "partial",
+        "relevance": "The policy supports international technology collaboration. Fuel certification, emissions thresholds and partner commitments need separate evidence."
+      }
+    ]
   },
   "australia-eu-12-16": {
-    "passages": [
-      "electricity-pricing"
-    ],
     "finding": "Malaysian domestic electricity tariff regulation is relevant policy context.",
     "gap": "Identify exposure to export price differences, consultations and possible tariff suspension under comparable wording.",
-    "energySecurity": "Assess domestic supply protection and price impacts."
+    "energySecurity": "Assess domestic supply protection and price impacts.",
+    "evidence": [
+      {
+        "passageId": "electricity-pricing",
+        "level": "context",
+        "relevance": "Domestic tariff-setting provides pricing context. The measure does not establish rules on export price differentials or suspension of tariff preferences."
+      }
+    ]
   },
   "australia-eu-18-1": {
-    "passages": [
-      "biodiversity-mainstreaming",
-      "climate-transition"
-    ],
     "finding": "Malaysian policies link development with biodiversity and climate action.",
-    "gap": "Check how the proposed objectives fit Malaysia’s trade, labour and sustainability priorities."
+    "gap": "Check how the proposed objectives fit Malaysia’s trade, labour and sustainability priorities.",
+    "evidence": [
+      {
+        "passageId": "biodiversity-mainstreaming",
+        "level": "partial",
+        "relevance": "Development planning that includes conservation supports the environmental pillar of the comparator."
+      },
+      {
+        "passageId": "climate-transition",
+        "level": "partial",
+        "relevance": "The just-transition, renewable generation and efficiency actions support the climate and energy dimension."
+      }
+    ]
   },
   "australia-eu-18-2": {
-    "passages": [
-      "eia",
-      "labour-equality"
-    ],
     "finding": "Malaysian laws provide examples of environmental and labour regulation.",
-    "gap": "Compare regulatory policy space and enforcement duties if similar treaty wording is considered."
+    "gap": "Compare regulatory policy space and enforcement duties if similar treaty wording is considered.",
+    "evidence": [
+      {
+        "passageId": "eia-statutory-duty",
+        "level": "context",
+        "relevance": "A statutory reporting duty illustrates Malaysia’s environmental regulatory baseline. It does not resolve obligations about changing protection levels."
+      },
+      {
+        "passageId": "labour-equality",
+        "level": "context",
+        "relevance": "Section 69F illustrates a labour protection to consider when assessing policy space."
+      }
+    ]
   },
   "australia-eu-18-3": {
-    "passages": [
-      "forced-labour",
-      "labour-equality"
-    ],
     "finding": "Employment law addresses selected forced labour and discrimination concerns.",
-    "gap": "Verify ILO instruments, coverage and enforcement before considering equivalent obligations."
+    "gap": "Verify ILO instruments, coverage and enforcement before considering equivalent obligations.",
+    "evidence": [
+      {
+        "passageId": "forced-labour",
+        "level": "direct",
+        "relevance": "The offence supports the objective of preventing forced labour for the conduct covered."
+      },
+      {
+        "passageId": "labour-equality",
+        "level": "partial",
+        "relevance": "The Act supplies a mechanism for employment discrimination disputes, one element of a broader labour standards comparison."
+      }
+    ]
   },
   "australia-eu-18-4": {
-    "passages": [
-      "labour-equality",
-      "ndc-consultation"
-    ],
     "finding": "Malaysia has an employment discrimination remedy and an example of gender-responsive climate consultation.",
-    "gap": "Verify trade-specific measures and outcomes for women-led businesses."
+    "gap": "Verify trade-specific measures and outcomes for women-led businesses.",
+    "evidence": [
+      {
+        "passageId": "labour-equality",
+        "level": "partial",
+        "relevance": "The Act provides a remedy for employment discrimination. Trade participation and support for women-led exporters require separate measures."
+      },
+      {
+        "passageId": "ndc-consultation",
+        "level": "context",
+        "relevance": "The NDC consultation is an example of gender-responsive participation. It was conducted for climate policy and does not establish a trade programme."
+      }
+    ]
   },
   "australia-eu-18-5": {
-    "passages": [
-      "ndc-target",
-      "wildlife-permits"
-    ],
     "finding": "Malaysia has measures relevant to climate and wildlife agreements.",
-    "gap": "Map the applicable multilateral agreements and any extension of current implementation duties."
+    "gap": "Map the applicable multilateral agreements and any extension of current implementation duties.",
+    "evidence": [
+      {
+        "passageId": "ndc-target",
+        "level": "partial",
+        "relevance": "Malaysia’s climate target is relevant to the Paris Agreement component of a multilateral environmental agreement comparison."
+      },
+      {
+        "passageId": "wildlife-permits",
+        "level": "partial",
+        "relevance": "The domestic permit offence supports one aspect of internationally regulated wildlife trade."
+      }
+    ]
   },
   "australia-eu-18-6": {
-    "passages": [
-      "ndc-target",
-      "climate-cooperation",
-      "climate-transition"
-    ],
     "finding": "Malaysia’s NDC and climate policy provide a basis for climate action and cooperation.",
     "gap": "Compare Paris Agreement implementation, adaptation and trade measures against Malaysia’s commitments.",
-    "energySecurity": "Check implications for affordable low-carbon technology and security of supply."
+    "energySecurity": "Check implications for affordable low-carbon technology and security of supply.",
+    "evidence": [
+      {
+        "passageId": "ndc-target",
+        "level": "direct",
+        "relevance": "The NDC provides documented evidence of Malaysia’s mitigation target under the Paris Agreement."
+      },
+      {
+        "passageId": "climate-cooperation",
+        "level": "partial",
+        "relevance": "International climate collaboration is supported as policy, with specific trade measures and adaptation actions still to check."
+      },
+      {
+        "passageId": "climate-transition",
+        "level": "partial",
+        "relevance": "The policy identifies energy measures relevant to mitigation. It does not establish equivalent low-emissions trade obligations."
+      }
+    ]
   },
   "australia-eu-18-7": {
-    "passages": [
-      "biodiversity-mainstreaming",
-      "biodiversity-illegal-trade"
-    ],
     "finding": "Malaysia’s policies support biodiversity mainstreaming and conservation.",
-    "gap": "Verify specific trade measures, benefit-sharing requirements and implementation."
+    "gap": "Verify specific trade measures, benefit-sharing requirements and implementation.",
+    "evidence": [
+      {
+        "passageId": "biodiversity-mainstreaming",
+        "level": "direct",
+        "relevance": "The target supports integrating biodiversity into development decisions, one conservation component."
+      },
+      {
+        "passageId": "biodiversity-illegal-trade",
+        "level": "partial",
+        "relevance": "The policy targets illegal harvesting and trade, one part of biodiversity protection."
+      }
+    ]
   },
   "australia-eu-18-8": {
-    "passages": [
-      "wildlife-permits",
-      "biodiversity-illegal-trade"
-    ],
     "finding": "Malaysia has permit controls and policies addressing illicit wildlife trade.",
-    "gap": "Confirm border enforcement, product scope and information-sharing capacity."
+    "gap": "Confirm border enforcement, product scope and information-sharing capacity.",
+    "evidence": [
+      {
+        "passageId": "wildlife-permits",
+        "level": "direct",
+        "relevance": "Section 10 specifically addresses import and export of scheduled species without a permit."
+      },
+      {
+        "passageId": "biodiversity-illegal-trade",
+        "level": "partial",
+        "relevance": "The policy sets an objective of reducing poaching and illegal trade. Outcomes and information-sharing arrangements require evidence."
+      }
+    ]
   },
   "australia-eu-18-9": {
-    "passages": [
-      "forest-licensing",
-      "forest-enforcement",
-      "forest-coordination"
-    ],
     "finding": "Malaysia has forest-law enforcement policy and controls on taking forest produce under Act 313.",
-    "gap": "Verify legality and deforestation-free supply-chain requirements across states and product categories."
+    "gap": "Verify legality and deforestation-free supply-chain requirements across states and product categories.",
+    "evidence": [
+      {
+        "passageId": "forest-licensing",
+        "level": "direct",
+        "relevance": "Section 15 supplies a legal-harvest control where applicable. It does not establish deforestation-free trade throughout the supply chain."
+      },
+      {
+        "passageId": "forest-enforcement",
+        "level": "partial",
+        "relevance": "Enforcement, monitoring and information-sharing priorities support efforts against illegal logging."
+      },
+      {
+        "passageId": "forest-coordination",
+        "level": "partial",
+        "relevance": "The national policy provides a coordination framework for forest management across relevant state governments."
+      }
+    ]
   },
   "australia-eu-18-10": {
-    "passages": [
-      "fish-licences",
-      "biodiversity-fisheries"
-    ],
     "finding": "Malaysian licensing and biodiversity measures cover parts of fisheries management.",
-    "gap": "Verify controls for illegal fishing, bycatch, aquaculture and specific trade requirements."
+    "gap": "Verify controls for illegal fishing, bycatch, aquaculture and specific trade requirements.",
+    "evidence": [
+      {
+        "passageId": "fish-licences",
+        "level": "partial",
+        "relevance": "Local licensing supports effort management. Illegal fishing controls, bycatch and aquaculture requirements need separate comparison."
+      },
+      {
+        "passageId": "biodiversity-fisheries",
+        "level": "partial",
+        "relevance": "Policy actions for reducing fisheries impacts support sustainable management objectives."
+      }
+    ]
   },
   "australia-eu-18-11": {
-    "passages": [
-      "renewable-tariff",
-      "climate-transition"
-    ],
     "finding": "Malaysia promotes renewable generation and efficiency through domestic measures.",
     "gap": "Compare eligible goods and services, trade barriers and adoption costs.",
-    "energySecurity": "Check effects on equipment or services supply and deployment costs."
+    "energySecurity": "Check effects on equipment or services supply and deployment costs.",
+    "evidence": [
+      {
+        "passageId": "renewable-tariff",
+        "level": "partial",
+        "relevance": "The feed-in tariff promotes relevant renewable energy deployment. Investment and trade barriers require separate evidence."
+      },
+      {
+        "passageId": "climate-transition",
+        "level": "context",
+        "relevance": "Energy-policy priorities identify sectors and technologies that could benefit from promotion."
+      },
+      {
+        "passageId": "green-recognition",
+        "level": "direct",
+        "relevance": "The directory supplies a mechanism for identifying green goods and services for domestic purchasing."
+      }
+    ]
   },
   "australia-eu-18-12": {
-    "passages": [],
-    "finding": "Evidence specific to the referenced responsible-business standards requires verification.",
-    "gap": "Check Malaysian due diligence, reporting, grievance and enforcement arrangements."
+    "finding": "Malaysia’s business and human rights action plan addresses corporate due diligence, supplier relationships and grievances.",
+    "gap": "Compare the plan and implementation with the international instruments in the article. Obtain evidence of use, reporting and access to remedy.",
+    "evidence": [
+      {
+        "passageId": "business-human-rights",
+        "level": "direct",
+        "relevance": "The plan encourages due diligence, supplier standards and grievance mechanisms, directly relevant to the human-rights element of responsible business."
+      }
+    ]
   },
   "australia-eu-18-13": {
-    "passages": [
-      "climate-science",
-      "eia"
-    ],
     "finding": "Climate policy supports evidence-based decisions and the EIA order defines assessment procedures.",
-    "gap": "Confirm scientific and technical information requirements across the covered environmental and labour measures."
+    "gap": "Confirm scientific and technical information requirements across the covered environmental and labour measures.",
+    "evidence": [
+      {
+        "passageId": "climate-science",
+        "level": "direct",
+        "relevance": "The climate strategy expressly calls for science and data to inform decision making within its scope."
+      },
+      {
+        "passageId": "eia-statutory-duty",
+        "level": "partial",
+        "relevance": "The statutory report requires evidence on project impacts within prescribed activities. The wider labour and environment coverage needs a separate check."
+      }
+    ]
   },
   "australia-eu-18-14": {
-    "passages": [
-      "eia",
-      "ndc-consultation"
-    ],
     "finding": "The sources show public comment for particular EIAs and consultation for the NDC.",
-    "gap": "Verify transparency and stakeholder input across relevant trade, labour and environmental measures."
+    "gap": "Verify transparency and stakeholder input across relevant trade, labour and environmental measures.",
+    "evidence": [
+      {
+        "passageId": "eia",
+        "level": "direct",
+        "relevance": "The EIA order provides for public display of specified reports and public comment, a concrete transparency mechanism."
+      },
+      {
+        "passageId": "ndc-consultation",
+        "level": "partial",
+        "relevance": "The NDC records an example of consultation in preparing a climate measure. Broader consultation opportunities remain to be checked."
+      }
+    ]
   },
   "australia-eu-18-15": {
-    "passages": [],
     "finding": "The committee and contact-point arrangements apply to Australia and the EU.",
-    "gap": "Identify the authorities and legal arrangements Malaysia would need for an equivalent institutional model."
+    "gap": "Identify the authorities and legal arrangements Malaysia would need for an equivalent institutional model.",
+    "evidence": []
   },
   "cptpp-20-14:20.14(2)": {
-    "passages": [
-      "biodiversity-invasive"
-    ],
     "finding": "Malaysia’s policy supports prevention and control of invasive species.",
-    "gap": "Verify the authorities, trade pathways and arrangements for joint work."
+    "gap": "Verify the authorities, trade pathways and arrangements for joint work.",
+    "evidence": [
+      {
+        "passageId": "biodiversity-invasive",
+        "level": "partial",
+        "relevance": "The policy supports domestic prevention and control, relevant subject matter for cooperation. It does not show coordination between the CPTPP committees specified in the provision."
+      }
+    ]
   },
   "cptpp-20-15:20.15(2)": {
-    "passages": [
-      "climate-cooperation",
-      "climate-transition",
-      "energy-efficiency"
-    ],
     "finding": "Malaysia’s climate policy supports cooperation on low-carbon technology. Energy efficiency measures provide a practical field for cooperation.",
     "gap": "Confirm the activity, resources and domestic lead before committing to implementation.",
     "energySecurity": "Review reliability, affordability and sequencing effects for the specific activity.",
-    "acceptable": true
+    "acceptable": true,
+    "evidence": [
+      {
+        "passageId": "climate-cooperation",
+        "level": "direct",
+        "relevance": "The policy explicitly supports international low-carbon technology cooperation in line with national circumstances, matching the cooperation orientation of this excerpt."
+      },
+      {
+        "passageId": "energy-efficiency",
+        "level": "partial",
+        "relevance": "The Act offers concrete energy-management, reporting and audit practices that could be shared in technical cooperation."
+      },
+      {
+        "passageId": "climate-transition",
+        "level": "partial",
+        "relevance": "Renewable electricity and efficiency priorities help identify the topics Malaysia could propose for cooperation."
+      }
+    ]
   },
   "cptpp-20-17:20.17(3)(a)": {
-    "passages": [
-      "forest-licensing",
-      "forest-enforcement",
-      "biodiversity-illegal-trade"
-    ],
     "finding": "Forest licensing and enforcement address illegal harvesting, and biodiversity policy targets illegal trade in flora and fauna.",
-    "gap": "Verify timber traceability and enforcement, including Sabah and Sarawak coverage."
+    "gap": "Verify timber traceability and enforcement, including Sabah and Sarawak coverage.",
+    "evidence": [
+      {
+        "passageId": "forest-licensing",
+        "level": "direct",
+        "relevance": "Section 15 provides a legal-harvest control for specified forests and State land. Post-harvest timber trade controls require separate evidence."
+      },
+      {
+        "passageId": "forest-enforcement",
+        "level": "partial",
+        "relevance": "The policy promotes information sharing and coordinated enforcement relevant to illegal logging. It is a policy direction, distinct from enforcement outcomes."
+      },
+      {
+        "passageId": "biodiversity-illegal-trade",
+        "level": "partial",
+        "relevance": "The biodiversity target addresses illegal harvesting and trade in flora and fauna, supporting the broader conservation objective."
+      }
+    ]
   },
   "cptpp-20-19:20.19(1)": {
-    "passages": [],
     "finding": "This provision requires designation and notification of a contact point.",
-    "gap": "Confirm Malaysia’s current contact point, notification record and arrangements for keeping the designation current."
+    "gap": "Confirm Malaysia’s current contact point, notification record and arrangements for keeping the designation current.",
+    "evidence": []
   },
   "meepa-12-7:12.7(1)": {
-    "passages": [
-      "renewable-tariff",
-      "energy-efficiency"
-    ],
     "finding": "Malaysian measures support renewable generation and energy efficiency.",
     "gap": "Verify ecolabel requirements and specific barriers to trade and investment.",
-    "energySecurity": "Assess effects on equipment access and deployment costs."
+    "energySecurity": "Assess effects on equipment access and deployment costs.",
+    "evidence": [
+      {
+        "passageId": "renewable-tariff",
+        "level": "partial",
+        "relevance": "The scheme supports eligible domestic renewable generation and business activity around it."
+      },
+      {
+        "passageId": "energy-efficiency",
+        "level": "partial",
+        "relevance": "Statutory energy management and audit duties create a domestic basis for efficiency services."
+      },
+      {
+        "passageId": "green-recognition",
+        "level": "direct",
+        "relevance": "The directory gives a mechanism for identifying eligible green and ecolabelled goods and services for procurement."
+      }
+    ]
   },
   "meepa-12-9:12.9(2)(c)": {
-    "passages": [
-      "forest-licensing",
-      "forest-coordination",
-      "forest-industry"
-    ],
     "finding": "Forest licensing helps verify legal harvest where applicable. Industry licensing provides another control point.",
-    "gap": "Verify legal-origin checks for timber traded with MEEPA parties across Malaysian jurisdictions."
+    "gap": "Verify legal-origin checks for timber traded with MEEPA parties across Malaysian jurisdictions.",
+    "evidence": [
+      {
+        "passageId": "forest-licensing",
+        "level": "direct",
+        "relevance": "Harvest authorisations support legal-origin verification at the forest gate where the Act applies. Export and destination verification remain open."
+      },
+      {
+        "passageId": "forest-coordination",
+        "level": "partial",
+        "relevance": "State implementation arrangements are relevant to applying legality controls across jurisdictions."
+      },
+      {
+        "passageId": "forest-industry",
+        "level": "partial",
+        "relevance": "Forest-industry licensing offers a processing-stage control. It does not establish chain-of-custody through to exports."
+      }
+    ]
   },
   "meepa-12-10:12.10(2)(c)": {
-    "passages": [
-      "climate-cooperation",
-      "ndc-target"
-    ],
     "finding": "Malaysia has a mitigation target and supports cooperation tailored to national circumstances.",
-    "gap": "Verify the measures and capacity for the cooperation activities in this provision."
+    "gap": "Verify the measures and capacity for the cooperation activities in this provision.",
+    "evidence": [
+      {
+        "passageId": "climate-cooperation",
+        "level": "direct",
+        "relevance": "The national policy explicitly supports international cooperation on low-carbon technology and financing, potential subjects for the provision’s trade-related cooperation."
+      },
+      {
+        "passageId": "ndc-target",
+        "level": "context",
+        "relevance": "The NDC gives a benchmark for choosing climate activities. It does not demonstrate delivery of the cooperation itself."
+      }
+    ]
   },
   "australia-eu-12-11:12.11(2)(b)": {
-    "passages": [
-      "renewable-connection",
-      "climate-transition"
-    ],
     "finding": "Malaysia has connection requirements for eligible feed-in installations and policies to increase renewable electricity.",
     "gap": "Verify grid access and dispatch arrangements beyond the feed-in tariff scheme.",
-    "energySecurity": "Assess balancing and flexibility for higher renewable penetration."
+    "energySecurity": "Assess balancing and flexibility for higher renewable penetration.",
+    "evidence": [
+      {
+        "passageId": "renewable-connection",
+        "level": "direct",
+        "relevance": "The Renewable Energy Act provides a connection framework for defined eligible installations, directly relevant to integration for those projects."
+      },
+      {
+        "passageId": "grid-renewable-monitoring",
+        "level": "direct",
+        "relevance": "The Connection Code allows monitoring signals for intermittent power parks to support operational integration in Peninsular Malaysia."
+      },
+      {
+        "passageId": "climate-transition",
+        "level": "partial",
+        "relevance": "The climate policy supports increasing renewable electricity. Technical obligations and geographic coverage follow the relevant codes and approvals."
+      }
+    ]
   },
   "australia-eu-18-9:18.9(3)(a)": {
-    "passages": [
-      "forest-licensing",
-      "forest-enforcement"
-    ],
     "finding": "Malaysia’s forest licensing and enforcement measures address parts of the illegal logging comparison.",
-    "gap": "Verify timber trade controls, legal origin at export and state coverage before adopting equivalent wording."
+    "gap": "Verify timber trade controls, legal origin at export and state coverage before adopting equivalent wording.",
+    "evidence": [
+      {
+        "passageId": "forest-licensing",
+        "level": "direct",
+        "relevance": "The licensing requirement supports lawful extraction of forest produce where section 15 applies. The export link still needs checking."
+      },
+      {
+        "passageId": "forest-enforcement",
+        "level": "partial",
+        "relevance": "The strategy supports coordination, monitoring and resources to combat illegal logging. It does not demonstrate that traded forest products are of legal origin."
+      }
+    ]
   }
 }

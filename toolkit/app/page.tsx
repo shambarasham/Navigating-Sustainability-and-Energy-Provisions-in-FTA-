@@ -9,16 +9,18 @@ export default function ClauseBank() {
     <>
       <header className="masthead">
         <div className="shell">
-          <p>Sustainability and Energy</p>
-          <p className="product">FTA Negotiating Toolkit</p>
+          <div className="brand">
+            <span className="brand-mark" aria-hidden="true"><i /></span>
+            <h1>FTA Negotiating Toolkit</h1>
+          </div>
         </div>
       </header>
       <main className="shell">
-        <h1>Clause bank</h1>
-        <p className="intro">Browse the CPTPP Environment and MEEPA Trade and Sustainable Development chapters, and compare them with the Australia–EU FTA’s provisional Energy and Resources and Trade and Sustainable Development chapters.</p>
-        <p className="reference-jump"><a href="#reference-documents">Browse Malaysian reference documents</a></p>
         <AssessmentWorkflow clauses={clauses} documents={documents} references={articleReferences} />
-        <ReferenceCatalogue documents={documents} />
+        <details className="reference-drawer">
+          <summary>Malaysian reference documents</summary>
+          <ReferenceCatalogue documents={documents} />
+        </details>
       </main>
     </>
   );

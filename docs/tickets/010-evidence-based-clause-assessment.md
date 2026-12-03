@@ -7,7 +7,8 @@ An officer can generate an editable assessment for any article or excerpt in the
 The assessment uses the Malaysian reference catalogue from [Ticket 003](https://github.com/shambarasham/Navigating-Sustainability-and-Energy-Provisions-in-FTA-/pull/7). That ticket catalogued 68 documents from the PETRA and NRES listings in [references.json](../../toolkit/data/references.json) and mapped relevant sources to published articles in [article-references.json](../../toolkit/data/article-references.json).
 
 - `toolkit/data/assessment-passages.json` contains summaries of verified passages, each linked to a reference catalogue entry and a page or section.
-- `toolkit/data/clause-assessments.json` links each published article or excerpt to applicable passages and records a clause-specific finding and follow-up.
+- `toolkit/data/clause-assessments.json` records each provision’s finding, evidence gaps, and how each cited passage relates to the treaty wording.
+- A source can directly support one element, partly support it, or provide context only. Direct support for an element does not by itself establish coverage of the whole provision. The assessment and briefing note show the section or PDF page, what the source establishes, and how it applies.
 - The assessment links directly to the catalogue. Existing article references from Ticket 003 appear under **Related documents for follow-up** when the draft cites no passage from that document. These documents carry into the briefing note for further checking.
 - Drafts use the indexed passages packaged in the same release. Unsupported or incomplete findings default to **Needs review**. Use **Acceptable** only for scoped findings with cited support. Officers can choose **Redline** and explain the conflict in the proposed response.
 - The briefing note includes the system’s original suggestion and sources alongside the officer’s edited assessment and disposition.
