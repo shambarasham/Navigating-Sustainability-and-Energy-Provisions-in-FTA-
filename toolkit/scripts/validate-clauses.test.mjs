@@ -6,7 +6,7 @@ import { validateClauses } from "./validate-clauses.mjs";
 const file = new URL("../data/clauses.json", import.meta.url);
 const clauses = JSON.parse(readFileSync(file, "utf8"));
 
-test("the published CPTPP example passes validation", () => {
+test("the published CPTPP and MEEPA clauses pass validation", () => {
   assert.doesNotThrow(() => validateClauses(clauses));
 });
 
@@ -14,6 +14,23 @@ test("a missing source URL reports the clause and field", () => {
   const { sourceUrl, ...incomplete } = clauses[0];
   assert.throws(
     () => validateClauses([incomplete]),
-    /Clause cptpp-20-15-2: missing or empty sourceUrl/,
+    /Clause cptpp-20-1: missing or empty sourceUrl/,
+  );
+});
+
+test("both complete chapters are indexed in treaty order", () => {
+  for (const [agreement, chapter, count] of [["CPTPP", 20, 23], ["MEEPA", 12, 18]]) {
+    const articles = clauses.filter((clause) => clause.agreement === agreement);
+    assert.deepEqual(
+      articles.map((clause) => clause.article),
+      Array.from({ length: count }, (_, index) => `${chapter}.${index + 1}`),
+    );
+  }
+});
+
+test("the four original paragraph excerpts remain under their parent articles", () => {
+  assert.deepEqual(
+    clauses.flatMap((clause) => (clause.provisions ?? []).map((provision) => provision.article)),
+    ["20.15(2)", "20.17(3)(a)", "12.7(1)", "12.9(2)(c)"],
   );
 });

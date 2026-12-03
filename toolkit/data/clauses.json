@@ -1,12 +1,571 @@
 [
   {
-    "id": "cptpp-20-15-2",
+    "id": "cptpp-20-1",
     "agreement": "CPTPP",
-    "article": "20.15(2)",
+    "chapter": "Chapter 20 · Environment",
+    "article": "20.1",
+    "title": "Definitions",
+    "wordingKind": "summary",
+    "wording": "Defines terms used throughout the Environment Chapter.",
+    "topics": [
+      "Environmental governance"
+    ],
+    "sourceUrl": "https://www.mfat.govt.nz/assets/Trade-agreements/TPP/Text-ENGLISH/20.-Environment-Chapter.pdf#page=1"
+  },
+  {
+    "id": "cptpp-20-2",
+    "agreement": "CPTPP",
+    "chapter": "Chapter 20 · Environment",
+    "article": "20.2",
+    "title": "Objectives",
+    "wordingKind": "summary",
+    "wording": "Sets environmental protection, sustainable development and cooperation objectives.",
+    "topics": [
+      "Environmental governance"
+    ],
+    "sourceUrl": "https://www.mfat.govt.nz/assets/Trade-agreements/TPP/Text-ENGLISH/20.-Environment-Chapter.pdf#page=3"
+  },
+  {
+    "id": "cptpp-20-3",
+    "agreement": "CPTPP",
+    "chapter": "Chapter 20 · Environment",
+    "article": "20.3",
+    "title": "General Commitments",
+    "wordingKind": "summary",
+    "wording": "Addresses domestic protections, enforcement and trade-related environmental commitments.",
+    "topics": [
+      "Environmental governance"
+    ],
+    "sourceUrl": "https://www.mfat.govt.nz/assets/Trade-agreements/TPP/Text-ENGLISH/20.-Environment-Chapter.pdf#page=3"
+  },
+  {
+    "id": "cptpp-20-4",
+    "agreement": "CPTPP",
+    "chapter": "Chapter 20 · Environment",
+    "article": "20.4",
+    "title": "Multilateral Environmental Agreements",
+    "wordingKind": "summary",
+    "wording": "Addresses implementation of applicable multilateral environmental agreements.",
+    "topics": [
+      "Environmental governance"
+    ],
+    "sourceUrl": "https://www.mfat.govt.nz/assets/Trade-agreements/TPP/Text-ENGLISH/20.-Environment-Chapter.pdf#page=4"
+  },
+  {
+    "id": "cptpp-20-5",
+    "agreement": "CPTPP",
+    "chapter": "Chapter 20 · Environment",
+    "article": "20.5",
+    "title": "Protection of the Ozone Layer",
+    "wordingKind": "summary",
+    "wording": "Addresses control of ozone-depleting substances and cooperation.",
+    "topics": [
+      "Ozone protection"
+    ],
+    "sourceUrl": "https://www.mfat.govt.nz/assets/Trade-agreements/TPP/Text-ENGLISH/20.-Environment-Chapter.pdf#page=4"
+  },
+  {
+    "id": "cptpp-20-6",
+    "agreement": "CPTPP",
+    "chapter": "Chapter 20 · Environment",
+    "article": "20.6",
+    "title": "Protection of the Marine Environment from Ship Pollution",
+    "wordingKind": "summary",
+    "wording": "Addresses ship-source pollution, related measures and cooperation.",
+    "topics": [
+      "Marine environment and fisheries"
+    ],
+    "sourceUrl": "https://www.mfat.govt.nz/assets/Trade-agreements/TPP/Text-ENGLISH/20.-Environment-Chapter.pdf#page=6"
+  },
+  {
+    "id": "cptpp-20-7",
+    "agreement": "CPTPP",
+    "chapter": "Chapter 20 · Environment",
+    "article": "20.7",
+    "title": "Procedural Matters",
+    "wordingKind": "summary",
+    "wording": "Covers procedural safeguards and remedies under environmental laws.",
+    "topics": [
+      "Environmental governance"
+    ],
+    "sourceUrl": "https://www.mfat.govt.nz/assets/Trade-agreements/TPP/Text-ENGLISH/20.-Environment-Chapter.pdf#page=7"
+  },
+  {
+    "id": "cptpp-20-8",
+    "agreement": "CPTPP",
+    "chapter": "Chapter 20 · Environment",
+    "article": "20.8",
+    "title": "Opportunities for Public Participation",
+    "wordingKind": "summary",
+    "wording": "Covers public awareness and opportunities to give input.",
+    "topics": [
+      "Public participation"
+    ],
+    "sourceUrl": "https://www.mfat.govt.nz/assets/Trade-agreements/TPP/Text-ENGLISH/20.-Environment-Chapter.pdf#page=7"
+  },
+  {
+    "id": "cptpp-20-9",
+    "agreement": "CPTPP",
+    "chapter": "Chapter 20 · Environment",
+    "article": "20.9",
+    "title": "Public Submissions",
+    "wordingKind": "summary",
+    "wording": "Sets a process for receiving and considering public submissions.",
+    "topics": [
+      "Public participation"
+    ],
+    "sourceUrl": "https://www.mfat.govt.nz/assets/Trade-agreements/TPP/Text-ENGLISH/20.-Environment-Chapter.pdf#page=8"
+  },
+  {
+    "id": "cptpp-20-10",
+    "agreement": "CPTPP",
+    "chapter": "Chapter 20 · Environment",
+    "article": "20.10",
+    "title": "Corporate Social Responsibility",
+    "wordingKind": "summary",
+    "wording": "Encourages voluntary environmental responsibility practices by businesses.",
+    "topics": [
+      "Responsible business conduct"
+    ],
+    "sourceUrl": "https://www.mfat.govt.nz/assets/Trade-agreements/TPP/Text-ENGLISH/20.-Environment-Chapter.pdf#page=9"
+  },
+  {
+    "id": "cptpp-20-11",
+    "agreement": "CPTPP",
+    "chapter": "Chapter 20 · Environment",
+    "article": "20.11",
+    "title": "Voluntary Mechanisms to Enhance Environmental Performance",
+    "wordingKind": "summary",
+    "wording": "Covers voluntary tools that improve environmental performance.",
+    "topics": [
+      "Environmental governance"
+    ],
+    "sourceUrl": "https://www.mfat.govt.nz/assets/Trade-agreements/TPP/Text-ENGLISH/20.-Environment-Chapter.pdf#page=9"
+  },
+  {
+    "id": "cptpp-20-12",
+    "agreement": "CPTPP",
+    "chapter": "Chapter 20 · Environment",
+    "article": "20.12",
+    "title": "Cooperation Frameworks",
+    "wordingKind": "summary",
+    "wording": "Sets a framework for environmental cooperation and participation.",
+    "topics": [
+      "Cooperation"
+    ],
+    "sourceUrl": "https://www.mfat.govt.nz/assets/Trade-agreements/TPP/Text-ENGLISH/20.-Environment-Chapter.pdf#page=10"
+  },
+  {
+    "id": "cptpp-20-13",
+    "agreement": "CPTPP",
+    "chapter": "Chapter 20 · Environment",
+    "article": "20.13",
+    "title": "Trade and Biodiversity",
+    "wordingKind": "summary",
+    "wording": "Covers biodiversity conservation, sustainable use and related cooperation.",
+    "topics": [
+      "Biodiversity"
+    ],
+    "sourceUrl": "https://www.mfat.govt.nz/assets/Trade-agreements/TPP/Text-ENGLISH/20.-Environment-Chapter.pdf#page=12"
+  },
+  {
+    "id": "cptpp-20-14",
+    "agreement": "CPTPP",
+    "chapter": "Chapter 20 · Environment",
+    "article": "20.14",
+    "title": "Invasive Alien Species",
+    "wordingKind": "summary",
+    "wording": "Addresses prevention and management of invasive alien species.",
+    "topics": [
+      "Biodiversity"
+    ],
+    "sourceUrl": "https://www.mfat.govt.nz/assets/Trade-agreements/TPP/Text-ENGLISH/20.-Environment-Chapter.pdf#page=12"
+  },
+  {
+    "id": "cptpp-20-15",
+    "agreement": "CPTPP",
+    "chapter": "Chapter 20 · Environment",
+    "article": "20.15",
     "title": "Transition to a Low Emissions and Resilient Economy",
-    "wordingKind": "excerpt",
-    "wording": "Parties shall cooperate to address matters of joint or common interest.",
-    "topics": ["Energy and electricity", "Climate change"],
-    "sourceUrl": "https://www.dfat.gov.au/sites/default/files/20-environment.pdf#page=13"
+    "wordingKind": "summary",
+    "wording": "Addresses cooperation on low-emissions and climate-resilient development.",
+    "topics": [
+      "Energy and electricity",
+      "Climate change"
+    ],
+    "sourceUrl": "https://www.mfat.govt.nz/assets/Trade-agreements/TPP/Text-ENGLISH/20.-Environment-Chapter.pdf#page=13",
+    "provisions": [
+      {
+        "article": "20.15(2)",
+        "wording": "Parties shall cooperate to address matters of joint or common interest.",
+        "sourceUrl": "https://www.dfat.gov.au/sites/default/files/20-environment.pdf#page=13"
+      }
+    ]
+  },
+  {
+    "id": "cptpp-20-16",
+    "agreement": "CPTPP",
+    "chapter": "Chapter 20 · Environment",
+    "article": "20.16",
+    "title": "Marine Capture Fisheries",
+    "wordingKind": "summary",
+    "wording": "Covers marine fisheries sustainability, subsidies and illegal fishing.",
+    "topics": [
+      "Marine environment and fisheries"
+    ],
+    "sourceUrl": "https://www.mfat.govt.nz/assets/Trade-agreements/TPP/Text-ENGLISH/20.-Environment-Chapter.pdf#page=13"
+  },
+  {
+    "id": "cptpp-20-17",
+    "agreement": "CPTPP",
+    "chapter": "Chapter 20 · Environment",
+    "article": "20.17",
+    "title": "Conservation and Trade",
+    "wordingKind": "summary",
+    "wording": "Covers conservation, illegal wildlife trade and sustainable forest management.",
+    "topics": [
+      "Forestry",
+      "Biodiversity"
+    ],
+    "sourceUrl": "https://www.mfat.govt.nz/assets/Trade-agreements/TPP/Text-ENGLISH/20.-Environment-Chapter.pdf#page=18",
+    "provisions": [
+      {
+        "article": "20.17(3)(a)",
+        "wording": "including combating illegal logging and associated illegal trade",
+        "sourceUrl": "https://www.dfat.gov.au/sites/default/files/20-environment.pdf#page=19"
+      }
+    ]
+  },
+  {
+    "id": "cptpp-20-18",
+    "agreement": "CPTPP",
+    "chapter": "Chapter 20 · Environment",
+    "article": "20.18",
+    "title": "Environmental Goods and Services",
+    "wordingKind": "summary",
+    "wording": "Covers cooperation and trade barriers for environmental goods and services.",
+    "topics": [
+      "Sustainable trade"
+    ],
+    "sourceUrl": "https://www.mfat.govt.nz/assets/Trade-agreements/TPP/Text-ENGLISH/20.-Environment-Chapter.pdf#page=20"
+  },
+  {
+    "id": "cptpp-20-19",
+    "agreement": "CPTPP",
+    "chapter": "Chapter 20 · Environment",
+    "article": "20.19",
+    "title": "Environment Committee and Contact Points",
+    "wordingKind": "summary",
+    "wording": "Establishes the Environment Committee and provides for contact points.",
+    "topics": [
+      "Implementation and disputes"
+    ],
+    "sourceUrl": "https://www.mfat.govt.nz/assets/Trade-agreements/TPP/Text-ENGLISH/20.-Environment-Chapter.pdf#page=21"
+  },
+  {
+    "id": "cptpp-20-20",
+    "agreement": "CPTPP",
+    "chapter": "Chapter 20 · Environment",
+    "article": "20.20",
+    "title": "Environment Consultations",
+    "wordingKind": "summary",
+    "wording": "Sets the initial process for consultations between parties.",
+    "topics": [
+      "Implementation and disputes"
+    ],
+    "sourceUrl": "https://www.mfat.govt.nz/assets/Trade-agreements/TPP/Text-ENGLISH/20.-Environment-Chapter.pdf#page=22"
+  },
+  {
+    "id": "cptpp-20-21",
+    "agreement": "CPTPP",
+    "chapter": "Chapter 20 · Environment",
+    "article": "20.21",
+    "title": "Senior Representative Consultations",
+    "wordingKind": "summary",
+    "wording": "Allows unresolved matters to move to senior representatives.",
+    "topics": [
+      "Implementation and disputes"
+    ],
+    "sourceUrl": "https://www.mfat.govt.nz/assets/Trade-agreements/TPP/Text-ENGLISH/20.-Environment-Chapter.pdf#page=23"
+  },
+  {
+    "id": "cptpp-20-22",
+    "agreement": "CPTPP",
+    "chapter": "Chapter 20 · Environment",
+    "article": "20.22",
+    "title": "Ministerial Consultations",
+    "wordingKind": "summary",
+    "wording": "Allows unresolved matters to move to ministers.",
+    "topics": [
+      "Implementation and disputes"
+    ],
+    "sourceUrl": "https://www.mfat.govt.nz/assets/Trade-agreements/TPP/Text-ENGLISH/20.-Environment-Chapter.pdf#page=23"
+  },
+  {
+    "id": "cptpp-20-23",
+    "agreement": "CPTPP",
+    "chapter": "Chapter 20 · Environment",
+    "article": "20.23",
+    "title": "Dispute Resolution",
+    "wordingKind": "summary",
+    "wording": "Sets when certain matters can proceed to dispute settlement.",
+    "topics": [
+      "Implementation and disputes"
+    ],
+    "sourceUrl": "https://www.mfat.govt.nz/assets/Trade-agreements/TPP/Text-ENGLISH/20.-Environment-Chapter.pdf#page=23"
+  },
+  {
+    "id": "meepa-12-1",
+    "agreement": "MEEPA",
+    "chapter": "Chapter 12 · Trade and Sustainable Development",
+    "article": "12.1",
+    "title": "Context and Objectives",
+    "wordingKind": "summary",
+    "wording": "Sets the chapter’s trade and sustainable development objectives.",
+    "topics": [
+      "Environmental governance"
+    ],
+    "sourceUrl": "https://fta.miti.gov.my/miti-fta/resources/MEEPA/MEEPA_-_Main_Agreement.pdf#page=72"
+  },
+  {
+    "id": "meepa-12-2",
+    "agreement": "MEEPA",
+    "chapter": "Chapter 12 · Trade and Sustainable Development",
+    "article": "12.2",
+    "title": "Scope",
+    "wordingKind": "summary",
+    "wording": "Defines the chapter’s scope for labour and environmental measures.",
+    "topics": [
+      "Environmental governance",
+      "Labour and inclusion"
+    ],
+    "sourceUrl": "https://fta.miti.gov.my/miti-fta/resources/MEEPA/MEEPA_-_Main_Agreement.pdf#page=72"
+  },
+  {
+    "id": "meepa-12-3",
+    "agreement": "MEEPA",
+    "chapter": "Chapter 12 · Trade and Sustainable Development",
+    "article": "12.3",
+    "title": "Right to Regulate and Levels of Protection",
+    "wordingKind": "summary",
+    "wording": "Recognises regulatory discretion and addresses levels of protection.",
+    "topics": [
+      "Environmental governance",
+      "Labour and inclusion"
+    ],
+    "sourceUrl": "https://fta.miti.gov.my/miti-fta/resources/MEEPA/MEEPA_-_Main_Agreement.pdf#page=73"
+  },
+  {
+    "id": "meepa-12-4",
+    "agreement": "MEEPA",
+    "chapter": "Chapter 12 · Trade and Sustainable Development",
+    "article": "12.4",
+    "title": "Upholding Levels of Protection in the Application and Enforcement of Laws, Regulations or Standards",
+    "wordingKind": "summary",
+    "wording": "Addresses enforcement and protection levels in a trade and investment context.",
+    "topics": [
+      "Environmental governance",
+      "Labour and inclusion"
+    ],
+    "sourceUrl": "https://fta.miti.gov.my/miti-fta/resources/MEEPA/MEEPA_-_Main_Agreement.pdf#page=73"
+  },
+  {
+    "id": "meepa-12-5",
+    "agreement": "MEEPA",
+    "chapter": "Chapter 12 · Trade and Sustainable Development",
+    "article": "12.5",
+    "title": "International Labour Standards and Agreements",
+    "wordingKind": "summary",
+    "wording": "Covers labour standards, relevant ILO instruments and worker protections.",
+    "topics": [
+      "Labour and inclusion"
+    ],
+    "sourceUrl": "https://fta.miti.gov.my/miti-fta/resources/MEEPA/MEEPA_-_Main_Agreement.pdf#page=73"
+  },
+  {
+    "id": "meepa-12-6",
+    "agreement": "MEEPA",
+    "chapter": "Chapter 12 · Trade and Sustainable Development",
+    "article": "12.6",
+    "title": "Multilateral Environmental Agreements and Environmental Principles",
+    "wordingKind": "summary",
+    "wording": "Addresses implementation of applicable multilateral environmental agreements and principles.",
+    "topics": [
+      "Environmental governance"
+    ],
+    "sourceUrl": "https://fta.miti.gov.my/miti-fta/resources/MEEPA/MEEPA_-_Main_Agreement.pdf#page=75"
+  },
+  {
+    "id": "meepa-12-7",
+    "agreement": "MEEPA",
+    "chapter": "Chapter 12 · Trade and Sustainable Development",
+    "article": "12.7",
+    "title": "Promotion of Trade and Investment Favouring Sustainable Development",
+    "wordingKind": "summary",
+    "wording": "Covers trade and investment in environmentally beneficial goods and services.",
+    "topics": [
+      "Energy and electricity",
+      "Sustainable trade"
+    ],
+    "sourceUrl": "https://fta.miti.gov.my/miti-fta/resources/MEEPA/MEEPA_-_Main_Agreement.pdf#page=75",
+    "provisions": [
+      {
+        "article": "12.7(1)",
+        "wording": "sustainable renewable energy, energy efficient and ecolabelled goods and services",
+        "sourceUrl": "https://fta.miti.gov.my/miti-fta/resources/MEEPA/MEEPA_-_Main_Agreement.pdf#page=75"
+      }
+    ]
+  },
+  {
+    "id": "meepa-12-8",
+    "agreement": "MEEPA",
+    "chapter": "Chapter 12 · Trade and Sustainable Development",
+    "article": "12.8",
+    "title": "Women’s Economic Empowerment and Trade",
+    "wordingKind": "summary",
+    "wording": "Addresses women’s participation in trade and economic opportunities.",
+    "topics": [
+      "Labour and inclusion"
+    ],
+    "sourceUrl": "https://fta.miti.gov.my/miti-fta/resources/MEEPA/MEEPA_-_Main_Agreement.pdf#page=75"
+  },
+  {
+    "id": "meepa-12-9",
+    "agreement": "MEEPA",
+    "chapter": "Chapter 12 · Trade and Sustainable Development",
+    "article": "12.9",
+    "title": "Sustainable Forest Management and Associated Trade",
+    "wordingKind": "summary",
+    "wording": "Addresses sustainable forest management, illegal logging and timber trade.",
+    "topics": [
+      "Forestry",
+      "Biodiversity"
+    ],
+    "sourceUrl": "https://fta.miti.gov.my/miti-fta/resources/MEEPA/MEEPA_-_Main_Agreement.pdf#page=76",
+    "provisions": [
+      {
+        "article": "12.9(2)(c)",
+        "wording": "by ensuring that only legally sourced timber is traded among the Parties",
+        "sourceUrl": "https://fta.miti.gov.my/miti-fta/resources/MEEPA/MEEPA_-_Main_Agreement.pdf#page=76"
+      }
+    ]
+  },
+  {
+    "id": "meepa-12-10",
+    "agreement": "MEEPA",
+    "chapter": "Chapter 12 · Trade and Sustainable Development",
+    "article": "12.10",
+    "title": "Trade and Climate Change",
+    "wordingKind": "summary",
+    "wording": "Connects trade and investment with climate action and resilience.",
+    "topics": [
+      "Climate change"
+    ],
+    "sourceUrl": "https://fta.miti.gov.my/miti-fta/resources/MEEPA/MEEPA_-_Main_Agreement.pdf#page=76"
+  },
+  {
+    "id": "meepa-12-11",
+    "agreement": "MEEPA",
+    "chapter": "Chapter 12 · Trade and Sustainable Development",
+    "article": "12.11",
+    "title": "Trade and Biological Diversity",
+    "wordingKind": "summary",
+    "wording": "Covers conservation and sustainable use of biological diversity.",
+    "topics": [
+      "Biodiversity"
+    ],
+    "sourceUrl": "https://fta.miti.gov.my/miti-fta/resources/MEEPA/MEEPA_-_Main_Agreement.pdf#page=77"
+  },
+  {
+    "id": "meepa-12-12",
+    "agreement": "MEEPA",
+    "chapter": "Chapter 12 · Trade and Sustainable Development",
+    "article": "12.12",
+    "title": "Sustainable Management of Vegetable Oils Sector and Associated Trade",
+    "wordingKind": "summary",
+    "wording": "Addresses sustainable vegetable oil production and associated trade.",
+    "topics": [
+      "Sustainable trade"
+    ],
+    "sourceUrl": "https://fta.miti.gov.my/miti-fta/resources/MEEPA/MEEPA_-_Main_Agreement.pdf#page=77"
+  },
+  {
+    "id": "meepa-12-13",
+    "agreement": "MEEPA",
+    "chapter": "Chapter 12 · Trade and Sustainable Development",
+    "article": "12.13",
+    "title": "Responsible Business Conduct",
+    "wordingKind": "summary",
+    "wording": "Encourages responsible business practices including supply chain management.",
+    "topics": [
+      "Responsible business conduct"
+    ],
+    "sourceUrl": "https://fta.miti.gov.my/miti-fta/resources/MEEPA/MEEPA_-_Main_Agreement.pdf#page=78"
+  },
+  {
+    "id": "meepa-12-14",
+    "agreement": "MEEPA",
+    "chapter": "Chapter 12 · Trade and Sustainable Development",
+    "article": "12.14",
+    "title": "Cooperation on Trade and Sustainable Development",
+    "wordingKind": "summary",
+    "wording": "Covers cooperation on labour and environmental matters of mutual interest.",
+    "topics": [
+      "Cooperation"
+    ],
+    "sourceUrl": "https://fta.miti.gov.my/miti-fta/resources/MEEPA/MEEPA_-_Main_Agreement.pdf#page=78"
+  },
+  {
+    "id": "meepa-12-15",
+    "agreement": "MEEPA",
+    "chapter": "Chapter 12 · Trade and Sustainable Development",
+    "article": "12.15",
+    "title": "Implementation and General Principles",
+    "wordingKind": "summary",
+    "wording": "Sets implementation arrangements, oversight and stakeholder participation.",
+    "topics": [
+      "Implementation and disputes",
+      "Public participation"
+    ],
+    "sourceUrl": "https://fta.miti.gov.my/miti-fta/resources/MEEPA/MEEPA_-_Main_Agreement.pdf#page=78"
+  },
+  {
+    "id": "meepa-12-16",
+    "agreement": "MEEPA",
+    "chapter": "Chapter 12 · Trade and Sustainable Development",
+    "article": "12.16",
+    "title": "Consultations",
+    "wordingKind": "summary",
+    "wording": "Sets procedures for consultations on matters under the chapter.",
+    "topics": [
+      "Implementation and disputes"
+    ],
+    "sourceUrl": "https://fta.miti.gov.my/miti-fta/resources/MEEPA/MEEPA_-_Main_Agreement.pdf#page=79"
+  },
+  {
+    "id": "meepa-12-17",
+    "agreement": "MEEPA",
+    "chapter": "Chapter 12 · Trade and Sustainable Development",
+    "article": "12.17",
+    "title": "Panel of Experts",
+    "wordingKind": "summary",
+    "wording": "Sets procedures for expert panels when specified conditions arise.",
+    "topics": [
+      "Implementation and disputes"
+    ],
+    "sourceUrl": "https://fta.miti.gov.my/miti-fta/resources/MEEPA/MEEPA_-_Main_Agreement.pdf#page=80"
+  },
+  {
+    "id": "meepa-12-18",
+    "agreement": "MEEPA",
+    "chapter": "Chapter 12 · Trade and Sustainable Development",
+    "article": "12.18",
+    "title": "Review",
+    "wordingKind": "summary",
+    "wording": "Provides for periodic Joint Committee review of progress.",
+    "topics": [
+      "Implementation and disputes"
+    ],
+    "sourceUrl": "https://fta.miti.gov.my/miti-fta/resources/MEEPA/MEEPA_-_Main_Agreement.pdf#page=83"
   }
 ]
