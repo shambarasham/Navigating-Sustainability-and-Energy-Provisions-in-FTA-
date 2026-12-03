@@ -54,6 +54,10 @@ export function validateClauses(clauses) {
     }
 
     validateSource(clause.sourceUrl, label);
+    if (clause.sourceStatus !== undefined &&
+        (typeof clause.sourceStatus !== "string" || !clause.sourceStatus.trim())) {
+      throw new Error(`${label}: sourceStatus must be non-empty text when supplied`);
+    }
     if (clause.provisions === undefined) continue;
     if (!Array.isArray(clause.provisions)) {
       throw new Error(`${label}: provisions must be an array`);

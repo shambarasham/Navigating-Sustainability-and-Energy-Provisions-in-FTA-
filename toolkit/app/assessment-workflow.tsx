@@ -14,6 +14,7 @@ export type AssessmentSource = {
   wordingLabel: string;
   topics: string[];
   sourceUrl?: string;
+  sourceStatus?: string;
   references?: ArticleReference[];
 };
 
