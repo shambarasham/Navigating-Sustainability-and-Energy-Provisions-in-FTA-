@@ -12,7 +12,7 @@ export default function ClauseBank() {
       </header>
       <main className="shell">
         <h1>Clause bank</h1>
-        <p className="intro">Select a published clause to see its wording and official source.</p>
+        <p className="intro">Browse the CPTPP Environment and MEEPA Trade and Sustainable Development chapters.</p>
         <ClauseList clauses={clauses} />
       </main>
     </>
