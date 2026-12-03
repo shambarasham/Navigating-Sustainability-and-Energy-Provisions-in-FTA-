@@ -39,7 +39,7 @@ export default function ClauseList({
           value={agreement}
           onChange={(event) => setAgreement(event.target.value)}
         >
-          <option value="">Both agreements</option>
+          <option value="">All agreements</option>
           {agreements.map((item) => <option key={item}>{item}</option>)}
         </select>
         <label htmlFor="clause-topic">Filter by topic</label>
@@ -72,6 +72,7 @@ export default function ClauseList({
             </summary>
             <section className="clause-details" aria-label="Clause details">
               <p className="chapter">{clause.chapter}</p>
+              {clause.sourceStatus && <p>{clause.sourceStatus}</p>}
               <ul className="tags" aria-label="Topics">
                 {clause.topics.map((item) => <li key={item}>{item}</li>)}
               </ul>
@@ -87,6 +88,7 @@ export default function ClauseList({
                 wordingLabel: "Article summary",
                 topics: clause.topics,
                 sourceUrl: clause.sourceUrl,
+                sourceStatus: clause.sourceStatus,
                 references: references[clause.id],
               })}>Assess article</button>
               {clause.provisions?.map((provision) => (
@@ -103,6 +105,7 @@ export default function ClauseList({
                     wordingLabel: "Treaty excerpt",
                     topics: clause.topics,
                     sourceUrl: provision.sourceUrl,
+                    sourceStatus: clause.sourceStatus,
                     references: references[clause.id],
                   })}>Assess provision</button>
                 </div>

@@ -69,6 +69,7 @@ export default function AssessmentForm({
   const assessmentText = [
     source.title,
     `Topics: ${source.topics.join(", ")}`,
+    ...(source.sourceStatus ? [source.sourceStatus] : []),
     ...(source.sourceUrl ? [`Official treaty source: ${source.sourceUrl}`] : []),
     "",
     source.wordingLabel,
@@ -91,6 +92,7 @@ ${officialReferenceUrl(document, reference?.pdfPage)}`;
     <section className="clause assessment" aria-labelledby="assessment-heading">
       <h2 ref={heading} id="assessment-heading" tabIndex={-1}>Assess the clause</h2>
       <h3>{source.title}</h3>
+      {source.sourceStatus && <p>{source.sourceStatus}</p>}
       <ul className="tags" aria-label="Assessment topics">
         {source.topics.map((topic) => <li key={topic}>{topic}</li>)}
       </ul>

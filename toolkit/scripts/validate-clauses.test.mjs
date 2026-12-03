@@ -6,7 +6,7 @@ import { validateClauses, validateReferences } from "./validate-clauses.mjs";
 const file = new URL("../data/clauses.json", import.meta.url);
 const clauses = JSON.parse(readFileSync(file, "utf8"));
 
-test("the published CPTPP and MEEPA clauses pass validation", () => {
+test("the published clauses pass validation", () => {
   assert.doesNotThrow(() => validateClauses(clauses));
 });
 
@@ -18,13 +18,32 @@ test("a missing source URL reports the clause and field", () => {
   );
 });
 
-test("both complete chapters are indexed in treaty order", () => {
-  for (const [agreement, chapter, count] of [["CPTPP", 20, 23], ["MEEPA", 12, 18]]) {
-    const articles = clauses.filter((clause) => clause.agreement === agreement);
+test("all four complete chapters are indexed in treaty order", () => {
+  for (const [agreement, chapter, count] of [
+    ["CPTPP", 20, 23],
+    ["MEEPA", 12, 18],
+    ["Australia–EU FTA", 12, 16],
+    ["Australia–EU FTA", 18, 15],
+  ]) {
+    const articles = clauses.filter((clause) =>
+      clause.agreement === agreement && clause.article.startsWith(`${chapter}.`),
+    );
     assert.deepEqual(
       articles.map((clause) => clause.article),
       Array.from({ length: count }, (_, index) => `${chapter}.${index + 1}`),
     );
+  }
+});
+
+test("Australia–EU articles link to the official provisional text and carry its status", () => {
+  const articles = clauses.filter((clause) => clause.agreement === "Australia–EU FTA");
+  assert.equal(articles.length, 31);
+  for (const clause of articles) {
+    const source = new URL(clause.sourceUrl);
+    assert.equal(source.hostname, "www.dfat.gov.au");
+    assert.match(source.pathname, new RegExp(`/a-eu-fta-chapter-${clause.article.split(".")[0]}-.*\\.pdf$`));
+    assert.match(source.hash, /^#page=[1-9]\d*$/);
+    assert.match(clause.sourceStatus, /Provisional text.*not yet in force/);
   }
 });
 
