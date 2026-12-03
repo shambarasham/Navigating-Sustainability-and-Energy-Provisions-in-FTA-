@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import type publishedClauses from "../data/clauses.json";
+import type { AssessmentSource } from "./assessment-workflow";
 
 import { ReferenceLink } from "./reference-document";
 import type { ArticleReference, ReferenceDocument } from "./reference-document";
@@ -10,10 +11,12 @@ export default function ClauseList({
   clauses,
   documents,
   references,
+  onAssess,
 }: {
   clauses: typeof publishedClauses;
   documents: ReferenceDocument[];
   references: Record<string, ArticleReference[]>;
+  onAssess: (source: AssessmentSource) => void;
 }) {
   const documentById = new Map(documents.map((document) => [document.id, document]));
   const [topic, setTopic] = useState("");
@@ -70,6 +73,15 @@ export default function ClauseList({
               <a href={clause.sourceUrl} target="_blank" rel="noopener">
                 Open full article in official treaty PDF <span>(new tab)</span>
               </a>
+              <button className="proposal-button assessment-start" type="button" onClick={() => onAssess({
+                id: clause.id,
+                title: `${clause.agreement} · Article ${clause.article}`,
+                wording: clause.wording,
+                wordingLabel: "Article summary",
+                topics: clause.topics,
+                sourceUrl: clause.sourceUrl,
+                references: references[clause.id],
+              })}>Assess article</button>
               {clause.provisions?.map((provision) => (
                 <div className="provision" key={provision.article}>
                   <p className="wording-label">Treaty excerpt · Article {provision.article}</p>
@@ -77,6 +89,15 @@ export default function ClauseList({
                   <a href={provision.sourceUrl} target="_blank" rel="noopener">
                     Open provision in official treaty PDF <span>(new tab)</span>
                   </a>
+                  <button className="proposal-button assessment-start" type="button" onClick={() => onAssess({
+                    id: `${clause.id}:${provision.article}`,
+                    title: `${clause.agreement} · Article ${provision.article}`,
+                    wording: provision.wording,
+                    wordingLabel: "Treaty excerpt",
+                    topics: clause.topics,
+                    sourceUrl: provision.sourceUrl,
+                    references: references[clause.id],
+                  })}>Assess provision</button>
                 </div>
               ))}
               {references[clause.id] && (

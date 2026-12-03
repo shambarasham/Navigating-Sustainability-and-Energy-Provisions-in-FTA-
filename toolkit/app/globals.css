@@ -176,3 +176,31 @@ a span { font-weight: 400; }
 .proposal-wording { white-space: pre-wrap; overflow-wrap: anywhere; }
 .proposal-note { margin: .8rem 0 0; color: var(--muted); font-size: .9rem; }
 .proposal .proposal-error { margin: .3rem 0 .65rem; color: #982d38; font-weight: 650; }
+
+.assessment { padding: 1rem 1.2rem; margin-bottom: 1.4rem; }
+.assessment h2 { margin: 0 0 .55rem; }
+.assessment h3 { margin: 0 0 .65rem; font-size: 1.05rem; }
+.assessment-start { display: inline-block; margin: .5rem 0 .2rem .6rem; }
+.assessment-check label { display: block; margin: .3rem 0; font-weight: 650; }
+.assessment select, .assessment textarea, .assessment button:not(.proposal-button) {
+  max-width: 100%;
+  border: 1px solid #769298;
+  border-radius: .45rem;
+  padding: .45rem .6rem;
+  color: var(--ink);
+  background: #fff;
+  font: inherit;
+}
+.assessment textarea { display: block; width: 100%; resize: vertical; }
+.assessment [aria-invalid="true"] { border-color: #982d38; }
+.assessment select[data-rating="Green"] { background: var(--mint); color: #064e45; }
+.assessment select[data-rating="Amber"] { background: #fff1d6; color: #683900; }
+.assessment select[data-rating="Red"] { background: #fbe5e8; color: #811d2a; }
+.assessment button:enabled { cursor: pointer; }
+.assessment button:disabled { opacity: .55; }
+.assessment-reference-picker { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem; }
+.assessment-reference-picker select { min-width: 0; }
+.assessment-evidence button { margin-top: .35rem; }
+.assessment-status { margin: .3rem 0 0; color: var(--teal); font-weight: 650; }
+.assessment-check { min-inline-size: 0; }
+.assessment-reference-picker select { flex: 1 1 15rem; }

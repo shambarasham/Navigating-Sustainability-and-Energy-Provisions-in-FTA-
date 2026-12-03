@@ -1,3 +1,5 @@
+import type { ReactNode } from "react";
+
 export type ReferenceDocument = {
   id: string;
   title: string;
@@ -17,10 +19,12 @@ export function ReferenceLink({
   document,
   locator,
   pdfPage,
+  children,
 }: {
   document: ReferenceDocument;
   locator?: string;
   pdfPage?: number;
+  children?: ReactNode;
 }) {
   const official = new URL(document.officialUrl);
   if (pdfPage) official.hash = `page=${pdfPage}`;
@@ -35,6 +39,7 @@ export function ReferenceLink({
       {document.blobUrl && <a href={document.blobUrl} target="_blank" rel="noopener">
         Open hosted PDF copy
       </a>}
+      {children}
     </li>
   );
 }
