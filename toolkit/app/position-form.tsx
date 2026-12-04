@@ -4,15 +4,9 @@ import { useEffect, useRef, useState } from "react";
 import type { FormEvent } from "react";
 import BriefingNote from "./briefing-note";
 import type { AssessmentStep } from "./assessment-workflow";
-
-const dispositions = [
-  ["Green", "Acceptable"],
-  ["Amber", "Needs review"],
-  ["Red", "Redline"],
-] as const;
+import type { SystemDisposition } from "./assessment-draft";
 
 const fields = [
-  { id: "disposition", label: "Overall disposition", required: true },
   { id: "response", label: "Proposed response", required: true },
   { id: "lead-reviewer", label: "Proposed lead reviewer", required: true },
   { id: "safeguards", label: "Suggested safeguards", required: false },
@@ -25,7 +19,7 @@ export default function PositionForm({
   step,
   sourceTitle,
   assessmentText,
-  suggestedDisposition,
+  disposition,
   onEdit,
   onStep,
   onSuccess,
@@ -33,13 +27,12 @@ export default function PositionForm({
   step: AssessmentStep;
   sourceTitle: string;
   assessmentText: string;
-  suggestedDisposition?: string;
+  disposition: SystemDisposition;
   onEdit: () => void;
   onStep: (step: AssessmentStep) => void;
   onSuccess: () => void;
 }) {
-  const [edits, setEdits] = useState<Partial<Record<Field, string>>>({});
-  const values = { disposition: suggestedDisposition, ...edits };
+  const [values, setValues] = useState<Partial<Record<Field, string>>>({});
   const [attempted, setAttempted] = useState(false);
   const heading = useRef<HTMLHeadingElement>(null);
 
@@ -48,7 +41,7 @@ export default function PositionForm({
   }, [step]);
 
   function updateField(field: Field, value: string) {
-    setEdits((previous) => ({ ...previous, [field]: value }));
+    setValues((previous) => ({ ...previous, [field]: value }));
     onEdit();
   }
 
@@ -69,10 +62,6 @@ export default function PositionForm({
     const positionText = fields.flatMap(({ id, label }) => {
       const value = values[id]?.trim();
       if (!value) return [];
-      if (id === "disposition") {
-        const meaning = dispositions.find(([rating]) => rating === value)?.[1];
-        return [`${label}: ${value} · ${meaning}`];
-      }
       return [`${label}: ${value}`];
     });
     return <BriefingNote text={["Draft for review", "", assessmentText, "", "Proposed position", ...positionText].join("\n")}
@@ -83,6 +72,10 @@ export default function PositionForm({
     <section className="workflow-panel position-draft" aria-labelledby="position-heading" hidden={step !== 2}>
       <h2 ref={heading} id="position-heading" tabIndex={-1}>Draft a position</h2>
       <p>{sourceTitle}</p>
+      <div className="system-disposition">
+        <strong>System disposition</strong> <span data-rating={disposition.status}>{disposition.label}</span>
+        <p>{disposition.reason}</p>
+      </div>
       <form onSubmit={checkPosition} noValidate>
         {fields.map(({ id, label, required }) => {
           const inputId = `position-${id}`;
@@ -97,23 +90,14 @@ export default function PositionForm({
           return (
             <div className="position-field" key={id}>
               <label htmlFor={inputId}>{label}{!required && <span> (optional)</span>}</label>
-              {id === "disposition" ? (
-                <select {...inputProps} data-rating={values[id]}
-                  onChange={(event) => updateField(id, event.target.value)}>
-                  <option value="">Select a disposition</option>
-                  {dispositions.map(([rating, meaning]) => (
-                    <option key={rating} value={rating}>{rating} · {meaning}</option>
-                  ))}
-                </select>
-              ) : id === "lead-reviewer" ? (
+              {id === "lead-reviewer" ? (
                 <input {...inputProps} type="text" onChange={(event) => updateField(id, event.target.value)} />
               ) : (
                 <textarea {...inputProps} rows={id === "response" ? 4 : 2}
                   onChange={(event) => updateField(id, event.target.value)} />
               )}
               {invalid && <p className="proposal-error" id={inputId + "-error"}>
-                {id === "disposition" ? "Select an overall disposition." :
-                  id === "response" ? "Enter a proposed response." : "Enter a proposed lead reviewer."}
+                {id === "response" ? "Enter a proposed response." : "Enter a proposed lead reviewer."}
               </p>}
             </div>
           );
