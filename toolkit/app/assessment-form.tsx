@@ -6,17 +6,10 @@ import type { AssessmentSource, AssessmentStep } from "./assessment-workflow";
 import { ReferenceLink, officialReferenceUrl } from "./reference-document";
 import PositionForm from "./position-form";
 import type { ReferenceDocument } from "./reference-document";
-import { getAssessmentDraft } from "./assessment-draft";
+import { assessmentChecks as checks, getAssessmentDraft } from "./assessment-draft";
 import TreatyArticle from "./treaty-article";
 
-const checks = [
-  ["Existing commitments", "How does the wording fit Malaysia’s existing commitments?"],
-  ["Policy space", "Could the wording limit Malaysia’s choices under current or planned policies?"],
-  ["Ability to implement", "Can the responsible authorities put the provision into practice?"],
-  ["Energy security", "Could the provision affect energy supply, reliability or transition plans?"],
-  ["Economic impact", "What costs, benefits or competitiveness effects could follow?"],
-] as const;
-const ratings = ["Green", "Amber", "Red"] as const;
+const ratings = ["Green", "Amber", "Red", "Evidence needed"] as const;
 
 export default function AssessmentForm({
   source,
@@ -113,11 +106,19 @@ export default function AssessmentForm({
     source.wording,
     "",
     "Assessment",
-    ...checks.map(([name], index) => `${name}: ${results[index].rating} — ${results[index].reason.trim()}`),
+    ...checks.flatMap(([, name], index) => [
+      `${name}: ${results[index].rating} — ${results[index].reason.trim()}`,
+      ...(draft?.checks[index].citations.map(({ document, locator, pdfPage }) =>
+        `Source for suggested check: ${document.title} · ${locator}\n${officialReferenceUrl(document, pdfPage)}`,
+      ) ?? []),
+    ]),
     ...(draft ? [
       "", `System recommendation: ${draft.label}`,
+      `What the provision calls for: ${draft.requirement}`,
+      `Reason for recommendation: ${draft.decisionReason}`,
       draft.finding,
       `Follow-up: ${draft.gap}`,
+      `Negotiating next step: ${draft.action}`,
       "", "Malaysian laws, policies and measures checked",
       ...(draft.passages.length ? draft.passages.map(({ document, locator, pdfPage, summary, supportLabel, relevance }) =>
         [
@@ -172,9 +173,14 @@ ${officialReferenceUrl(document, reference?.pdfPage)}`;
           </header>
           {draft && <aside className="assessment-context" aria-labelledby="evidence-draft-heading">
             <h3 id="evidence-draft-heading">Evidence-based assessment</h3>
-            <p role="status"><strong>Suggested disposition</strong> <span data-rating={draft.disposition}>{draft.label}</span></p>
-            <p>{draft.finding}</p>
-            <p><strong>What to verify</strong> {draft.gap}</p>
+            <p role="status"><strong>Suggested outcome</strong> <span data-rating={draft.disposition ?? "Evidence needed"}>{draft.label}</span></p>
+            <dl className="review-findings">
+              <dt>What the provision calls for</dt><dd>{draft.requirement}</dd>
+              <dt>Why this outcome</dt><dd>{draft.decisionReason}</dd>
+              <dt>What Malaysian measures cover</dt><dd>{draft.finding}</dd>
+              <dt>What to verify</dt><dd>{draft.gap}</dd>
+              <dt>Negotiating next step</dt><dd>{draft.action}</dd>
+            </dl>
             <p>
               <a href="#reference-documents">Browse the Malaysian reference catalogue</a>.
             </p>
@@ -210,9 +216,10 @@ ${officialReferenceUrl(document, reference?.pdfPage)}`;
                 <li data-rating="Green"><strong>Green</strong> No material concern</li>
                 <li data-rating="Amber"><strong>Amber</strong> Follow-up needed</li>
                 <li data-rating="Red"><strong>Red</strong> Material concern</li>
+                <li data-rating="Evidence needed"><strong>Evidence needed</strong> Insufficient information</li>
               </ul>
             </div>
-            {checks.map(([name, prompt], index) => {
+            {checks.map(([, name, prompt], index) => {
               const { rating, reason } = results[index];
               const ratingId = `assessment-rating-${index}`;
               const reasonId = `assessment-reason-${index}`;
@@ -238,6 +245,16 @@ ${officialReferenceUrl(document, reference?.pdfPage)}`;
                     aria-describedby={missingReason ? reasonId + "-error" : undefined}
                     onChange={(event) => updateResult(index, "reason", event.target.value)} />
                   {missingReason && <p className="proposal-error" id={reasonId + "-error"}>Enter a reason.</p>}
+                  {draft && draft.checks[index].citations.length > 0 && (
+                    <details className="check-citations">
+                      <summary>Sources for the suggested rating</summary>
+                      <ul className="reference-list">
+                        {draft.checks[index].citations.map(({ id, document, locator, pdfPage }) =>
+                          <ReferenceLink key={id} document={document} locator={locator} pdfPage={pdfPage} />,
+                        )}
+                      </ul>
+                    </details>
+                  )}
                 </fieldset>
               );
             })}

@@ -331,6 +331,12 @@ h1 {
 }
 .assessment-context [data-rating="Green"] { background: var(--mint); color: #064e45; }
 .assessment-context [data-rating="Amber"] { background: #fff1d6; color: #683900; }
+.assessment-context [data-rating="Red"] { background: #fbe5e8; color: #811d2a; }
+.review-findings { margin: .75rem 0; }
+.review-findings dt { margin-top: .7rem; font-weight: 750; }
+.review-findings dd { margin: .13rem 0 0; }
+.check-citations { margin-top: .45rem; }
+.check-citations > summary { padding: .38rem 0; color: var(--teal); font-size: .9rem; font-weight: 650; }
 .evidence-support {
   display: table;
   margin-bottom: .22rem;
@@ -355,6 +361,8 @@ h1 {
 .rating-legend [data-rating="Green"] { background: var(--mint); color: #064e45; }
 .rating-legend [data-rating="Amber"] { background: #fff1d6; color: #683900; }
 .rating-legend [data-rating="Red"] { background: #fbe5e8; color: #811d2a; }
+.assessment-context [data-rating="Evidence needed"], .rating-legend [data-rating="Evidence needed"],
+.assessment select[data-rating="Evidence needed"] { background: #e7eef7; color: #294663; }
 @media (min-width: 52rem) {
   .assessment-grid {
     grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);

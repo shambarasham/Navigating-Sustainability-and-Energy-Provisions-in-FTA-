@@ -28,6 +28,13 @@ test("each published article and excerpt has an assessment with resolvable evide
       ...energy, evidence: [{ ...energy.evidence[0], relevance: "" }],
     },
   }, passages, documents, clauses), /invalid evidence passages/);
+  assert.throws(() => validateAssessments({
+    ...assessments, "cptpp-20-15:20.15(2)": {
+      ...energy, review: { ...energy.review, checks: {
+        policy: { rating: "Red", reason: "Unsupported conflict", passages: [] },
+      } },
+    },
+  }, passages, documents, clauses), /invalid policy check or cited evidence/);
 });
 
 test("the published clauses pass validation", () => {
