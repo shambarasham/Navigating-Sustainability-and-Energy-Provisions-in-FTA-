@@ -6,7 +6,7 @@ import type { AssessmentSource, AssessmentStep } from "./assessment-workflow";
 import { ReferenceLink, officialReferenceUrl } from "./reference-document";
 import PositionForm from "./position-form";
 import type { ReferenceDocument } from "./reference-document";
-import { assessmentChecks as checks, getAssessmentDraft } from "./assessment-draft";
+import { assessmentChecks as checks, getAssessmentDraft, unassessedProposal } from "./assessment-draft";
 import TreatyArticle from "./treaty-article";
 
 const ratings = ["Green", "Amber", "Red", "Evidence needed"] as const;
@@ -38,6 +38,7 @@ export default function AssessmentForm({
   const heading = useRef<HTMLHeadingElement>(null);
   const suggestion = getAssessmentDraft(source.id, documents);
   const draft = generated ? suggestion : undefined;
+  const disposition = suggestion?.outcome ?? unassessedProposal;
   const completedChecks = results.filter(({ rating, reason }) => rating && reason.trim()).length;
 
   useEffect(() => {
@@ -78,6 +79,7 @@ export default function AssessmentForm({
       return;
     }
     setAttempted(false);
+    if (suggestion) setGenerated(true);
     onAssessmentReady(true);
     onStep(2);
   }
@@ -106,6 +108,8 @@ export default function AssessmentForm({
     source.wording,
     "",
     "Assessment",
+    `System disposition: ${disposition.label}`,
+    `Reason for recommendation: ${disposition.reason}`,
     ...checks.flatMap(([, name], index) => [
       `${name}: ${results[index].rating} — ${results[index].reason.trim()}`,
       ...(draft?.checks[index].citations.map(({ document, locator, pdfPage }) =>
@@ -113,9 +117,8 @@ export default function AssessmentForm({
       ) ?? []),
     ]),
     ...(draft ? [
-      "", `System recommendation: ${draft.label}`,
+      "",
       `What the provision calls for: ${draft.requirement}`,
-      `Reason for recommendation: ${draft.decisionReason}`,
       draft.finding,
       `Follow-up: ${draft.gap}`,
       `Negotiating next step: ${draft.action}`,
@@ -173,10 +176,10 @@ ${officialReferenceUrl(document, reference?.pdfPage)}`;
           </header>
           {draft && <aside className="assessment-context" aria-labelledby="evidence-draft-heading">
             <h3 id="evidence-draft-heading">Evidence-based assessment</h3>
-            <p role="status"><strong>Suggested outcome</strong> <span data-rating={draft.disposition ?? "Evidence needed"}>{draft.label}</span></p>
+            <p role="status"><strong>System disposition</strong> <span data-rating={disposition.status}>{disposition.label}</span></p>
             <dl className="review-findings">
               <dt>What the provision calls for</dt><dd>{draft.requirement}</dd>
-              <dt>Why this outcome</dt><dd>{draft.decisionReason}</dd>
+              <dt>Why this outcome</dt><dd>{disposition.reason}</dd>
               <dt>What Malaysian measures cover</dt><dd>{draft.finding}</dd>
               <dt>What to verify</dt><dd>{draft.gap}</dd>
               <dt>Negotiating next step</dt><dd>{draft.action}</dd>
@@ -206,6 +209,10 @@ ${officialReferenceUrl(document, reference?.pdfPage)}`;
             </>}
           </aside>}
           <form className="assessment-ratings" onSubmit={checkAssessment} noValidate>
+            {!suggestion && <div className="system-disposition">
+              <strong>System disposition</strong> <span data-rating={disposition.status}>{disposition.label}</span>
+              <p>{disposition.reason}</p>
+            </div>}
             <div className="checks-overview">
               <div className="checks-heading">
                 <h3>Assessment checks</h3>
@@ -302,7 +309,7 @@ ${officialReferenceUrl(document, reference?.pdfPage)}`;
         </div>
       </section>
       <PositionForm step={step} sourceTitle={source.title} assessmentText={assessmentText}
-        suggestedDisposition={draft?.disposition} onStep={onStep}
+        disposition={disposition} onStep={onStep}
         onSuccess={() => onPositionReady(true)}
         onEdit={() => { onPositionReady(false); onEdit(); }} />
     </>

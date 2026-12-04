@@ -16,6 +16,18 @@ type Check = {
   passages?: string[];
 };
 
+export type SystemDisposition = {
+  status: "Green" | "Amber" | "Red" | "Evidence needed";
+  label: "Acceptable" | "Needs review" | "Redline" | "Evidence needed";
+  reason: string;
+};
+
+export const unassessedProposal: SystemDisposition = {
+  status: "Evidence needed",
+  label: "Evidence needed",
+  reason: "This pasted proposal has no verified passages mapped to its wording in the assessment index.",
+};
+
 type Assessment = {
   evidence: {
     passageId: string;
@@ -75,20 +87,22 @@ export function getAssessmentDraft(sourceId: string, documents: ReferenceDocumen
     };
   });
   const red = checks.find(({ rating }) => rating === "Red");
-  const disposition = red ? "Red" : assessment.acceptable ? "Green"
-    : checks.some(({ rating }) => rating === "Amber") ? "Amber" : undefined;
-  const label = disposition === "Red" ? "Redline" : disposition === "Green" ? "Acceptable"
-    : disposition === "Amber" ? "Needs review" : "Evidence needed";
+  const status = red ? "Red" : assessment.acceptable ? "Green"
+    : checks.some(({ rating }) => rating === "Amber") ? "Amber" : "Evidence needed";
+  const outcome: SystemDisposition = {
+    status,
+    label: status === "Red" ? "Redline" : status === "Green" ? "Acceptable"
+      : status === "Amber" ? "Needs review" : "Evidence needed",
+    reason: red?.reason ?? assessment.review.decisionReason ?? (status !== "Evidence needed"
+      ? "The available sources address parts of the wording. Confirm the material gaps below before clearing the provision."
+      : "The indexed documents do not establish sufficient support or a documented conflict for this provision."),
+  };
   return {
-    disposition,
-    label,
+    outcome,
     finding: assessment.finding,
     gap: assessment.gap,
     requirement: assessment.review.requirement,
     action: assessment.review.action,
-    decisionReason: red?.reason ?? assessment.review.decisionReason ?? (disposition
-      ? "The available sources address parts of the wording. Confirm the material gaps below before clearing the provision."
-      : "The indexed documents do not establish sufficient support or a documented conflict for this provision."),
     passages,
     checks,
   };

@@ -323,15 +323,23 @@ h1 {
   background: #f0f8fa;
 }
 .assessment-context h4, .assessment-context p { margin: .55rem 0; }
-.assessment-context [data-rating] {
+.system-disposition {
+  margin: 0 0 1rem;
+  padding: .75rem .9rem;
+  border: 1px solid var(--line);
+  border-radius: .65rem;
+  background: #f6f9fd;
+}
+.system-disposition p { margin: .35rem 0 0; }
+:is(.assessment-context, .system-disposition) span[data-rating] {
   display: inline-block;
   padding: .1rem .5rem;
   border-radius: 1rem;
   font-weight: 650;
 }
-.assessment-context [data-rating="Green"] { background: var(--mint); color: #064e45; }
-.assessment-context [data-rating="Amber"] { background: #fff1d6; color: #683900; }
-.assessment-context [data-rating="Red"] { background: #fbe5e8; color: #811d2a; }
+:is(.assessment-context, .system-disposition) [data-rating="Green"] { background: var(--mint); color: #064e45; }
+:is(.assessment-context, .system-disposition) [data-rating="Amber"] { background: #fff1d6; color: #683900; }
+:is(.assessment-context, .system-disposition) [data-rating="Red"] { background: #fbe5e8; color: #811d2a; }
 .review-findings { margin: .75rem 0; }
 .review-findings dt { margin-top: .7rem; font-weight: 750; }
 .review-findings dd { margin: .13rem 0 0; }
@@ -361,7 +369,7 @@ h1 {
 .rating-legend [data-rating="Green"] { background: var(--mint); color: #064e45; }
 .rating-legend [data-rating="Amber"] { background: #fff1d6; color: #683900; }
 .rating-legend [data-rating="Red"] { background: #fbe5e8; color: #811d2a; }
-.assessment-context [data-rating="Evidence needed"], .rating-legend [data-rating="Evidence needed"],
+:is(.assessment-context, .system-disposition, .rating-legend) [data-rating="Evidence needed"],
 .assessment select[data-rating="Evidence needed"] { background: #e7eef7; color: #294663; }
 @media (min-width: 52rem) {
   .assessment-grid {
@@ -558,7 +566,7 @@ a span { font-weight: 400; }
 .assessment h3 { margin: 0 0 .65rem; font-size: 1.05rem; }
 .assessment-start { display: inline-block; margin: .5rem 0 .2rem .6rem; }
 .assessment-check label { display: block; margin: .3rem 0; font-weight: 650; }
-.assessment select, .workflow-panel textarea, .position-draft select, .position-draft input[type="text"],
+.assessment select, .workflow-panel textarea, .position-draft input[type="text"],
 .assessment-reference-picker button, .assessment-evidence button {
   max-width: 100%;
   border: 1px solid #769298;
