@@ -7,6 +7,7 @@ import { ReferenceLink, officialReferenceUrl } from "./reference-document";
 import PositionForm from "./position-form";
 import type { ReferenceDocument } from "./reference-document";
 import { getAssessmentDraft } from "./assessment-draft";
+import TreatyArticle from "./treaty-article";
 
 const checks = [
   ["Existing commitments", "How does the wording fit Malaysia’s existing commitments?"],
@@ -40,9 +41,11 @@ export default function AssessmentForm({
   const [nextReference, setNextReference] = useState("");
   const [attempted, setAttempted] = useState(false);
   const [generated, setGenerated] = useState(false);
+  const [showWording, setShowWording] = useState(false);
   const heading = useRef<HTMLHeadingElement>(null);
   const suggestion = getAssessmentDraft(source.id, documents);
   const draft = generated ? suggestion : undefined;
+  const completedChecks = results.filter(({ rating, reason }) => rating && reason.trim()).length;
 
   useEffect(() => {
     if (step === 1) heading.current?.focus();
@@ -155,6 +158,12 @@ ${officialReferenceUrl(document, reference?.pdfPage)}`;
             </ul>
             <p className="wording-label">{source.wordingLabel}</p>
             <p className="proposal-wording">{source.wording}</p>
+            {source.article && source.sourceUrl && (
+              <details className="assessment-treaty" onToggle={(event) => setShowWording(event.currentTarget.open)}>
+                <summary>Read the full article</summary>
+                {showWording && <TreatyArticle article={source.article} sourceUrl={source.sourceUrl} />}
+              </details>
+            )}
             {source.sourceUrl && <p><a href={source.sourceUrl} target="_blank" rel="noopener">
               Open official treaty PDF (new tab)
             </a></p>}
@@ -191,7 +200,18 @@ ${officialReferenceUrl(document, reference?.pdfPage)}`;
             </>}
           </aside>}
           <form className="assessment-ratings" onSubmit={checkAssessment} noValidate>
-            <p className="intro">Green means no material concern. Amber means further information, consultation or safeguards are needed. Red means a material concern requires review.</p>
+            <div className="checks-overview">
+              <div className="checks-heading">
+                <h3>Assessment checks</h3>
+                <span>{completedChecks} of {checks.length} complete</span>
+              </div>
+              <progress value={completedChecks} max={checks.length} aria-label="Completed assessment checks" />
+              <ul className="rating-legend" aria-label="Rating meanings">
+                <li data-rating="Green"><strong>Green</strong> No material concern</li>
+                <li data-rating="Amber"><strong>Amber</strong> Follow-up needed</li>
+                <li data-rating="Red"><strong>Red</strong> Material concern</li>
+              </ul>
+            </div>
             {checks.map(([name, prompt], index) => {
               const { rating, reason } = results[index];
               const ratingId = `assessment-rating-${index}`;

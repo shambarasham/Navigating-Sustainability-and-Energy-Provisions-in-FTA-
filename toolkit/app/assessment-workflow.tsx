@@ -15,6 +15,7 @@ export type AssessmentSource = {
   topics: string[];
   sourceUrl?: string;
   sourceStatus?: string;
+  article?: string;
   references?: ArticleReference[];
 };
 
@@ -75,14 +76,14 @@ export default function AssessmentWorkflow({
             aria-current={step === index ? "step" : undefined}
             disabled={index === 1 ? !source : index === 2 ? !assessmentReady : index === 3 && !positionReady}
             onClick={() => moveTo(index as AssessmentStep)}>
-            <span aria-hidden="true">{index + 1}</span>{label}
+            <span className="step-number" aria-hidden="true">{index + 1}</span>{label}
           </button>
         ))}
       </nav>
       <section className="workflow-panel" aria-labelledby="choose-heading" hidden={step !== 0}>
         <header className="screen-header">
           <h2 id="choose-heading" ref={chooseHeading} tabIndex={-1}>Choose a clause</h2>
-          <p className="intro">Select a published article or paste an illustrative proposal.</p>
+          <p className="intro">Choose an agreement to browse its articles, or paste your own wording.</p>
         </header>
         <div className="source-tools">
           <div className="source-switch" aria-label="Clause source" role="group">
@@ -91,7 +92,6 @@ export default function AssessmentWorkflow({
             <button type="button" aria-pressed={showProposal} aria-controls="pasted-source"
               onClick={() => setShowProposal(true)}>Paste a proposal</button>
           </div>
-          <a href="#reference-documents">Malaysian reference catalogue</a>
         </div>
         <div id="published-source" hidden={showProposal}>
           <ClauseList clauses={clauses} documents={documents} references={references} onAssess={startAssessment} />
