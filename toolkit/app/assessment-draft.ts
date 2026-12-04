@@ -16,16 +16,22 @@ type Check = {
   passages?: string[];
 };
 
+const dispositionLabels = {
+  Green: "Green · Proceed within reviewed scope",
+  Amber: "Amber · Hold for review",
+  Red: "Red · Do not proceed as written",
+} as const;
+
 export type SystemDisposition = {
-  status: "Green" | "Amber" | "Red" | "Evidence needed";
-  label: "Acceptable" | "Needs review" | "Redline" | "Evidence needed";
+  status: keyof typeof dispositionLabels;
+  label: (typeof dispositionLabels)[keyof typeof dispositionLabels];
   reason: string;
 };
 
 export const unassessedProposal: SystemDisposition = {
-  status: "Evidence needed",
-  label: "Evidence needed",
-  reason: "This pasted proposal has no verified passages mapped to its wording in the assessment index.",
+  status: "Amber",
+  label: dispositionLabels.Amber,
+  reason: "No verified passages are mapped to this proposal. Check the wording against applicable Malaysian laws and policies before deciding whether to accept it.",
 };
 
 type Assessment = {
@@ -87,15 +93,13 @@ export function getAssessmentDraft(sourceId: string, documents: ReferenceDocumen
     };
   });
   const red = checks.find(({ rating }) => rating === "Red");
-  const status = red ? "Red" : assessment.acceptable ? "Green"
-    : checks.some(({ rating }) => rating === "Amber") ? "Amber" : "Evidence needed";
+  const status = red ? "Red" : assessment.acceptable ? "Green" : "Amber";
   const outcome: SystemDisposition = {
     status,
-    label: status === "Red" ? "Redline" : status === "Green" ? "Acceptable"
-      : status === "Amber" ? "Needs review" : "Evidence needed",
-    reason: red?.reason ?? assessment.review.decisionReason ?? (status !== "Evidence needed"
+    label: dispositionLabels[status],
+    reason: red?.reason ?? assessment.review.decisionReason ?? (hasSupport
       ? "The available sources address parts of the wording. Confirm the material gaps below before clearing the provision."
-      : "The indexed documents do not establish sufficient support or a documented conflict for this provision."),
+      : "The indexed documents do not establish sufficient support to accept this wording. Resolve the evidence gaps below before accepting it."),
   };
   return {
     outcome,
