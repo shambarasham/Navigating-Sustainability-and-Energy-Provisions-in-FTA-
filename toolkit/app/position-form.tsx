@@ -4,7 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import type { FormEvent } from "react";
 import BriefingNote from "./briefing-note";
 import type { AssessmentStep } from "./assessment-workflow";
-import type { SystemDisposition } from "./assessment-draft";
+import type { ObligationReview, SystemDisposition } from "./assessment-draft";
+import ObligationEvidence from "./obligation-evidence";
 
 const fields = [
   { id: "response", label: "Proposed response", required: true },
@@ -20,6 +21,7 @@ export default function PositionForm({
   sourceTitle,
   assessmentText,
   disposition,
+  obligationReview,
   onEdit,
   onStep,
   onSuccess,
@@ -28,6 +30,7 @@ export default function PositionForm({
   sourceTitle: string;
   assessmentText: string;
   disposition: SystemDisposition;
+  obligationReview?: ObligationReview;
   onEdit: () => void;
   onStep: (step: AssessmentStep) => void;
   onSuccess: () => void;
@@ -75,6 +78,10 @@ export default function PositionForm({
       <div className="system-disposition">
         <strong>System disposition</strong> <span data-rating={disposition.status}>{disposition.label}</span>
         <p>{disposition.reason}</p>
+        {obligationReview && <details>
+          <summary>Review the treaty requirements and sources</summary>
+          <ObligationEvidence review={obligationReview} />
+        </details>}
       </div>
       <form onSubmit={checkPosition} noValidate>
         {fields.map(({ id, label, required }) => {

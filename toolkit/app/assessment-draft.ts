@@ -1,5 +1,7 @@
 import assessments from "../data/clause-assessments.json";
 import indexedPassages from "../data/assessment-passages.json";
+import obligationReviews from "../data/obligation-reviews.json";
+import { obligationDisposition } from "./obligation-disposition.mjs";
 import type { ArticleReference, ReferenceDocument } from "./reference-document";
 
 export const assessmentChecks = [
@@ -62,6 +64,25 @@ const supportLabels = {
 const assessmentById = assessments as Record<string, Assessment>;
 const passageById: Record<string, ArticleReference & { summary: string }> = indexedPassages;
 
+function getObligationReview(sourceId: string, documents: ReferenceDocument[]) {
+  const reviews: Record<string, (typeof obligationReviews)[keyof typeof obligationReviews]> = obligationReviews;
+  const review = reviews[sourceId];
+  if (!review) return undefined;
+  return {
+    ...review,
+    requirements: review.requirements.map((requirement) => ({
+      ...requirement,
+      citations: requirement.citations.flatMap((citation) => {
+        const passage = passageById[citation.passageId];
+        const document = documents.find(({ id }) => id === passage?.referenceId);
+        return document ? [{ ...citation, ...passage, document }] : [];
+      }),
+    })),
+  };
+}
+
+export type ObligationReview = NonNullable<ReturnType<typeof getObligationReview>>;
+
 export function getAssessmentDraft(sourceId: string, documents: ReferenceDocument[]) {
   if (!Object.hasOwn(assessmentById, sourceId)) return undefined;
   const assessment = assessmentById[sourceId];
@@ -92,17 +113,24 @@ export function getAssessmentDraft(sourceId: string, documents: ReferenceDocumen
       citations: passages.filter(({ id }) => check.passages?.includes(id)),
     };
   });
+  const obligationReview = getObligationReview(sourceId, documents);
+  const decision = obligationReview && obligationDisposition(obligationReview.requirements);
+  const decisiveRequirement = decision && obligationReview?.requirements[decision.decisiveIndex];
   const red = checks.find(({ rating }) => rating === "Red");
-  const status = red ? "Red" : assessment.acceptable ? "Green" : "Amber";
+  const status = decision?.status ?? (red ? "Red" : assessment.acceptable ? "Green" : "Amber");
+  const pilotReason = decisiveRequirement
+    ? `${decisiveRequirement.title}. ${decisiveRequirement.finding}`
+    : "The mapped Malaysian sources support each material requirement within this review’s scope.";
   const outcome: SystemDisposition = {
     status,
     label: dispositionLabels[status],
-    reason: red?.reason ?? assessment.review.decisionReason ?? (hasSupport
+    reason: decision ? pilotReason : red?.reason ?? assessment.review.decisionReason ?? (hasSupport
       ? "The available sources address parts of the wording. Confirm the material gaps below before clearing the provision."
       : "The indexed documents do not establish sufficient support to accept this wording. Resolve the evidence gaps below before accepting it."),
   };
   return {
     outcome,
+    obligationReview,
     finding: assessment.finding,
     gap: assessment.gap,
     requirement: assessment.review.requirement,

@@ -1,0 +1,93 @@
+{
+  "australia-eu-12-4": {
+    "scope": "Provisional Australia–EU comparator for similar Malaysian wording. The duty applies if domestic supply prices to final customers are regulated, and only to the extent required by Articles 9.6 (national treatment), 9.10 (non-conforming measures and exceptions) and 21.3 (publication).",
+    "requirements": [
+      {
+        "title": "Transparency of regulated electricity prices",
+        "locator": "Article 12.4 · Article 21.3",
+        "status": "Partial",
+        "finding": "Act 447 gives the Energy Commission tariff-setting authority subject to ministerial approval. The 2025 guidelines describe the Peninsular tariff review process for regulated entities and services. These sources establish how decisions are made in the reviewed scope. Check publication of the applicable decisions, methodologies and terms for final customers, including in other affected jurisdictions.",
+        "citations": [
+          { "passageId": "electricity-pricing", "role": "support", "version": "English reprint as at 1 July 2016", "coverage": "Electricity tariffs and charges levied by licensees covered by Act 447" },
+          { "passageId": "electricity-tariff-guidelines-2025", "role": "support", "version": "GP/ST/No.56/2025", "coverage": "Regulated electricity entities and services in Peninsular Malaysia" }
+        ],
+        "reviewer": "PETRA and the electricity regulators for the jurisdictions in scope",
+        "toResolve": "Map the regimes in scope and supply official publication records and tariff decisions for the affected customers."
+      },
+      {
+        "title": "Non-discriminatory application of regulated electricity prices",
+        "locator": "Article 12.4 · Articles 9.6 and 9.10",
+        "status": "Unverified",
+        "finding": "The authority to regulate tariffs and the scope of a tariff framework provide context. A national-treatment review needs the actual treatment of covered investors or investments in like situations, including the rules for any differentiated tariffs and the reservations applicable to the proposed agreement.",
+        "citations": [
+          { "passageId": "electricity-tariff-guidelines-2025", "role": "context", "version": "GP/ST/No.56/2025", "coverage": "Regulated electricity entities and services in Peninsular Malaysia" }
+        ],
+        "reviewer": "PETRA, the relevant electricity regulators and MITI’s trade or legal reviewer",
+        "toResolve": "Compare the criteria and application of affected tariff categories and verify coverage and any applicable reservations. If a specific measure needs protection, evaluate a targeted reservation or clarification."
+      },
+      {
+        "title": "Transparency and non-discrimination for regulated natural gas prices",
+        "locator": "Article 12.4 · Articles 9.6, 9.10 and 21.3",
+        "status": "Unverified",
+        "finding": "The electricity references leave the regulated natural gas prices for final customers unverified.",
+        "citations": [],
+        "reviewer": "PETRA, the relevant gas regulators and MITI’s trade or legal reviewer",
+        "toResolve": "Identify which final-customer gas prices are regulated and reconcile the applicable pricing instruments, publication records and actual treatment with the proposed text and reservations."
+      }
+    ]
+  },
+  "cptpp-20-15:20.15(2)": {
+    "scope": "The cooperation wording takes account of domestic circumstances and capabilities. Article 20.12(2) adds national priorities, available resources and mutual benefit. Article 20.12(3) sets out national contact-point arrangements, which should be confirmed before agreeing a project.",
+    "requirements": [
+      {
+        "title": "Cooperate on matters of joint or common interest",
+        "locator": "Article 20.15(2) · Article 20.12(2)",
+        "status": "Supported",
+        "finding": "Strategy 2 expressly supports bilateral and multilateral climate cooperation in line with national circumstances. Technology collaboration and cooperation on financing provide policy grounds to support the qualified wording.",
+        "citations": [
+          { "passageId": "climate-cooperation", "role": "support", "version": "National Policy on Climate Change 2.0", "coverage": "Malaysia’s national policy for bilateral and multilateral climate cooperation" }
+        ],
+        "reviewer": "NRES and the designated CPTPP environment contact point",
+        "toResolve": "Agree a topic of mutual benefit within available resources before committing to a work programme."
+      },
+      {
+        "title": "Engage in cooperation and capacity-building as appropriate",
+        "locator": "Article 20.15(2) · Article 20.12",
+        "status": "Supported",
+        "finding": "Action ST5S2KA3 supports collaboration through capacity-building and technical support. This supports agreeing to the qualified wording. Project delivery, funding and outcomes require project-level evidence.",
+        "citations": [
+          { "passageId": "climate-capacity-cooperation", "role": "support", "version": "National Policy on Climate Change 2.0", "coverage": "International collaboration on capacity-building and technical support" }
+        ],
+        "reviewer": "NRES and the designated CPTPP environment contact point, with PETRA for energy cooperation",
+        "toResolve": "Confirm the contact point, activity lead, resources and deliverables for any specific project. Reassess if new wording sets a mandatory project, funding commitment or numerical target."
+      }
+    ]
+  },
+  "meepa-12-9:12.9(2)(c)": {
+    "scope": "Article 12.9(2)(c) addresses illegal logging through improved enforcement and governance and legal sourcing of timber traded among the Parties. Check the Malaysia–EFTA trade relationships under Article 1.3 and the controls that apply along each relevant supply chain.",
+    "requirements": [
+      {
+        "title": "Combat illegal logging through enforcement and governance",
+        "locator": "Article 12.9(2)(c) · Forest law enforcement and governance",
+        "status": "Partial",
+        "finding": "Section 15 restricts removal of forest produce from permanent reserved forest or State land where Act 313 applies and provides for offences. It establishes a legal control at harvest. Evidence of enforcement and its coverage across relevant jurisdictions is still needed.",
+        "citations": [
+          { "passageId": "forest-harvest-enforcement", "role": "support", "version": "English online reprint (2025 edition)", "coverage": "Permanent reserved forest and State land where Act 313 applies" }
+        ],
+        "reviewer": "NRES and the relevant state forestry authorities",
+        "toResolve": "Confirm applicable laws and enforcement records for the jurisdictions supplying timber traded among the Parties."
+      },
+      {
+        "title": "Ensure legal origin through processing and trade",
+        "locator": "Article 12.9(2)(c) · Timber traded among the Parties",
+        "status": "Partial",
+        "finding": "Peninsular MyTLAS can document legality for exporters who apply. The guidance describes a voluntary application. Check how authorities verify shipments outside that certificate route and how legal origin follows the timber through processing, re-export and trade.",
+        "citations": [
+          { "passageId": "timber-export-certificate", "role": "support", "version": "MTIB guidance describing the arrangements from 1 January 2022", "coverage": "Peninsular MyTLAS certificate for participating exporters; whole-trade coverage unverified" }
+        ],
+        "reviewer": "MTIB, the relevant state forestry and export authorities, and MITI",
+        "toResolve": "Map Peninsular, Sabah and Sarawak controls, relevant products and trade flows. Obtain chain-of-custody and shipment evidence, including where the certificate is unused."
+      }
+    ]
+  }
+}

@@ -166,6 +166,42 @@ export function validateAssessments(assessments, passages, documents, clauses) {
   }
 }
 
+export function validateObligationReviews(reviews, assessments, passages) {
+  const pilotIds = ["australia-eu-12-4", "cptpp-20-15:20.15(2)", "meepa-12-9:12.9(2)(c)"];
+  const hasText = (value) => typeof value === "string" && value.trim().length > 0;
+  for (const id of pilotIds) {
+    if (!Object.hasOwn(reviews, id)) throw new Error(`Missing obligation review for ${id}`);
+  }
+  for (const [id, review] of Object.entries(reviews)) {
+    if (!Object.hasOwn(assessments, id) || !hasText(review?.scope) ||
+        !Array.isArray(review.requirements) || review.requirements.length === 0) {
+      throw new Error(`Invalid obligation review for ${id}`);
+    }
+    const titles = new Set();
+    for (const requirement of review.requirements) {
+      if (["title", "locator", "finding", "reviewer", "toResolve"].some((field) => !hasText(requirement?.[field])) ||
+          !["Supported", "Partial", "Unverified", "Contradicted"].includes(requirement.status) ||
+          !Array.isArray(requirement.citations) || titles.has(requirement.title)) {
+        throw new Error(`Invalid treaty requirement in ${id}`);
+      }
+      titles.add(requirement.title);
+      if (requirement.citations.some((citation) =>
+        !citation || !Object.hasOwn(passages, citation.passageId) ||
+        !["support", "context", "conflict"].includes(citation.role) ||
+        !hasText(citation.version) || !hasText(citation.coverage)) ||
+        new Set(requirement.citations.map(({ passageId }) => passageId)).size !== requirement.citations.length) {
+        throw new Error(`Invalid obligation citation for ${id} / ${requirement.title}`);
+      }
+      const supports = requirement.citations.some(({ role }) => role === "support");
+      const conflicts = requirement.citations.some(({ role }) => role === "conflict");
+      if ((["Supported", "Partial"].includes(requirement.status) && !supports) ||
+          (requirement.status === "Contradicted") !== conflicts) {
+        throw new Error(`Evidence does not justify ${requirement.status} for ${id} / ${requirement.title}`);
+      }
+    }
+  }
+}
+
 function readData(filename) {
   return JSON.parse(readFileSync(new URL(`../data/${filename}`, import.meta.url), "utf8"));
 }
@@ -174,9 +210,12 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   try {
     const clauses = readData("clauses.json");
     const documents = readData("references.json");
+    const assessments = readData("clause-assessments.json");
+    const passages = readData("assessment-passages.json");
     validateClauses(clauses);
     validateReferences(documents, readData("article-references.json"), clauses);
-    validateAssessments(readData("clause-assessments.json"), readData("assessment-passages.json"), documents, clauses);
+    validateAssessments(assessments, passages, documents, clauses);
+    validateObligationReviews(readData("obligation-reviews.json"), assessments, passages);
   } catch (error) {
     console.error(`Toolkit data validation failed: ${error.message}`);
     process.exitCode = 1;

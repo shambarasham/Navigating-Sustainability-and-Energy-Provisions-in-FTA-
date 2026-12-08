@@ -343,6 +343,9 @@ h1 {
 .review-findings { margin: .75rem 0; }
 .review-findings dt { margin-top: .7rem; font-weight: 750; }
 .review-findings dd { margin: .13rem 0 0; }
+.obligation-evidence { margin-block: .75rem; }
+.obligation-finding { border-top: 1px solid currentColor; padding-block: .75rem; }
+.obligation-finding h4 { margin: 0; }
 .check-citations { margin-top: .45rem; }
 .check-citations > summary { padding: .38rem 0; color: var(--teal); font-size: .9rem; font-weight: 650; }
 .evidence-support {

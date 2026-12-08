@@ -19,8 +19,14 @@
   "electricity-pricing": {
     "referenceId": "st-electricity-supply-act-447-en",
     "locator": "Section 26(1)",
-    "summary": "Provides for the Energy Commission to determine tariffs and charges by a licensee, subject to the conditions in the Act.",
+    "summary": "Provides for the Energy Commission to determine tariffs and charges levied by a licensee, subject to ministerial approval.",
     "pdfPage": 45
+  },
+  "electricity-tariff-guidelines-2025": {
+    "referenceId": "st-tariff-guidelines-2025",
+    "locator": "Section 1.2–1.3 · Basis and Purpose",
+    "summary": "Defines the purpose of the Incentive-Based Regulation guidelines and their application to regulated electricity entities and services in Peninsular Malaysia.",
+    "pdfPage": 8
   },
   "energy-regulator": {
     "referenceId": "st-energy-commission-act-610-en",
@@ -42,8 +48,14 @@
   },
   "climate-cooperation": {
     "referenceId": "nres-climate-policy-v2",
-    "locator": "Strategic Thrust 5, Strategy 2",
+    "locator": "Strategic Thrust 5, Strategy 2, actions ST5S2KA1–KA2",
     "summary": "Supports cooperation suited to national circumstances, including finance and collaboration on low-carbon technology.",
+    "pdfPage": 76
+  },
+  "climate-capacity-cooperation": {
+    "referenceId": "nres-climate-policy-v2",
+    "locator": "Strategic Thrust 5, Strategy 2, action ST5S2KA3",
+    "summary": "Calls for collaboration that assists Malaysia in fulfilling climate obligations and commitments, including capacity-building and technical support.",
     "pdfPage": 76
   },
   "climate-science": {
@@ -86,6 +98,12 @@
     "referenceId": "agc-forestry-act-313",
     "locator": "Section 15(1)",
     "summary": "Restricts taking forest produce from permanent reserved forest or State land to specified authorisations and exceptions.",
+    "pdfPage": 24
+  },
+  "forest-harvest-enforcement": {
+    "referenceId": "agc-forestry-act-313",
+    "locator": "Sections 15(1)–(2)",
+    "summary": "Restricts taking forest produce from permanent reserved forest or State land to the specified authorisations or lawful exceptions. Contravention is an offence.",
     "pdfPage": 24
   },
   "forest-industry": {

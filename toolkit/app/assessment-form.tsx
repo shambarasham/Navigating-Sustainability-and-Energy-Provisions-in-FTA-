@@ -5,6 +5,7 @@ import type { FormEvent } from "react";
 import type { AssessmentSource, AssessmentStep } from "./assessment-workflow";
 import { ReferenceLink, officialReferenceUrl } from "./reference-document";
 import PositionForm from "./position-form";
+import ObligationEvidence, { obligationBriefingText } from "./obligation-evidence";
 import type { ReferenceDocument } from "./reference-document";
 import { assessmentChecks as checks, getAssessmentDraft, unassessedProposal } from "./assessment-draft";
 import TreatyArticle from "./treaty-article";
@@ -122,6 +123,7 @@ export default function AssessmentForm({
       draft.finding,
       `Follow-up: ${draft.gap}`,
       `Negotiating next step: ${draft.action}`,
+      ...(draft.obligationReview ? obligationBriefingText(draft.obligationReview) : []),
       "", "Malaysian laws, policies and measures checked",
       ...(draft.passages.length ? draft.passages.map(({ document, locator, pdfPage, summary, supportLabel, relevance }) =>
         [
@@ -184,6 +186,10 @@ ${officialReferenceUrl(document, reference?.pdfPage)}`;
               <dt>What to verify</dt><dd>{draft.gap}</dd>
               <dt>Negotiating next step</dt><dd>{draft.action}</dd>
             </dl>
+            {draft.obligationReview && <>
+              <h4>Review by treaty requirement</h4>
+              <ObligationEvidence review={draft.obligationReview} />
+            </>}
             <p>
               <a href="#reference-documents">Browse the Malaysian reference catalogue</a>.
             </p>
@@ -309,7 +315,7 @@ ${officialReferenceUrl(document, reference?.pdfPage)}`;
         </div>
       </section>
       <PositionForm step={step} sourceTitle={source.title} assessmentText={assessmentText}
-        disposition={disposition} onStep={onStep}
+        disposition={disposition} obligationReview={draft?.obligationReview} onStep={onStep}
         onSuccess={() => onPositionReady(true)}
         onEdit={() => { onPositionReady(false); onEdit(); }} />
     </>
