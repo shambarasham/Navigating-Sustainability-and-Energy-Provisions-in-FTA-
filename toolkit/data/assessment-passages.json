@@ -221,5 +221,11 @@
     "locator": "Target 6",
     "summary": "Sets a policy target for managing agrofood, agricommodity and fisheries production in a way that reduces impacts on biodiversity.",
     "pdfPage": 26
+  },
+  "timber-export-certificate": {
+    "referenceId": "mtib-mytlas-peninsular",
+    "locator": "Section 1.1 · Peninsular MyTLAS certificate",
+    "pdfPage": 1,
+    "summary": "MTIB issues MyTLAS certificates for export markets. Exporters apply voluntarily to document legality for buyer-country requirements."
   }
 }

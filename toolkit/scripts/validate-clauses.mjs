@@ -147,6 +147,22 @@ export function validateAssessments(assessments, passages, documents, clauses) {
     if (assessment.acceptable && !assessment.evidence.some(({ level }) => level === "direct")) {
       throw new Error(`Assessment ${id}: Acceptable requires cited direct support`);
     }
+    const review = assessment.review;
+    if (!review?.requirement?.trim() || !review.action?.trim() ||
+        (assessment.acceptable && !review.decisionReason?.trim())) {
+      throw new Error(`Assessment ${id}: missing review scope, next step or rationale for Acceptable`);
+    }
+    const linkedPassages = new Set(assessment.evidence.map(({ passageId }) => passageId));
+    for (const [dimension, check] of Object.entries(review.checks ?? {})) {
+      if (!["commitments", "policy", "implementation", "energy", "economics"].includes(dimension) ||
+          !["Green", "Amber", "Red", "Evidence needed", "Not applicable"].includes(check?.rating) ||
+          !check.reason?.trim() || !Array.isArray(check.passages) ||
+          check.passages.some((passage) => !linkedPassages.has(passage)) ||
+          (["Green", "Amber", "Red"].includes(check.rating) && !check.passages.length) ||
+          (check.rating === "Red" && assessment.acceptable)) {
+        throw new Error(`Assessment ${id}: invalid ${dimension} check or cited evidence`);
+      }
+    }
   }
 }
 

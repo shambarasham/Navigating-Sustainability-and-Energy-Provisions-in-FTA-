@@ -6,16 +6,10 @@ import type { AssessmentSource, AssessmentStep } from "./assessment-workflow";
 import { ReferenceLink, officialReferenceUrl } from "./reference-document";
 import PositionForm from "./position-form";
 import type { ReferenceDocument } from "./reference-document";
-import { getAssessmentDraft } from "./assessment-draft";
+import { assessmentChecks as checks, getAssessmentDraft, unassessedProposal } from "./assessment-draft";
+import TreatyArticle from "./treaty-article";
 
-const checks = [
-  ["Existing commitments", "How does the wording fit Malaysia’s existing commitments?"],
-  ["Policy space", "Could the wording limit Malaysia’s choices under current or planned policies?"],
-  ["Ability to implement", "Can the responsible authorities put the provision into practice?"],
-  ["Energy security", "Could the provision affect energy supply, reliability or transition plans?"],
-  ["Economic impact", "What costs, benefits or competitiveness effects could follow?"],
-] as const;
-const ratings = ["Green", "Amber", "Red"] as const;
+const ratings = ["Green", "Amber", "Red", "Evidence needed"] as const;
 
 export default function AssessmentForm({
   source,
@@ -40,9 +34,12 @@ export default function AssessmentForm({
   const [nextReference, setNextReference] = useState("");
   const [attempted, setAttempted] = useState(false);
   const [generated, setGenerated] = useState(false);
+  const [showWording, setShowWording] = useState(false);
   const heading = useRef<HTMLHeadingElement>(null);
   const suggestion = getAssessmentDraft(source.id, documents);
   const draft = generated ? suggestion : undefined;
+  const disposition = suggestion?.outcome ?? unassessedProposal;
+  const completedChecks = results.filter(({ rating, reason }) => rating && reason.trim()).length;
 
   useEffect(() => {
     if (step === 1) heading.current?.focus();
@@ -82,6 +79,7 @@ export default function AssessmentForm({
       return;
     }
     setAttempted(false);
+    if (suggestion) setGenerated(true);
     onAssessmentReady(true);
     onStep(2);
   }
@@ -110,11 +108,20 @@ export default function AssessmentForm({
     source.wording,
     "",
     "Assessment",
-    ...checks.map(([name], index) => `${name}: ${results[index].rating} — ${results[index].reason.trim()}`),
+    `System disposition: ${disposition.label}`,
+    `Reason for recommendation: ${disposition.reason}`,
+    ...checks.flatMap(([, name], index) => [
+      `${name}: ${results[index].rating} — ${results[index].reason.trim()}`,
+      ...(draft?.checks[index].citations.map(({ document, locator, pdfPage }) =>
+        `Source for suggested check: ${document.title} · ${locator}\n${officialReferenceUrl(document, pdfPage)}`,
+      ) ?? []),
+    ]),
     ...(draft ? [
-      "", `System recommendation: ${draft.label}`,
+      "",
+      `What the provision calls for: ${draft.requirement}`,
       draft.finding,
       `Follow-up: ${draft.gap}`,
+      `Negotiating next step: ${draft.action}`,
       "", "Malaysian laws, policies and measures checked",
       ...(draft.passages.length ? draft.passages.map(({ document, locator, pdfPage, summary, supportLabel, relevance }) =>
         [
@@ -155,6 +162,12 @@ ${officialReferenceUrl(document, reference?.pdfPage)}`;
             </ul>
             <p className="wording-label">{source.wordingLabel}</p>
             <p className="proposal-wording">{source.wording}</p>
+            {source.article && source.sourceUrl && (
+              <details className="assessment-treaty" onToggle={(event) => setShowWording(event.currentTarget.open)}>
+                <summary>Read the full article</summary>
+                {showWording && <TreatyArticle article={source.article} sourceUrl={source.sourceUrl} />}
+              </details>
+            )}
             {source.sourceUrl && <p><a href={source.sourceUrl} target="_blank" rel="noopener">
               Open official treaty PDF (new tab)
             </a></p>}
@@ -163,9 +176,14 @@ ${officialReferenceUrl(document, reference?.pdfPage)}`;
           </header>
           {draft && <aside className="assessment-context" aria-labelledby="evidence-draft-heading">
             <h3 id="evidence-draft-heading">Evidence-based assessment</h3>
-            <p role="status"><strong>Suggested disposition</strong> <span data-rating={draft.disposition}>{draft.label}</span></p>
-            <p>{draft.finding}</p>
-            <p><strong>What to verify</strong> {draft.gap}</p>
+            <p role="status"><strong>System disposition</strong> <span data-rating={disposition.status}>{disposition.label}</span></p>
+            <dl className="review-findings">
+              <dt>What the provision calls for</dt><dd>{draft.requirement}</dd>
+              <dt>Why this outcome</dt><dd>{disposition.reason}</dd>
+              <dt>What Malaysian measures cover</dt><dd>{draft.finding}</dd>
+              <dt>What to verify</dt><dd>{draft.gap}</dd>
+              <dt>Negotiating next step</dt><dd>{draft.action}</dd>
+            </dl>
             <p>
               <a href="#reference-documents">Browse the Malaysian reference catalogue</a>.
             </p>
@@ -191,8 +209,24 @@ ${officialReferenceUrl(document, reference?.pdfPage)}`;
             </>}
           </aside>}
           <form className="assessment-ratings" onSubmit={checkAssessment} noValidate>
-            <p className="intro">Green means no material concern. Amber means further information, consultation or safeguards are needed. Red means a material concern requires review.</p>
-            {checks.map(([name, prompt], index) => {
+            {!suggestion && <div className="system-disposition">
+              <strong>System disposition</strong> <span data-rating={disposition.status}>{disposition.label}</span>
+              <p>{disposition.reason}</p>
+            </div>}
+            <div className="checks-overview">
+              <div className="checks-heading">
+                <h3>Assessment checks</h3>
+                <span>{completedChecks} of {checks.length} complete</span>
+              </div>
+              <progress value={completedChecks} max={checks.length} aria-label="Completed assessment checks" />
+              <ul className="rating-legend" aria-label="Rating meanings">
+                <li data-rating="Green"><strong>Green</strong> No material concern</li>
+                <li data-rating="Amber"><strong>Amber</strong> Follow-up needed</li>
+                <li data-rating="Red"><strong>Red</strong> Material concern</li>
+                <li data-rating="Evidence needed"><strong>Evidence needed</strong> Insufficient information</li>
+              </ul>
+            </div>
+            {checks.map(([, name, prompt], index) => {
               const { rating, reason } = results[index];
               const ratingId = `assessment-rating-${index}`;
               const reasonId = `assessment-reason-${index}`;
@@ -218,6 +252,16 @@ ${officialReferenceUrl(document, reference?.pdfPage)}`;
                     aria-describedby={missingReason ? reasonId + "-error" : undefined}
                     onChange={(event) => updateResult(index, "reason", event.target.value)} />
                   {missingReason && <p className="proposal-error" id={reasonId + "-error"}>Enter a reason.</p>}
+                  {draft && draft.checks[index].citations.length > 0 && (
+                    <details className="check-citations">
+                      <summary>Sources for the suggested rating</summary>
+                      <ul className="reference-list">
+                        {draft.checks[index].citations.map(({ id, document, locator, pdfPage }) =>
+                          <ReferenceLink key={id} document={document} locator={locator} pdfPage={pdfPage} />,
+                        )}
+                      </ul>
+                    </details>
+                  )}
                 </fieldset>
               );
             })}
@@ -265,7 +309,7 @@ ${officialReferenceUrl(document, reference?.pdfPage)}`;
         </div>
       </section>
       <PositionForm step={step} sourceTitle={source.title} assessmentText={assessmentText}
-        suggestedDisposition={draft?.disposition} onStep={onStep}
+        disposition={disposition} onStep={onStep}
         onSuccess={() => onPositionReady(true)}
         onEdit={() => { onPositionReady(false); onEdit(); }} />
     </>

@@ -600,5 +600,12 @@
     "publisher": "Energy Commission",
     "kind": "Grid code",
     "officialUrl": "https://www.st.gov.my/sites/default/files/2026-03/02-AddCode_compressed.pdf"
+  },
+  {
+    "id": "mtib-mytlas-peninsular",
+    "title": "Guidelines for applying for a Peninsular Malaysia Timber Legality Assurance System (MyTLAS) certificate",
+    "publisher": "Malaysian Timber Industry Board",
+    "kind": "Export verification guidance",
+    "officialUrl": "https://www.mtib.gov.my/en/download/category/0.html?download=400"
   }
 ]
