@@ -1,11 +1,39 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
-import { validateAssessments, validateClauses, validateReferences } from "./validate-clauses.mjs";
+import { validateAssessments, validateClauses, validateObligationReviews, validateReferences } from "./validate-clauses.mjs";
+import { obligationDisposition } from "../app/obligation-disposition.mjs";
 
 const file = new URL("../data/clauses.json", import.meta.url);
 const clauses = JSON.parse(readFileSync(file, "utf8"));
 const readData = (name) => JSON.parse(readFileSync(new URL(`../data/${name}.json`, import.meta.url), "utf8"));
+
+test("the pilot ratings use every material requirement in the defined scope", () => {
+  const reviews = readData("obligation-reviews");
+  const assessments = readData("clause-assessments");
+  const passages = readData("assessment-passages");
+  assert.doesNotThrow(() => validateObligationReviews(reviews, assessments, passages));
+  const pricing = reviews["australia-eu-12-4"].requirements;
+  const climate = reviews["cptpp-20-15:20.15(2)"].requirements;
+  const forestry = reviews["meepa-12-9:12.9(2)(c)"].requirements;
+  assert.deepEqual(obligationDisposition(pricing), { status: "Amber", decisiveIndex: 0 });
+  assert.deepEqual(obligationDisposition(climate), { status: "Green", decisiveIndex: -1 });
+  assert.equal(obligationDisposition(forestry).status, "Amber");
+
+  const contextOnly = { ...climate[0], citations: [{ ...climate[0].citations[0], role: "context" }] };
+  assert.equal(obligationDisposition([climate[1], contextOnly]).status, "Amber");
+  assert.equal(obligationDisposition([]).status, "Amber");
+  reviews["cptpp-20-15:20.15(2)"].requirements[0] = contextOnly;
+  assert.throws(() => validateObligationReviews(reviews, assessments, passages), /Evidence does not justify Supported/);
+});
+
+test("a cited material conflict takes precedence over an open evidence gap", () => {
+  // Synthetic conflict used to exercise the Red decision rule.
+  const unresolved = { status: "Unverified", citations: [] };
+  const conflict = { status: "Contradicted", citations: [{ role: "conflict" }] };
+  assert.deepEqual(obligationDisposition([unresolved, conflict]), { status: "Red", decisiveIndex: 1 });
+  assert.equal(obligationDisposition([{ ...conflict, citations: [] }]).status, "Amber");
+});
 
 test("each published article and excerpt has an assessment with resolvable evidence references", () => {
   const assessments = readData("clause-assessments");
@@ -72,7 +100,7 @@ test("Australia–EU articles link to the official provisional text and carry it
   for (const clause of articles) {
     const source = new URL(clause.sourceUrl);
     assert.equal(source.hostname, "www.dfat.gov.au");
-    assert.match(source.pathname, new RegExp(`/a-eu-fta-chapter-${clause.article.split(".")[0]}-.*\\.pdf$`));
+    assert.match(source.pathname, new RegExp(`/(?:a-eu-fta|australia-eu-fta-text)-chapter-${clause.article.split(".")[0]}-.*\\.pdf$`));
     assert.match(source.hash, /^#page=[1-9]\d*$/);
     assert.match(clause.sourceStatus, /Provisional text.*not yet in force/);
   }
