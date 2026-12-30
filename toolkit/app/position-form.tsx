@@ -5,6 +5,8 @@ import type { FormEvent } from "react";
 import BriefingNote from "./briefing-note";
 import type { AssessmentStep } from "./assessment-workflow";
 import type { ObligationReview, SystemDisposition } from "./assessment-draft";
+import ConsultationGuidance from "./consultation";
+import type { ConsultationItems } from "./consultation";
 import ObligationEvidence from "./obligation-evidence";
 
 const fields = [
@@ -16,12 +18,21 @@ const fields = [
 ] as const;
 type Field = (typeof fields)[number]["id"];
 
+const consultationFields = [
+  ["official", "Confirmed office or focal point"],
+  ["reply", "Reply or finding"],
+  ["source", "Supporting source or reference"],
+  ["openIssue", "Issue still open for review"],
+] as const;
+type ConsultationField = (typeof consultationFields)[number][0];
+
 export default function PositionForm({
   step,
   sourceTitle,
   assessmentText,
   disposition,
   obligationReview,
+  consultation,
   onEdit,
   onStep,
   onSuccess,
@@ -31,11 +42,13 @@ export default function PositionForm({
   assessmentText: string;
   disposition: SystemDisposition;
   obligationReview?: ObligationReview;
+  consultation: ConsultationItems;
   onEdit: () => void;
   onStep: (step: AssessmentStep) => void;
   onSuccess: () => void;
 }) {
   const [values, setValues] = useState<Partial<Record<Field, string>>>({});
+  const [consultationNotes, setConsultationNotes] = useState<Record<string, Partial<Record<ConsultationField, string>>>>({});
   const [attempted, setAttempted] = useState(false);
   const heading = useRef<HTMLHeadingElement>(null);
 
@@ -45,6 +58,14 @@ export default function PositionForm({
 
   function updateField(field: Field, value: string) {
     setValues((previous) => ({ ...previous, [field]: value }));
+    onEdit();
+  }
+
+  function updateConsultation(id: string, field: ConsultationField, value: string) {
+    setConsultationNotes((previous) => ({
+      ...previous,
+      [id]: { ...previous[id], [field]: value },
+    }));
     onEdit();
   }
 
@@ -67,7 +88,24 @@ export default function PositionForm({
       if (!value) return [];
       return [`${label}: ${value}`];
     });
-    return <BriefingNote text={["Draft for review", "", assessmentText, "", "Proposed position", ...positionText].join("\n")}
+    const consultationText = consultation.length ? [
+      "", "Consultation and follow-up",
+      ...consultation.flatMap(({ id, role, action, scope, basis, mandateUrl, contactUrl, question }) => [
+        "", role, action,
+        ...(scope ? [`Scope: ${scope}`] : []),
+        ...(basis ? [`Basis for routing: ${basis}`] : []),
+        ...(mandateUrl ? [`Official guidance: ${mandateUrl}`] : []),
+        ...(contactUrl ? [`Official contact: ${contactUrl}`] : []),
+        `Question to resolve: ${question}`,
+        ...consultationFields.flatMap(([field, label]) => {
+          const value = consultationNotes[id]?.[field]?.trim();
+          return value ? [`${label}: ${value}`] : [];
+        }),
+        ...(!consultationNotes[id]?.reply?.trim() ? ["Consultation reply: Pending"] : []),
+      ]),
+    ] : [];
+    return <BriefingNote text={["Draft for review", "", assessmentText, "", "Proposed position",
+      ...positionText, ...consultationText].join("\n")}
       onBack={() => onStep(2)} />;
   }
 
@@ -109,6 +147,26 @@ export default function PositionForm({
             </div>
           );
         })}
+        {consultation.length > 0 && <>
+          <ConsultationGuidance items={consultation} />
+          <section className="consultation-record" aria-label="Record consultation">
+            <h3>Record consultation</h3>
+            <p>Add replies and sources as they become available. The briefing note shows any follow-up still pending.</p>
+            {consultation.map(({ id, role }, index) => (
+              <fieldset className="proposal-topics" key={id}>
+                <legend>{role}</legend>
+                {consultationFields.map(([field, label]) => {
+                  const inputId = `consultation-${index}-${field}`;
+                  return <div className="position-field" key={field}>
+                    <label htmlFor={inputId}>{label} <span>(optional)</span></label>
+                    <textarea id={inputId} rows={2} value={consultationNotes[id]?.[field] ?? ""}
+                      onChange={(event) => updateConsultation(id, field, event.target.value)} />
+                  </div>;
+                })}
+              </fieldset>
+            ))}
+          </section>
+        </>}
         <div className="position-actions">
           <button type="button" onClick={() => onStep(1)}>Back to assessment</button>
           <button className="proposal-button" type="submit">Review briefing note</button>
