@@ -4,6 +4,7 @@ import { useState } from "react";
 import type publishedClauses from "../data/clauses.json";
 import type { AssessmentSource } from "./assessment-workflow";
 import TreatyArticle from "./treaty-article";
+import { publishedAssessmentSource } from "./published-assessment-source";
 
 import { ReferenceLink } from "./reference-document";
 import type { ArticleReference, ReferenceDocument } from "./reference-document";
@@ -89,17 +90,7 @@ export default function ClauseList({
         <a href={clause.sourceUrl} target="_blank" rel="noopener">
           Open full article in official treaty PDF <span>(new tab)</span>
         </a>
-        <button className="proposal-button assessment-start" type="button" onClick={() => onAssess({
-          id: clause.id,
-          title: `${clause.agreement} · Article ${clause.article}`,
-          wording: clause.wording,
-          wordingLabel: "Article summary",
-          article: clause.article,
-          topics: clause.topics,
-          sourceUrl: clause.sourceUrl,
-          sourceStatus: clause.sourceStatus,
-          references: references[clause.id],
-        })}>Assess article</button>
+        <button className="proposal-button assessment-start" type="button" onClick={() => onAssess(publishedAssessmentSource(clause, references[clause.id]))}>Assess article</button>
         {openArticles.includes(clause.id) && <TreatyArticle article={clause.article} sourceUrl={clause.sourceUrl} />}
         {clause.provisions?.map((provision) => (
           <div className="provision" key={provision.article}>
@@ -108,16 +99,7 @@ export default function ClauseList({
             <a href={provision.sourceUrl} target="_blank" rel="noopener">
               Open provision in official treaty PDF <span>(new tab)</span>
             </a>
-            <button className="proposal-button assessment-start" type="button" onClick={() => onAssess({
-              id: `${clause.id}:${provision.article}`,
-              title: `${clause.agreement} · Article ${provision.article}`,
-              wording: provision.wording,
-              wordingLabel: "Treaty excerpt",
-              topics: clause.topics,
-              sourceUrl: provision.sourceUrl,
-              sourceStatus: clause.sourceStatus,
-              references: references[clause.id],
-            })}>Assess provision</button>
+            <button className="proposal-button assessment-start" type="button" onClick={() => onAssess(publishedAssessmentSource(clause, references[clause.id], provision))}>Assess provision</button>
           </div>
         ))}
         {references[clause.id] && (

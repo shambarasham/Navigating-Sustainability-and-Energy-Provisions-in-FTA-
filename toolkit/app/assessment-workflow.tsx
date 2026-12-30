@@ -5,6 +5,7 @@ import type publishedClauses from "../data/clauses.json";
 import AssessmentForm from "./assessment-form";
 import ClauseList from "./clause-list";
 import ProposalForm from "./proposal-form";
+import { publishedAssessmentSource } from "./published-assessment-source";
 import type { ArticleReference, ReferenceDocument } from "./reference-document";
 
 export type AssessmentSource = {
@@ -34,6 +35,7 @@ export default function AssessmentWorkflow({
   trackerDemo?: boolean;
 }) {
   const [source, setSource] = useState<AssessmentSource | null>(null);
+  const [initialTrackerVersion, setInitialTrackerVersion] = useState<string>();
   const [step, setStep] = useState<AssessmentStep>(0);
   const [assessmentReady, setAssessmentReady] = useState(false);
   const [positionReady, setPositionReady] = useState(false);
@@ -45,6 +47,22 @@ export default function AssessmentWorkflow({
   useEffect(() => {
     if (step === 0 && hasNavigated.current) chooseHeading.current?.focus();
   }, [step]);
+
+  useEffect(() => {
+    if (!trackerDemo || !window.location.hash.startsWith("#assessment?")) return;
+    const params = new URLSearchParams(window.location.hash.slice("#assessment?".length));
+    const version = params.get("version")?.trim();
+    const [articleId, excerptId] = (params.get("clause") ?? "").split(":");
+    const clause = clauses.find(({ id }) => id === articleId);
+    if (!version || version.length > 100 || !clause) return;
+    const excerpt = clause.provisions?.find(({ article }) => article === excerptId);
+    if (excerptId && !excerpt) return;
+
+    setInitialTrackerVersion(version);
+    setSource(publishedAssessmentSource(clause, references[clause.id], excerpt));
+    hasNavigated.current = true;
+    setStep(1);
+  }, [clauses, references, trackerDemo]);
 
   function moveTo(next: AssessmentStep) {
     hasNavigated.current = true;
@@ -66,6 +84,7 @@ export default function AssessmentWorkflow({
     dirty.current = false;
     setAssessmentReady(false);
     setPositionReady(false);
+    setInitialTrackerVersion(undefined);
     setSource(next);
     moveTo(1);
   }
@@ -108,6 +127,7 @@ export default function AssessmentWorkflow({
         documents={documents}
         step={step}
         trackerDemo={trackerDemo}
+        initialTrackerVersion={initialTrackerVersion}
         onStep={moveTo}
         onAssessmentReady={setAssessmentReady}
         onPositionReady={setPositionReady}

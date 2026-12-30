@@ -662,3 +662,13 @@ a span { font-weight: 400; }
 .tracker-handoff label { display: block; font-weight: 650; margin-bottom: .3rem; }
 .tracker-handoff input { padding: .4rem; max-width: 100%; font: inherit; }
 .tracker-handoff p { margin-block: .4rem; }
+
+.saved-consultation { margin-top: 1rem; }
+.saved-consultation-item {
+  margin-block: .75rem;
+  padding: .65rem .8rem;
+  border: 1px solid var(--line);
+  border-radius: .5rem;
+}
+.saved-consultation-item h4 { margin: 0; }
+.saved-consultation-item dd { overflow-wrap: anywhere; white-space: pre-wrap; }

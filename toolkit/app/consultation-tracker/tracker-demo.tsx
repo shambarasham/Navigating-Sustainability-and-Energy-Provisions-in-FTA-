@@ -3,15 +3,15 @@
 import { useEffect, useState } from "react";
 import type { FormEvent } from "react";
 import {
-  canViewReview, demoRoles, draftFromAssessment, emptyFollowUp, emptyReview, followUpStatuses, legalStatuses, overdueCount, pendingCount,
+  canViewReview, demoRoles, draftFromAssessment, emptyFollowUp, emptyReview, findReviewForVersion, followUpStatuses, legalStatuses, overdueCount, pendingCount,
   reviewForRole, reviewKey, reviewProblem, upsertReview,
 } from "./model";
 import type { ClauseReview, DemoRole, FollowUp } from "./model";
 import { sampleReviews } from "./samples";
+import { assessmentReturnLink, readSampleReviews, saveSampleReviews } from "./sample-records";
 import { discardAssessmentTransfer, readAssessmentTransfer } from "./assessment-transfer";
 
 type Clause = { id: string; agreement: string; article: string; title: string };
-const demoKey = "fta-toolkit-consultation-demo-v1";
 const filters = ["All records", "Open follow-ups", "Overdue follow-ups", "AGC review pending", "Verified by AGC"] as const;
 type Filter = typeof filters[number];
 
@@ -55,16 +55,16 @@ export default function TrackerDemo({ entries }: { entries: Clause[] }) {
 
   useEffect(() => {
     try {
-      const saved = localStorage.getItem(demoKey);
-      const initial = saved ? JSON.parse(saved) as ClauseReview[] : sampleReviews(today);
-      if (!saved) localStorage.setItem(demoKey, JSON.stringify(initial));
+      const saved = readSampleReviews();
+      const initial = saved ?? sampleReviews(today);
+      if (!saved) saveSampleReviews(initial);
       setReviews(initial);
       const params = new URLSearchParams(window.location.search);
       const token = params.get("assessment");
       if (token) {
         const assessment = readAssessmentTransfer(token);
         if (assessment && entries.some(({ id }) => id === assessment.clauseId)) {
-          const existing = initial.find((review) => reviewKey(review) === reviewKey(assessment));
+          const existing = findReviewForVersion(initial, assessment.clauseId, assessment.version);
           setDraft(draftFromAssessment(assessment, existing));
           setHandoff({ token, baseline: JSON.stringify(existing) });
           document.getElementById("tracker-editor")?.focus();
@@ -109,9 +109,9 @@ export default function TrackerDemo({ entries }: { entries: Clause[] }) {
   function saveReview(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     try {
-      const latest = JSON.parse(localStorage.getItem(demoKey) ?? "[]") as ClauseReview[];
+      const latest = readSampleReviews() ?? [];
       const nextDraft = { ...draft, version: draft.version.trim() };
-      const stored = latest.find((review) => reviewKey(review) === reviewKey(nextDraft));
+      const stored = findReviewForVersion(latest, nextDraft.clauseId, nextDraft.version);
       if (handoff && JSON.stringify(stored) !== handoff.baseline) {
         setNotice("This record changed in another tab. Reopen the transfer before saving so the latest replies are included.");
         return;
@@ -127,7 +127,7 @@ export default function TrackerDemo({ entries }: { entries: Clause[] }) {
         return;
       }
       const next = upsertReview(latest, review);
-      localStorage.setItem(demoKey, JSON.stringify(next));
+      saveSampleReviews(next);
       setReviews(next);
       setDraft(review);
       clearHandoff();
@@ -177,7 +177,10 @@ export default function TrackerDemo({ entries }: { entries: Clause[] }) {
               setDraft(review);
               setNotice("");
               document.getElementById("tracker-editor")?.focus();
-            }}>Open Article {clause.article}</button></td>
+            }}>Open Article {clause.article}</button>{" "}
+              <a href={assessmentReturnLink(review)} target="_blank" rel="noopener"
+                aria-label={`Open assessment for Article ${clause.article}, ${review.version}`}>Assessment</a>
+            </td>
           </tr>)}</tbody>
         </table></div> : <p>{ready ? "No sample records match these filters." : "Loading records…"}</p>}
       </section>
@@ -204,7 +207,7 @@ export default function TrackerDemo({ entries }: { entries: Clause[] }) {
               onChange={(event) => {
                 const version = event.target.value;
                 setDraft((previous) => {
-                  const existing = reviews.find((review) => reviewKey(review) === reviewKey({ clauseId: previous.clauseId, version }));
+                  const existing = findReviewForVersion(reviews, previous.clauseId, version);
                   return existing ?? {
                     ...emptyReview(previous.clauseId, version),
                     followUps: previous.followUps.map(({ id, office, question }) => ({

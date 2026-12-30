@@ -52,6 +52,34 @@ export function reviewKey({ clauseId, version }: Pick<ClauseReview, "clauseId" |
   return JSON.stringify([clauseId, version.trim()]);
 }
 
+export function findReviewForVersion(reviews: ClauseReview[], clauseId: string, version: string) {
+  if (!clauseId || !version.trim()) return;
+  const key = reviewKey({ clauseId, version });
+  return reviews.find((review) => reviewKey(review) === key);
+}
+
+export function consultationRecordText(review: ClauseReview) {
+  return [
+    "", "Saved sample consultation",
+    `Clause version: ${review.version}`,
+    ...(review.assessmentRating ? [`Saved follow-up rating: ${review.assessmentRating}`] : []),
+    `AGC review status: ${review.legal.status}`,
+    ...(review.legal.status === "Verified by AGC" ? [
+      `AGC written reference: ${review.legal.reference}`,
+      `Issued by: ${review.legal.verifiedBy}`,
+      `Verification date: ${review.legal.verifiedOn}`,
+    ] : []),
+    `Open follow-ups: ${pendingCount(review)}`,
+    ...review.followUps.flatMap(({ office, question, status, dueDate, reply, source }) => [
+      "", office, `Question: ${question}`,
+      `Follow-up status: ${status}`,
+      ...(dueDate ? [`Due date: ${dueDate}`] : []),
+      `Saved reply: ${reply.trim() || "Awaiting reply"}`,
+      ...(source.trim() ? [`Supporting source: ${source}`] : []),
+    ]),
+  ];
+}
+
 export function pendingCount(review: ClauseReview) {
   return review.followUps.filter(({ status }) => status !== "Closed").length;
 }

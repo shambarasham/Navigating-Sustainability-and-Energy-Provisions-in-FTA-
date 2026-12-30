@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import {
-  canViewReview, draftFromAssessment, emptyFollowUp, emptyReview, overdueCount, pendingCount, reviewForRole, reviewProblem, upsertReview,
+  canViewReview, consultationRecordText, draftFromAssessment, emptyFollowUp, emptyReview, findReviewForVersion, overdueCount, pendingCount, reviewForRole, reviewProblem, upsertReview,
 } from "../app/consultation-tracker/model.ts";
 
 test("AGC verification requires a separate official reference, issuer and valid past or present date", () => {
@@ -116,4 +116,39 @@ test("reimporting the same version preserves replies, sources and verification w
   assert.equal(revised.legal.status, "Not sent to AGC");
   assert.equal(revised.followUps[0].reply, "");
   assert.equal(revised.followUps[0].source, "");
+});
+
+test("only an exact clause and version match can reach the assessment and briefing", () => {
+  const article = emptyReview("australia-eu-18-9", "sample v2");
+  const excerpt = emptyReview("australia-eu-18-9:18.9(3)(a)", "sample v2");
+  const next = emptyReview("australia-eu-18-9", "sample v3");
+  const saved = [article, excerpt, next];
+  assert.equal(findReviewForVersion(saved, article.clauseId, " sample v2 "), article);
+  assert.equal(findReviewForVersion(saved, excerpt.clauseId, excerpt.version), excerpt);
+  assert.equal(findReviewForVersion(saved, article.clauseId, "sample v3"), next);
+  assert.equal(findReviewForVersion(saved, article.clauseId, "sample v4"), undefined);
+  assert.equal(findReviewForVersion(saved, article.clauseId, "Sample v2"), undefined);
+  assert.equal(findReviewForVersion(saved, article.clauseId, ""), undefined);
+});
+
+test("the briefing records replies, sources and pending actions and preserves the documented AGC status", () => {
+  const review = emptyReview("cptpp-20-13", "sample v2");
+  review.legal = {
+    status: "Verified by AGC", verifiedBy: "Sample issuer",
+    reference: "SAMPLE AGC 123", verifiedOn: "2026-12-28",
+  };
+  review.followUps.push({
+    ...emptyFollowUp("one"), office: "Sample office 1", question: "Which provision applies?",
+    reply: "Sample completed reply", source: "Sample source, page 4", status: "Closed",
+  }, {
+    ...emptyFollowUp("two"), office: "Sample office 2", question: "What evidence covers the gap?",
+    dueDate: "2027-01-05",
+  });
+  const text = consultationRecordText(review).join("\n");
+  for (const expected of [
+    "Clause version: sample v2", "AGC review status: Verified by AGC", "AGC written reference: SAMPLE AGC 123",
+    "Issued by: Sample issuer", "Verification date: 2026-12-28", "Open follow-ups: 1",
+    "Saved reply: Sample completed reply", "Supporting source: Sample source, page 4",
+    "Follow-up status: Awaiting reply", "Due date: 2027-01-05",
+  ]) assert.ok(text.includes(expected), expected);
 });

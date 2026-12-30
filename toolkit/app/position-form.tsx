@@ -8,6 +8,8 @@ import type { ObligationReview, SystemDisposition } from "./assessment-draft";
 import ConsultationGuidance from "./consultation";
 import type { ConsultationItems, ConsultationRating } from "./consultation";
 import ObligationEvidence from "./obligation-evidence";
+import { consultationRecordText } from "./consultation-tracker/model";
+import type { ClauseReview } from "./consultation-tracker/model";
 
 const fields = [
   { id: "response", label: "Proposed response", required: true },
@@ -30,6 +32,7 @@ export default function PositionForm({
   step,
   sourceTitle,
   trackerHandoff,
+  savedConsultation,
   assessmentText,
   disposition,
   obligationReview,
@@ -42,6 +45,7 @@ export default function PositionForm({
   step: AssessmentStep;
   sourceTitle: string;
   trackerHandoff?: ReactNode;
+  savedConsultation?: ClauseReview;
   assessmentText: string;
   disposition: SystemDisposition;
   obligationReview?: ObligationReview;
@@ -109,8 +113,19 @@ ${url}`),
         ...(!consultationNotes[id]?.reply?.trim() ? ["Consultation reply: Pending"] : []),
       ]),
     ] : [];
+    const draftNotes = savedConsultation ? consultation.flatMap(({ id, role }) => {
+      const notes = consultationFields.flatMap(([field, label]) => {
+        const value = consultationNotes[id]?.[field]?.trim();
+        return value ? [`${label}: ${value}`] : [];
+      });
+      return notes.length ? ["", role, ...notes] : [];
+    }) : [];
+    const followUpText = savedConsultation ? [
+      ...consultationRecordText(savedConsultation),
+      ...(draftNotes.length ? ["", "Additional notes in this draft", ...draftNotes] : []),
+    ] : consultationText;
     return <BriefingNote text={["Draft for review", "", assessmentText, "", "Proposed position",
-      ...positionText, ...consultationText].join("\n")}
+      ...positionText, ...followUpText].join("\n")}
       onBack={() => onStep(2)} />;
   }
 
