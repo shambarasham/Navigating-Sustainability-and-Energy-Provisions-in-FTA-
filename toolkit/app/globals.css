@@ -627,3 +627,28 @@ a span { font-weight: 400; }
 .consultation-record fieldset {
   margin: .75rem 0;
 }
+
+.tracker-main { margin-block: 1.5rem 2rem; }
+.tracker-main h1 { color: var(--navy); }
+.tracker-controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: .65rem 1rem;
+  margin-block: .75rem;
+}
+.tracker-controls label { display: grid; gap: .25rem; min-width: 0; }
+.tracker-controls input, .tracker-controls select {
+  max-width: 100%;
+  padding: .4rem;
+  border: 1px solid var(--line);
+  border-radius: .35rem;
+  font: inherit;
+}
+.tracker-table { overflow-x: auto; }
+.tracker-table table { width: 100%; border-collapse: collapse; }
+.tracker-table td, .tracker-table th {
+  padding: .5rem;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+}
+.tracker-follow-up { margin-block: 1rem; }

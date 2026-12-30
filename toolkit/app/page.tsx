@@ -5,6 +5,7 @@ import ReferenceCatalogue from "./reference-catalogue";
 import AssessmentWorkflow from "./assessment-workflow";
 
 export default function ClauseBank() {
+  const trackerDemo = process.env.FTA_TRACKER_DEMO === "1";
   return (
     <>
       <header className="masthead">
@@ -16,6 +17,7 @@ export default function ClauseBank() {
           <nav className="site-nav" aria-label="Toolkit navigation">
             <a href="#workspace">Assessment workspace</a>
             <a href="#reference-documents">Reference catalogue</a>
+            {trackerDemo && <a href="/consultation-tracker/">Consultation tracker</a>}
           </nav>
         </div>
       </header>
@@ -29,7 +31,7 @@ export default function ClauseBank() {
         </div>
       </section>
       <main className="shell" id="workspace">
-        <AssessmentWorkflow clauses={clauses} documents={documents} references={articleReferences} />
+        <AssessmentWorkflow clauses={clauses} documents={documents} references={articleReferences} trackerDemo={trackerDemo} />
         <details className="reference-drawer">
           <summary>Malaysian reference documents <span>{documents.length} sources</span></summary>
           <ReferenceCatalogue documents={documents} />

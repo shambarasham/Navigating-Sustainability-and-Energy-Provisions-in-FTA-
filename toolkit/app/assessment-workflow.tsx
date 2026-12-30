@@ -26,10 +26,12 @@ export default function AssessmentWorkflow({
   clauses,
   documents,
   references,
+  trackerDemo = false,
 }: {
   clauses: typeof publishedClauses;
   documents: ReferenceDocument[];
   references: Record<string, ArticleReference[]>;
+  trackerDemo?: boolean;
 }) {
   const [source, setSource] = useState<AssessmentSource | null>(null);
   const [step, setStep] = useState<AssessmentStep>(0);
@@ -105,6 +107,7 @@ export default function AssessmentWorkflow({
         source={source}
         documents={documents}
         step={step}
+        trackerDemo={trackerDemo}
         onStep={moveTo}
         onAssessmentReady={setAssessmentReady}
         onPositionReady={setPositionReady}

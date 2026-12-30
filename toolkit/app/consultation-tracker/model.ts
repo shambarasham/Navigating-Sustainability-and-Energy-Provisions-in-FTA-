@@ -1,0 +1,113 @@
+export const followUpStatuses = ["Awaiting reply", "Reply received", "Closed"] as const;
+export const legalStatuses = ["Not sent to AGC", "AGC review pending", "Changes requested", "Verified by AGC"] as const;
+
+export type FollowUp = {
+  id: string;
+  office: string;
+  question: string;
+  dueDate: string;
+  reply: string;
+  source: string;
+  status: typeof followUpStatuses[number];
+};
+
+export type ClauseReview = {
+  clauseId: string;
+  version: string;
+  assignedToInvitedOfficer: boolean;
+  followUps: FollowUp[];
+  legal: {
+    status: typeof legalStatuses[number];
+    verifiedBy: string;
+    reference: string;
+    verifiedOn: string;
+  };
+};
+
+export function emptyReview(clauseId: string, version: string): ClauseReview {
+  return {
+    clauseId,
+    version,
+    assignedToInvitedOfficer: false,
+    followUps: [],
+    legal: { status: "Not sent to AGC", verifiedBy: "", reference: "", verifiedOn: "" },
+  };
+}
+
+export function emptyFollowUp(id: string): FollowUp {
+  return { id, office: "", question: "", dueDate: "", reply: "", source: "", status: "Awaiting reply" };
+}
+
+export function reviewKey({ clauseId, version }: Pick<ClauseReview, "clauseId" | "version">) {
+  return JSON.stringify([clauseId, version.trim()]);
+}
+
+export function pendingCount(review: ClauseReview) {
+  return review.followUps.filter(({ status }) => status !== "Closed").length;
+}
+
+function isDate(value: string) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+  const date = new Date(value + "T00:00:00Z");
+  return Number.isFinite(date.getTime()) && date.toISOString().slice(0, 10) === value;
+}
+
+export function overdueCount(review: ClauseReview, today: string) {
+  return review.followUps.filter(({ status, dueDate }) =>
+    status !== "Closed" && isDate(dueDate) && dueDate < today,
+  ).length;
+}
+
+export function reviewProblem(review: ClauseReview, today: string): string | undefined {
+  if (!review.clauseId || !review.version.trim()) return "Select a clause and enter its version.";
+  if (!legalStatuses.includes(review.legal.status)) return "Select a valid AGC review status.";
+  if (review.legal.status === "Verified by AGC") {
+    if (!review.legal.verifiedBy.trim() || !review.legal.reference.trim()) {
+      return "Enter the official AGC reference and who issued the verification.";
+    }
+    if (!isDate(review.legal.verifiedOn) || review.legal.verifiedOn > today) {
+      return "Enter an AGC verification date that is today or earlier.";
+    }
+  }
+  for (const followUp of review.followUps) {
+    if (!followUp.office.trim() || !followUp.question.trim()) return "Give each follow-up an office and a question.";
+    if (!followUpStatuses.includes(followUp.status)) return "Select a valid follow-up status.";
+    if (followUp.dueDate && !isDate(followUp.dueDate)) return "Enter a valid follow-up due date.";
+    if (followUp.status !== "Awaiting reply" && !followUp.reply.trim()) {
+      return "Record the reply or resolution before marking a follow-up received or closed.";
+    }
+  }
+}
+
+export function upsertReview(reviews: ClauseReview[], next: ClauseReview) {
+  const key = reviewKey(next);
+  return [...reviews.filter((review) => reviewKey(review) !== key), next];
+}
+
+export const demoRoles = ["PETRA officer", "Invited ministry officer", "PETRA legal liaison"] as const;
+export type DemoRole = typeof demoRoles[number];
+
+export function canViewReview(review: ClauseReview, role: DemoRole) {
+  return role !== "Invited ministry officer" || review.assignedToInvitedOfficer;
+}
+
+export function reviewForRole(next: ClauseReview, stored: ClauseReview | undefined, role: DemoRole): ClauseReview | undefined {
+  if (role === "Invited ministry officer") {
+    if (!stored || !canViewReview(stored, role)) return undefined;
+    return {
+      ...stored,
+      followUps: stored.followUps.map((previous) => {
+        const reply = next.followUps.find(({ id }) => id === previous.id);
+        if (!reply || previous.status === "Closed") return previous;
+        const { reply: text, source } = reply;
+        return { ...previous, reply: text, source, status: text.trim() ? "Reply received" : "Awaiting reply" };
+      }),
+    };
+  }
+  if (role === "PETRA legal liaison") return next;
+
+  if (next.legal.status === "Verified by AGC" || stored?.legal.status === "Verified by AGC") {
+    return { ...next, legal: stored?.legal ?? emptyReview(next.clauseId, next.version).legal };
+  }
+  return next;
+}

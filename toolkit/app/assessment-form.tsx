@@ -18,6 +18,7 @@ export default function AssessmentForm({
   source,
   documents,
   step,
+  trackerDemo,
   onStep,
   onAssessmentReady,
   onPositionReady,
@@ -26,6 +27,7 @@ export default function AssessmentForm({
   source: AssessmentSource;
   documents: ReferenceDocument[];
   step: AssessmentStep;
+  trackerDemo: boolean;
   onStep: (step: AssessmentStep) => void;
   onAssessmentReady: (ready: boolean) => void;
   onPositionReady: (ready: boolean) => void;
@@ -328,6 +330,7 @@ ${officialReferenceUrl(document, reference?.pdfPage)}`;
         </div>
       </section>
       <PositionForm step={step} sourceTitle={source.title} assessmentText={assessmentText}
+        trackerUrl={trackerDemo && source.sourceUrl ? `/consultation-tracker/?clause=${encodeURIComponent(source.id)}` : undefined}
         disposition={disposition} obligationReview={draft?.obligationReview} consultation={consultation}
         consultationRating={consultationRating} onStep={onStep}
         onSuccess={() => onPositionReady(true)}
