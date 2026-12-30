@@ -199,6 +199,66 @@
       "role": "Department of Agriculture · Plant Biosecurity Division",
       "contactUrl": "https://www.doa.gov.my/index.php/edirectory/edirectory_list/1",
       "contactLabel": "Department of Agriculture divisions directory"
+    },
+    "jtkSabah": {
+      "role": "Sabah Labour Department (JTK Sabah)",
+      "contactUrl": "https://www.jtksabah.gov.my/utama/en/info-korporat/direktori-kakitangan/",
+      "contactLabel": "Sabah Labour Department staff directory"
+    },
+    "jtkSarawak": {
+      "role": "Sarawak Department of Labour and Industrial Relations (JBPPS)",
+      "contactUrl": "https://www2.jtkswk.gov.my/direktori-pegawai/?lang=en",
+      "contactLabel": "Sarawak JBPPS officer directory"
+    },
+    "women": {
+      "role": "Department of Women’s Development (JPW), KPWKM · gender policy implementation",
+      "contactUrl": "https://www.jpw.gov.my/index.php/ms/contact/direktori-pegawai/ibu-pejabat",
+      "contactLabel": "JPW headquarters directory"
+    },
+    "matrade": {
+      "role": "MATRADE · Women, Youth and Bumiputera Exporters Development Unit",
+      "contactUrl": "https://www.matrade.gov.my/en/export-to-the-world/step-3-customise-program/new-exporters-development-programme",
+      "contactLabel": "MATRADE official programme contacts"
+    },
+    "abs": {
+      "role": "NRES · access and benefit-sharing focal point and competent authority for the relevant jurisdiction",
+      "contactUrl": "https://myabs.gov.my/article/210",
+      "contactLabel": "MyABS official competent-authority listing"
+    },
+    "forestPen": {
+      "role": "Forestry Department Peninsular Malaysia (JPSM) · with the relevant State Forestry Department",
+      "contactUrl": "https://www.forestry.gov.my/direktorat",
+      "contactLabel": "JPSM directorate directory"
+    },
+    "forestSab": {
+      "role": "Sabah Forestry Department",
+      "contactUrl": "https://forest.sabah.gov.my/contact-us/",
+      "contactLabel": "Sabah Forestry Department official contact"
+    },
+    "forestSar": {
+      "role": "Forest Department Sarawak",
+      "contactUrl": "https://forestry.sarawak.gov.my/web/subpage/webpage_view/1426",
+      "contactLabel": "Forest Department Sarawak official contact"
+    },
+    "mmea": {
+      "role": "Malaysian Maritime Enforcement Agency (MMEA) · Maritime Enforcement and Coordination Division",
+      "contactUrl": "https://www.mmea.gov.my/eng/index.php/en/directoryen/head-quarters/74-bahagian-penguatkuasaan-dan-penyelarasan-maritim",
+      "contactLabel": "MMEA headquarters directory"
+    },
+    "aqua": {
+      "role": "Department of Fisheries Malaysia · Aquaculture Division",
+      "contactUrl": "https://www.dof.gov.my/korporat/bahagian-unit/bahagian-akuakultur/",
+      "contactLabel": "Department of Fisheries Aquaculture Division official contact"
+    },
+    "doshPolicy": {
+      "role": "Department of Occupational Safety and Health (DOSH) · occupational safety standards and risk assessment",
+      "contactUrl": "https://staff.dosh.gov.my/",
+      "contactLabel": "DOSH staff directory"
+    },
+    "standards": {
+      "role": "Department of Standards Malaysia · standardisation and accreditation",
+      "contactUrl": "https://www.jsm.gov.my/contact-us/location",
+      "contactLabel": "Standards Malaysia official contact"
     }
   },
   "sources": {
@@ -341,6 +401,134 @@
     "rebalancing": {
       "label": "Australia–EU FTA comparator, Article 12.16 and Annex 12-C (treaty procedure)",
       "url": "https://www.dfat.gov.au/sites/default/files/a-eu-fta-annex-12-c-annex-article-12_16-rebalancing.pdf"
+    },
+    "chapter18Objectives": {
+      "label": "Australia–EU FTA Chapter 18 comparator, Article 18.1 (proposed objectives in the Malaysian review)",
+      "url": "https://www.dfat.gov.au/sites/default/files/australia-eu-fta-text-chapter-18-trade-sustainable-development.pdf#page=1"
+    },
+    "chapter18Labour": {
+      "label": "ILO NORMLEX Malaysian ratification and status records (compare each instrument in Article 18.3)",
+      "url": "https://normlex.ilo.org/dyn/nrmlx_en/f?p=NORMLEXPUB%3A11200%3A0%3A%3ANO%3A%3Ap11200_country_id%3A102960"
+    },
+    "chapter18Transparency": {
+      "label": "Australia–EU FTA comparator, Article 18.14 and its Chapter 21 cross-reference (transparency and stakeholder participation)",
+      "url": "https://www.dfat.gov.au/sites/default/files/australia-eu-fta-text-chapter-18-trade-sustainable-development.pdf#page=13"
+    },
+    "chapter18Institutions": {
+      "label": "Australia–EU FTA comparator, Article 18.15 and its cross-references to Articles 22.5–22.7 and 24.14(3)(b) (institutional design to assess)",
+      "url": "https://www.dfat.gov.au/sites/default/files/australia-eu-fta-text-chapter-18-trade-sustainable-development.pdf#page=13"
+    },
+    "policyBiodiversity": {
+      "label": "National Policy on Biological Diversity 2022–2030, Target 4, actions 4.1–4.2, and Target 12, Action 12.3 (policy benchmarks)",
+      "url": "https://www.nres.gov.my/ms-my/pustakamedia/Penerbitan/NPBD%202022-2030%20(Spread%20View).pdf"
+    },
+    "policyClimateTransition": {
+      "label": "National Policy on Climate Change 2.0, Strategic Thrust 2, Strategy 1, actions ST2S1KA3–KA11 (policy benchmarks)",
+      "url": "https://www.nres.gov.my/ms-my/pustakamedia/Penerbitan/National%20Policy%20on%20Climate%20Change%202.0.pdf"
+    },
+    "policyClimateScience": {
+      "label": "National Policy on Climate Change 2.0, Strategic Thrust 3, Strategy 3 (science and evidence policy)",
+      "url": "https://nres.gov.my/ms-my/pustakamedia/Penerbitan/National%20Policy%20on%20Climate%20Change%202.0.pdf#page=68"
+    },
+    "ndc": {
+      "label": "Malaysia’s Third Nationally Determined Contribution, ICTU sections 1(d) and 2 (Malaysian submission to the UNFCCC)",
+      "url": "https://unfccc.int/node/650604"
+    },
+    "ndcConsult": {
+      "label": "Malaysia’s Third Nationally Determined Contribution, ICTU section 4(a) (consultation evidence for the NDC process)",
+      "url": "https://www.nres.gov.my/ms-my/pustakamedia/Penerbitan/Malaysia%E2%80%99s%20Third%20Iteration%20of%20the%20Nationally%20Determined%20Contribution.pdf"
+    },
+    "labourPen": {
+      "label": "Employment Act 1955 (Act 265), sections 69F and 90B (employment discrimination and forced labour)",
+      "url": "https://jtksm.mohr.gov.my/sites/default/files/2023-11/Akta%20Kerja%201955%20%28Akta%20265%29.pdf"
+    },
+    "labourSab": {
+      "label": "Labour Ordinance of Sabah (Cap. 67), sections 18A–18B, inserted by Act A1753 (employment discrimination and forced labour)",
+      "url": "https://jtksabah.gov.my/images/warta_2025/A1753_-Labour_Ordinance_of_Sabah_Amendment_Act_2025.pdf#page=15"
+    },
+    "labourSar": {
+      "label": "Labour Ordinance of Sarawak (Cap. 76), sections 19A–19B, inserted by Act A1754 (employment discrimination and forced labour)",
+      "url": "https://www.jtkswk.gov.my/v2/wp-content/uploads/2025/04/Act-A1754-LABOUR-ORDINANCE-OF-SARAWAK-AMENDMENT-ACT-2025-1.pdf#page=17"
+    },
+    "womenPolicy": {
+      "label": "National Women’s Policy and Women’s Development Action Plan 2025–2030, policy framework and plan on economic participation",
+      "url": "https://www.jpw.gov.my/index.php/ms/services/muat-turun-docman/lain-lain/dasar-wanita-negara-dan-pelan-tindakan-pembangunan-wanita/214-buku-ringkas-eksekutif-dasar-wanita-negara-pelan-tindakan-pembangunan-wanita-2025-2030/file#page=19"
+    },
+    "matradeAct": {
+      "label": "Malaysia External Trade Development Corporation Act 1992 (Act 490), section 12 (trade promotion, market research and training functions)",
+      "url": "https://www.matrade.gov.my/en/component/joomdoc/Act/metdca1992481.pdf/download#page=11"
+    },
+    "wildlifePermits": {
+      "label": "International Trade in Endangered Species Act 2008 (Act 686), section 10 (permit or certificate controls for scheduled species)",
+      "url": "https://files.wildlife.gov.my/wildlife-wp-media/2026/02/24080430/Act-686_BI.pdf"
+    },
+    "bioAccess": {
+      "label": "Access to Biological Resources and Benefit Sharing Act 2017 (Act 795), sections 12–13 and First Schedule (commercial access permits and competent authorities)",
+      "url": "https://lom.agc.gov.my/ilims/upload/portal/akta/outputaktap/aktaBM_20171017_795BM.pdf"
+    },
+    "plantQuarantine": {
+      "label": "Plant Quarantine Act 1976 (Act 167), sections 11–12 and 14 (dangerous pests and importation of noxious plants and pests)",
+      "url": "https://www.doa.gov.my/doa/resources/perkhidmatan/permit/myimport/akta_kuarantin_tumbuhan_1976.pdf"
+    },
+    "forestPen18": {
+      "label": "National Forestry Act 1984 (Act 313), section 15(1), where applicable (removal of forest produce)",
+      "url": "https://lom.agc.gov.my/ilims/upload/portal/akta/outputaktap/2849977_BI/Act%20313%20%28Online%202025%29.pdf"
+    },
+    "forestSab18": {
+      "label": "Sabah Forest Enactment 1968, sections 20 and 23 (forest reserves and State land controls)",
+      "url": "https://sagc.sabah.gov.my/sites/default/files/law/Forest%20Enactment%201968_0.pdf"
+    },
+    "forestSar18": {
+      "label": "Sarawak Forests Ordinance 2015 (Cap. 71), sections 39–40 (ownership and the Director’s controls over forest produce)",
+      "url": "https://lawnet.sarawak.gov.my/lawnet_file/Ordinance/ORD_Cap.%2071%20Forest%20LawNet%202024.pdf"
+    },
+    "mytlas": {
+      "label": "Guidelines for applying for a Peninsular Malaysia Timber Legality Assurance System certificate, section 1.1 (Peninsular MyTLAS scheme scope)",
+      "url": "https://www.mtib.gov.my/en/download/category/0.html?download=400"
+    },
+    "fisheries": {
+      "label": "Fisheries Act 1985 (Act 317), Part IV, sections 8–9 (fishing and related licensing)",
+      "url": "https://www.dof.gov.my/wp-content/uploads/2020/08/Akta-317-Akta-Perikanan-1985-as-November-2019_UpdateJuly.pdf"
+    },
+    "aquaculture": {
+      "label": "Fisheries Act 1985 (Act 317), sections 38–39 (inland fisheries rule-making and aquaculture development)",
+      "url": "https://www.dof.gov.my/wp-content/uploads/2020/08/Akta-317-Akta-Perikanan-1985-as-November-2019_UpdateJuly.pdf#page=47"
+    },
+    "maritimeEnforcement": {
+      "label": "Malaysian Maritime Enforcement Agency Act 2004 (Act 633), section 6 (Agency functions)",
+      "url": "https://www.mmea.gov.my/artikel/Akta/Akta%20633.pdf"
+    },
+    "importDuty": {
+      "label": "Customs Act 1967 (Act 235), section 11 and applicable published duty orders",
+      "url": "https://www.customs.gov.my/ms/pg/Akta%20Kastam/AKTA%20KASTAM%201967.pdf#page=37"
+    },
+    "egtreaty": {
+      "label": "Australia–EU FTA comparator, Article 18.11, including its Article 2.5 and Chapter 9 cross-references and illustrative Annexes 18-A and 18-B",
+      "url": "https://www.dfat.gov.au/sites/default/files/australia-eu-fta-text-chapter-18-trade-sustainable-development.pdf"
+    },
+    "myhijau": {
+      "label": "MyHIJAU Mark and Directory (product and service recognition programme)",
+      "url": "https://www.mgtc.gov.my/what-we-do/my-hijau/myhijau-mark/"
+    },
+    "napbhr": {
+      "label": "National Action Plan on Business and Human Rights 2025–2030, Government expectations of businesses, printed page 17 (policy reference)",
+      "url": "https://strapi.bheuu.gov.my/uploads/Malaysia_s_National_Action_Plan_on_Business_and_Human_Rights_2025_2030_a37b95279e.pdf"
+    },
+    "oshRisk": {
+      "label": "Occupational Safety and Health Act 1994 (Act 514), sections 15 and 18B (general duties and risk assessment)",
+      "url": "https://dosh.gov.my/wp-content/uploads/2026/01/JKKP_Akta-514_31Disember-2025_FINAL.pdf"
+    },
+    "chapter18Rbc": {
+      "label": "Australia–EU FTA comparator, Article 18.12(2)–(4) (promotion of responsible conduct and sector cooperation)",
+      "url": "https://www.dfat.gov.au/sites/default/files/australia-eu-fta-text-chapter-18-trade-sustainable-development.pdf#page=12"
+    },
+    "cedaw": {
+      "label": "Convention on the Elimination of All Forms of Discrimination against Women (CEDAW), Articles 11 and 13 (employment and economic and social life)",
+      "url": "https://www.ohchr.org/Documents/ProfessionalInterest/cedaw.pdf#page=4"
+    },
+    "standardsAct": {
+      "label": "Standards of Malaysia Act 1996 (Act 549), section 10 (functions of the Director General)",
+      "url": "https://www.jsm.gov.my/images/1-about-dsm/corporate-info/document/Act_549_-_Standards_of_Malaysia_Act_1996_as_at_30_April_2012.pdf#page=15"
     }
   },
   "routes": {
@@ -1321,6 +1509,457 @@
           "gridRenew"
         ],
         "question": "What connection, dispatch and curtailment rules allow renewable generation to integrate into the electricity system, including plants outside feed-in tariffs? Identify any related balancing provisions under Article 12.11(3) separately."
+      }
+    ],
+    "australia-eu-18-1": [
+      {
+        "id": "objectives-trade",
+        "finding": "Trade, labour and environment objectives",
+        "office": "miti",
+        "sources": [
+          "chapter18Objectives"
+        ],
+        "question": "Which trade and investment objectives should Malaysia include, and which ministry would substantiate and monitor each labour or environmental outcome?"
+      },
+      {
+        "id": "objectives-environment",
+        "finding": "Malaysian environmental policy alignment",
+        "office": "nresInternational",
+        "sources": [
+          "policyBiodiversity",
+          "policyClimateTransition"
+        ],
+        "question": "Which approved biodiversity and climate policy objectives align with the proposed wording, and which outcomes or indicators could Malaysia substantiate?"
+      }
+    ],
+    "australia-eu-18-2": [
+      {
+        "id": "environmental-protection",
+        "finding": "Environmental protection, exemptions and enforcement",
+        "office": "environment",
+        "sources": [
+          "eia",
+          "eiaOrder"
+        ],
+        "question": "Which current measures set the relevant protection level, who can grant exemptions or vary conditions, and what inspection and enforcement evidence is available? Confirm state jurisdiction separately."
+      },
+      {
+        "id": "labour-protection",
+        "finding": "Labour protection and enforcement",
+        "office": "kesuma",
+        "sources": [
+          "labourPen",
+          "labourSab",
+          "labourSar"
+        ],
+        "question": "Which federal or regional labour measures set current protection levels, which exceptions apply, and what should be checked before accepting limits on waivers or recurring enforcement failures?"
+      },
+      {
+        "id": "right-to-regulate",
+        "finding": "Regulatory discretion and non-regression wording",
+        "office": "agc",
+        "sources": [
+          "legal",
+          "eia",
+          "labourPen"
+        ],
+        "question": "How should the wording preserve lawful regulatory discretion and distinguish a trade or investment-linked weakening of protection from ordinary enforcement decisions? Which territorial qualifications should be reflected?"
+      }
+    ],
+    "australia-eu-18-3": [
+      {
+        "id": "ilo-status",
+        "finding": "ILO ratification and implementation",
+        "office": "kesuma",
+        "sources": [
+          "chapter18Labour"
+        ],
+        "question": "Which ILO instruments referenced in Article 18.3 are ratified and in force for Malaysia, and which fundamental rights or decent-work provisions need legislative or implementation evidence? Identify the agencies for maritime and fishing labour."
+      },
+      {
+        "id": "pen-labour-evidence",
+        "finding": "Employment enforcement in Peninsular Malaysia and Labuan",
+        "office": "jtk",
+        "sources": [
+          "labourPen"
+        ],
+        "question": "What inspection, complaint, order and enforcement data can demonstrate implementation of sections 69F and 90B, and which worker categories need separate evidence?"
+      },
+      {
+        "id": "sabah-labour-evidence",
+        "finding": "Employment enforcement in Sabah",
+        "office": "jtkSabah",
+        "sources": [
+          "labourSab"
+        ],
+        "question": "What enforcement and remedy evidence is available under sections 18A and 18B, and which worker categories or procedures require clarification?"
+      },
+      {
+        "id": "sarawak-labour-evidence",
+        "finding": "Employment enforcement in Sarawak",
+        "office": "jtkSarawak",
+        "sources": [
+          "labourSar"
+        ],
+        "question": "What enforcement and remedy evidence is available under sections 19A and 19B, and which worker categories or procedures require clarification?"
+      }
+    ],
+    "australia-eu-18-4": [
+      {
+        "id": "gender-policy",
+        "finding": "Gender equality and international commitments",
+        "office": "women",
+        "sources": [
+          "womenPolicy",
+          "labourPen",
+          "cedaw"
+        ],
+        "question": "Which national measures implement Malaysia’s relevant gender-equality commitments, what limitations or reservations should be checked with the treaty lead, and which sex-disaggregated indicators are available?"
+      },
+      {
+        "id": "women-exporters",
+        "finding": "Participation and outcomes for women exporters",
+        "office": "matrade",
+        "sources": [
+          "matradeAct",
+          "womenPolicy"
+        ],
+        "question": "How does MATRADE define eligible women-led businesses, how many access export support and markets, and what outcome data can substantiate cooperation under Article 18.4?"
+      }
+    ],
+    "australia-eu-18-5": [
+      {
+        "id": "mea-register",
+        "finding": "MEA participation, protocols and implementation",
+        "office": "nresInternational",
+        "sources": [
+          "ndc",
+          "policyBiodiversity"
+        ],
+        "question": "Which agreements, protocols and amendments are applicable to Malaysia, what is their status, and which legal provisions and lead agencies implement each one? Identify any obligation that comparable wording would extend."
+      },
+      {
+        "id": "cites-implementation",
+        "finding": "Domestic implementation example for CITES",
+        "office": "wildlife",
+        "sources": [
+          "wildlifePermits"
+        ],
+        "question": "Which authorities implement section 10 by product, species and jurisdiction, and what permit, enforcement and reporting evidence can be shared?"
+      }
+    ],
+    "australia-eu-18-6": [
+      {
+        "id": "climate-commitments",
+        "finding": "Paris Agreement, NDC implementation and adaptation",
+        "office": "climate",
+        "sources": [
+          "ndc",
+          "climatePolicy"
+        ],
+        "question": "Which NDC commitments, policies and implementing measures are current, how are mitigation and adaptation tracked, and what wording should distinguish policy proposals from measures in force?"
+      },
+      {
+        "id": "energy-climate",
+        "finding": "Energy transition, supply security and trade measures",
+        "office": "sustainable",
+        "sources": [
+          "netr",
+          "policyClimateTransition"
+        ],
+        "question": "What effects could the proposed text have on Malaysia’s energy transition and supply security, and which existing or planned incentives or policies require legal scrutiny?"
+      }
+    ],
+    "australia-eu-18-7": [
+      {
+        "id": "biodiversity-measures",
+        "finding": "Trade-related biodiversity conservation and sustainable use",
+        "office": "biodiversity",
+        "sources": [
+          "policyBiodiversity",
+          "wildlifePermits"
+        ],
+        "question": "Which measures address biodiversity pressure from trade, what evidence covers sustainable use of biological resources, and which agencies own relevant terrestrial, marine and state actions?"
+      },
+      {
+        "id": "access-benefits",
+        "finding": "Genetic resources, traditional knowledge and benefit sharing",
+        "office": "abs",
+        "sources": [
+          "bioAccess"
+        ],
+        "question": "Which named competent authority covers the proposed resource, and what permit, prior informed consent and benefit-sharing requirements and exceptions apply?"
+      },
+      {
+        "id": "invasive-pathways",
+        "finding": "Invasive alien species in plant pathways",
+        "office": "plant",
+        "sources": [
+          "plantQuarantine",
+          "policyBiodiversity"
+        ],
+        "question": "Which current controls cover trade pathways for invasive plants and pests, and who should verify non-plant pathways and relevant state arrangements?"
+      }
+    ],
+    "australia-eu-18-8": [
+      {
+        "id": "wildlife-permit",
+        "finding": "CITES permit scope and wildlife trade evidence",
+        "office": "wildlife",
+        "sources": [
+          "wildlifePermits",
+          "policyBiodiversity"
+        ],
+        "question": "Which species, products and transactions require permits or certificates, which authority is designated by jurisdiction or species, and what enforcement data can support the assessment?"
+      },
+      {
+        "id": "wildlife-border",
+        "finding": "Border enforcement and information sharing",
+        "office": "customs",
+        "sources": [
+          "wildlifePermits",
+          "export"
+        ],
+        "question": "Which border controls and referrals apply to scheduled species, and can Customs and the relevant management authorities share seizure, clearance and follow-up evidence?"
+      }
+    ],
+    "australia-eu-18-9": [
+      {
+        "id": "pen-forest",
+        "finding": "Timber harvest legality in Peninsular Malaysia",
+        "office": "forestPen",
+        "sources": [
+          "forestPen18"
+        ],
+        "question": "What licences and removal documents demonstrate legal harvest in each state, which lands or products need separate treatment, and what enforcement evidence is available?"
+      },
+      {
+        "id": "sabah-forest",
+        "finding": "Timber harvest legality in Sabah",
+        "office": "forestSab",
+        "sources": [
+          "forestSab18"
+        ],
+        "question": "How are forest-reserve and State-land harvests authorised, and which licensing, origin and enforcement records can verify traded products?"
+      },
+      {
+        "id": "sarawak-forest",
+        "finding": "Timber harvest legality in Sarawak",
+        "office": "forestSar",
+        "sources": [
+          "forestSar18"
+        ],
+        "question": "Which licences and traceability documents demonstrate legal harvest and origin, and what evidence is available for processing and onward trade?"
+      },
+      {
+        "id": "timber-export",
+        "finding": "Traceability and legal harvest evidence at export",
+        "office": "timber",
+        "sources": [
+          "mytlas",
+          "export"
+        ],
+        "question": "Which Peninsular products and exporters use MyTLAS, how is origin verified through processing and re-export, and which authorities or evidence cover supply chains outside the scheme?"
+      },
+      {
+        "id": "deforestation-cooperation",
+        "finding": "Deforestation and forest degradation cooperation",
+        "office": "biodiversity",
+        "sources": [
+          "policyBiodiversity"
+        ],
+        "question": "What data and safeguards could support cooperation on deforestation-free supply chains under paragraph 3(d), and which commodity and state authorities should validate coverage and any data gaps?"
+      }
+    ],
+    "australia-eu-18-9:18.9(3)(a)": [
+      {
+        "id": "illegal-logging-evidence",
+        "finding": "Illegal logging and legally harvested forest products",
+        "office": "biodiversity",
+        "sources": [
+          "forestPen18",
+          "forestSab18",
+          "forestSar18",
+          "mytlas"
+        ],
+        "question": "What current enforcement and traceability evidence demonstrates that Malaysia combats illegal logging and promotes legally harvested products? Identify gaps by origin, supply chain and territory."
+      }
+    ],
+    "australia-eu-18-10": [
+      {
+        "id": "marine-fisheries",
+        "finding": "Fisheries management, bycatch and catch documentation",
+        "office": "fisheries",
+        "sources": [
+          "fisheries"
+        ],
+        "question": "Which licensing, stock recovery, bycatch and catch documentation controls apply to Malaysian vessels and products, and which port-state or regional fisheries measures supply implementation evidence?"
+      },
+      {
+        "id": "iuu-enforcement",
+        "finding": "Illegal fishing, transhipment and landing enforcement",
+        "office": "mmea",
+        "sources": [
+          "maritimeEnforcement",
+          "fisheries"
+        ],
+        "question": "Which agency monitors and enforces measures at sea and at landing or transhipment, and what incident data and information-sharing procedures can be supplied?"
+      },
+      {
+        "id": "aquaculture-control",
+        "finding": "Sustainable aquaculture and licensing coverage",
+        "office": "aqua",
+        "sources": [
+          "aquaculture",
+          "eia"
+        ],
+        "question": "Which current state and federal rules govern aquaculture permits, environmental controls and monitoring, and which competent authorities and evidence cover inland and marine operations separately?"
+      }
+    ],
+    "australia-eu-18-11": [
+      {
+        "id": "environmental-goods-trade",
+        "finding": "Product scope, duties and non-tariff barriers",
+        "office": "miti",
+        "sources": [
+          "egtreaty",
+          "importDuty"
+        ],
+        "question": "Which Annex 18-B goods and relevant services should Malaysia include, which tariff lines and trade barriers apply, and which issues should be verified with Customs or sector regulators?"
+      },
+      {
+        "id": "environmental-standards",
+        "finding": "Recognition, standards and conformity assessment",
+        "office": "standards",
+        "sources": [
+          "standardsAct",
+          "myhijau",
+          "egtreaty"
+        ],
+        "question": "Which Malaysian standards, conformity assessment and accreditation requirements apply by product or service? Identify the sector regulator for mandatory rules and the programme owner to confirm recognition criteria."
+      },
+      {
+        "id": "environmental-energy-schemes",
+        "finding": "Renewable energy goods and service uptake",
+        "office": "sustainable",
+        "sources": [
+          "re",
+          "netr"
+        ],
+        "question": "Which eligibility rules and local deployment constraints affect trade or investment in the relevant energy technologies, and what evidence can PETRA provide?"
+      }
+    ],
+    "australia-eu-18-12": [
+      {
+        "id": "business-due-diligence",
+        "finding": "Responsible business conduct, uptake and remedy",
+        "office": "bheuu",
+        "sources": [
+          "napbhr"
+        ],
+        "question": "How does the action plan address supply-chain due diligence, reporting and access to remedy, and which responsible agencies can provide evidence of business uptake and outcomes?"
+      },
+      {
+        "id": "trade-rbc",
+        "finding": "Trade-related cooperation and sector guidance",
+        "office": "miti",
+        "sources": [
+          "napbhr",
+          "chapter18Rbc"
+        ],
+        "question": "Which international conduct and sector guidance should Malaysia reference, and what cooperation could be offered without turning voluntary guidance into a mandatory obligation?"
+      }
+    ],
+    "australia-eu-18-13": [
+      {
+        "id": "environmental-science",
+        "finding": "Scientific evidence and precautionary environmental decisions",
+        "office": "doeEia",
+        "sources": [
+          "eia",
+          "policyClimateScience"
+        ],
+        "question": "Which processes document scientific evidence, technical standards and uncertainty before adopting protective measures, and how are precautionary decisions and review triggers recorded?"
+      },
+      {
+        "id": "osh-science",
+        "finding": "Risk evidence and precaution in occupational safety",
+        "office": "doshPolicy",
+        "sources": [
+          "oshRisk"
+        ],
+        "question": "How are scientific data and available international standards used in risk assessments and protective measures, and what records explain action where serious risk remains scientifically uncertain?"
+      }
+    ],
+    "australia-eu-18-14": [
+      {
+        "id": "trade-transparency",
+        "finding": "Trade measure publication and stakeholder submissions",
+        "office": "miti",
+        "sources": [
+          "chapter18Transparency"
+        ],
+        "question": "Where are relevant draft and final trade measures published, how can affected persons submit views, and which records show how submissions were treated?"
+      },
+      {
+        "id": "environmental-transparency",
+        "finding": "Environmental disclosure and public participation",
+        "office": "doeEia",
+        "sources": [
+          "eia",
+          "eiaOrder",
+          "ndcConsult"
+        ],
+        "question": "Which environmental decisions trigger publication or public participation, how are timeframes and responses documented, and which procedures must be verified separately at state level?"
+      },
+      {
+        "id": "labour-transparency",
+        "finding": "Labour measure development and participation",
+        "office": "kesuma",
+        "sources": [
+          "chapter18Transparency",
+          "labourPen"
+        ],
+        "question": "Which channels publish labour proposals and receive stakeholder input, and what evidence shows opportunities to participate across the relevant labour jurisdictions?"
+      }
+    ],
+    "australia-eu-18-15": [
+      {
+        "id": "tsd-committee",
+        "finding": "Committee mandate and proposed Malaysian contact point",
+        "office": "miti",
+        "sources": [
+          "chapter18Institutions"
+        ],
+        "question": "If Malaysia negotiated a similar chapter, which decision would designate the Malaysian contact point, set committee membership and reporting, and assign responsibility for receiving public communications?"
+      },
+      {
+        "id": "tsd-environment",
+        "finding": "Environment representation and internal coordination",
+        "office": "nresInternational",
+        "sources": [
+          "chapter18Institutions"
+        ],
+        "question": "Which NRES offices should represent environmental matters, coordinate federal and state input, and support public submissions and committee reports?"
+      },
+      {
+        "id": "tsd-labour",
+        "finding": "Labour representation and advisory input",
+        "office": "kesuma",
+        "sources": [
+          "chapter18Institutions"
+        ],
+        "question": "Who should represent labour issues, how would employers, workers and other stakeholders be consulted, and what approvals and records would the chapter require?"
+      },
+      {
+        "id": "tsd-mandate",
+        "finding": "Institutional legal review and escalation",
+        "office": "agc",
+        "sources": [
+          "legal",
+          "chapter18Institutions"
+        ],
+        "question": "What Malaysian authority would give effect to the proposed committee, contact point and public-communication arrangements, and which tasks would require an administrative decision or legal instrument?"
       }
     ]
   }

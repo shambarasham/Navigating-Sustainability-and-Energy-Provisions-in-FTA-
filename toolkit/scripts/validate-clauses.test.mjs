@@ -134,15 +134,18 @@ test("the clause bank has at least one treaty excerpt for each proposal topic", 
   }
 });
 
-test("consultation guidance covers all indexed articles and excerpts in the three review chapters", () => {
+test("consultation guidance covers all indexed articles and excerpts in the four review chapters", () => {
   const { offices, sources, routes } = readData("consultation-routes");
   const clauses = readData("clauses");
-  const prefixes = ["australia-eu-12-", "meepa-12-", "cptpp-20-"];
+  const prefixes = ["australia-eu-12-", "australia-eu-18-", "meepa-12-", "cptpp-20-"];
   const covered = clauses.filter(({ id }) => prefixes.some((prefix) => id.startsWith(prefix)));
   const knownIds = new Set(covered.flatMap(({ id, provisions = [] }) => [
     id, ...provisions.map(({ article }) => `${id}:${article}`),
   ]));
-  assert.equal(covered.length, 57);
+  assert.equal(covered.length, 72);
+  const chapter18 = covered.filter(({ id }) => id.startsWith("australia-eu-18-"));
+  assert.equal(chapter18.length, 15);
+  assert.ok(routes["australia-eu-18-9:18.9(3)(a)"]?.length);
   for (const { id, provisions = [] } of covered) {
     assert.ok(routes[id]?.length, `Missing consultation routes for ${id}`);
     for (const { article } of provisions) {
@@ -150,8 +153,8 @@ test("consultation guidance covers all indexed articles and excerpts in the thre
       const keys = [...routes[id], ...excerpt].map((route) => route.id);
       assert.equal(new Set(keys).size, keys.length, `Duplicate excerpt consultation key for ${id}:${article}`);
     }
-    if (id.startsWith("australia-eu-12-")) {
-      assert.ok(routes[id].every((route) => route.sources.length > 0), `Missing Chapter 12 references for ${id}`);
+    if (id.startsWith("australia-eu-")) {
+      assert.ok(routes[id].every((route) => route.sources.length > 0), `Missing Australia–EU consultation references for ${id}`);
     }
   }
   for (const [id, items] of Object.entries(routes)) {
