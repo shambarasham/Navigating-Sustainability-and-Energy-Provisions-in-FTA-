@@ -133,3 +133,42 @@ test("the clause bank has at least one treaty excerpt for each proposal topic", 
       `Missing treaty excerpt for ${topic}`);
   }
 });
+
+test("consultation guidance covers all indexed articles and excerpts in the three review chapters", () => {
+  const { offices, sources, routes } = readData("consultation-routes");
+  const clauses = readData("clauses");
+  const prefixes = ["australia-eu-12-", "meepa-12-", "cptpp-20-"];
+  const covered = clauses.filter(({ id }) => prefixes.some((prefix) => id.startsWith(prefix)));
+  const knownIds = new Set(covered.flatMap(({ id, provisions = [] }) => [
+    id, ...provisions.map(({ article }) => `${id}:${article}`),
+  ]));
+  assert.equal(covered.length, 57);
+  for (const { id, provisions = [] } of covered) {
+    assert.ok(routes[id]?.length, `Missing consultation routes for ${id}`);
+    for (const { article } of provisions) {
+      const excerpt = routes[`${id}:${article}`] ?? [];
+      const keys = [...routes[id], ...excerpt].map((route) => route.id);
+      assert.equal(new Set(keys).size, keys.length, `Duplicate excerpt consultation key for ${id}:${article}`);
+    }
+    if (id.startsWith("australia-eu-12-")) {
+      assert.ok(routes[id].every((route) => route.sources.length > 0), `Missing Chapter 12 references for ${id}`);
+    }
+  }
+  for (const [id, items] of Object.entries(routes)) {
+    assert.ok(knownIds.has(id), `Unrecognised consultation article ${id}`);
+    const keys = items.map((item) => item.id);
+    assert.equal(new Set(keys).size, keys.length, `Duplicate consultation key for ${id}`);
+    for (const item of items) {
+      assert.ok(item.finding?.trim() && item.question?.trim(), `Incomplete consultation route for ${id}`);
+      const office = offices[item.office];
+      assert.ok(office?.role && office?.contactLabel, `Missing office for ${id}`);
+      assert.equal(new URL(office.contactUrl).protocol, "https:");
+      for (const sourceId of item.sources) {
+        assert.ok(sources[sourceId]?.label, `Unknown source ${sourceId} for ${id}`);
+        assert.equal(new URL(sources[sourceId].url).protocol, "https:");
+      }
+    }
+  }
+  assert.equal(new URL(offices.agc.contactUrl).protocol, "https:");
+  assert.ok(sources.legal.label.includes("145(2)"));
+});
