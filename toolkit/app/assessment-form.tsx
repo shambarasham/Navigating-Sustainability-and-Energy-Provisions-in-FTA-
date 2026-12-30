@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import type { FormEvent } from "react";
+import type { FormEvent, MouseEvent } from "react";
 import type { AssessmentSource, AssessmentStep } from "./assessment-workflow";
 import { ReferenceLink, officialReferenceUrl } from "./reference-document";
 import PositionForm from "./position-form";
@@ -11,6 +11,7 @@ import { assessmentChecks as checks, getAssessmentDraft, unassessedProposal } fr
 import ConsultationGuidance, { getConsultationItems } from "./consultation";
 import type { ConsultationRating } from "./consultation";
 import TreatyArticle from "./treaty-article";
+import { prepareAssessmentTransfer } from "./consultation-tracker/assessment-transfer";
 
 const ratings = ["Green", "Amber", "Red", "Evidence needed"] as const;
 
@@ -39,6 +40,8 @@ export default function AssessmentForm({
   const [nextReference, setNextReference] = useState("");
   const [attempted, setAttempted] = useState(false);
   const [generated, setGenerated] = useState(false);
+  const [clauseVersion, setClauseVersion] = useState("Sample draft v1");
+  const [trackerNotice, setTrackerNotice] = useState("");
   const [showWording, setShowWording] = useState(false);
   const heading = useRef<HTMLHeadingElement>(null);
   const suggestion = getAssessmentDraft(source.id, documents);
@@ -52,11 +55,44 @@ export default function AssessmentForm({
   const consultation = consultationRating
     ? getConsultationItems(source.id, consultationRating, suggestion, source.sourceUrl)
     : [];
+  const showTrackerHandoff = trackerDemo && source.sourceUrl && consultationRating && (generated || officerFlag);
+  const trackerHandoff = showTrackerHandoff && (
+    <div className="tracker-handoff">
+      <label htmlFor="assessment-clause-version">Clause version</label>
+      <input id="assessment-clause-version" maxLength={100} value={clauseVersion}
+        onChange={(event) => { setClauseVersion(event.target.value); setTrackerNotice(""); }} />
+      <p>Use a new version label when the clause wording changes.</p>
+      <a href="/consultation-tracker/" target="_blank" rel="noopener"
+        onClick={openTracker}>Open sample tracker with this assessment</a>
+      {trackerNotice && <p role="alert">{trackerNotice}</p>}
+    </div>
+  );
   const completedChecks = results.filter(({ rating, reason }) => rating && reason.trim()).length;
 
   useEffect(() => {
     if (step === 1) heading.current?.focus();
   }, [step]);
+
+  function openTracker(event: MouseEvent<HTMLAnchorElement>) {
+    const version = clauseVersion.trim();
+    if (!version || !consultationRating) {
+      event.preventDefault();
+      setTrackerNotice("Enter a clause version before opening the tracker.");
+      document.getElementById("assessment-clause-version")?.focus();
+      return;
+    }
+    try {
+      event.currentTarget.href = prepareAssessmentTransfer({
+        clauseId: source.id,
+        version,
+        rating: consultationRating,
+        suggestions: consultation.map(({ id, role, question }) => ({ id, office: role, question })),
+      });
+    } catch {
+      event.preventDefault();
+      setTrackerNotice("This browser could not prepare the sample transfer.");
+    }
+  }
 
   function invalidateAssessment() {
     onEdit();
@@ -122,6 +158,7 @@ export default function AssessmentForm({
     "",
     "Assessment",
     `System disposition: ${disposition.label}`,
+    ...(showTrackerHandoff && clauseVersion.trim() ? [`Sample clause version: ${clauseVersion.trim()}`] : []),
     `Reason for recommendation: ${disposition.reason}`,
     ...checks.flatMap(([, name], index) => [
       `${name}: ${results[index].rating} — ${results[index].reason.trim()}`,
@@ -187,6 +224,7 @@ ${officialReferenceUrl(document, reference?.pdfPage)}`;
             </a></p>}
             {suggestion && !draft && <button className="proposal-button assessment-start" type="button"
               onClick={generateAssessment}>Generate assessment</button>}
+            {step === 1 && trackerHandoff}
           </header>
           {draft && <aside className="assessment-context" aria-labelledby="evidence-draft-heading">
             <h3 id="evidence-draft-heading">Evidence-based assessment</h3>
@@ -330,7 +368,7 @@ ${officialReferenceUrl(document, reference?.pdfPage)}`;
         </div>
       </section>
       <PositionForm step={step} sourceTitle={source.title} assessmentText={assessmentText}
-        trackerUrl={trackerDemo && source.sourceUrl ? `/consultation-tracker/?clause=${encodeURIComponent(source.id)}` : undefined}
+        trackerHandoff={step === 2 ? trackerHandoff : undefined}
         disposition={disposition} obligationReview={draft?.obligationReview} consultation={consultation}
         consultationRating={consultationRating} onStep={onStep}
         onSuccess={() => onPositionReady(true)}

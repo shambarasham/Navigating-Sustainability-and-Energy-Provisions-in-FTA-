@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import type { FormEvent } from "react";
+import type { FormEvent, ReactNode } from "react";
 import BriefingNote from "./briefing-note";
 import type { AssessmentStep } from "./assessment-workflow";
 import type { ObligationReview, SystemDisposition } from "./assessment-draft";
@@ -29,7 +29,7 @@ type ConsultationField = (typeof consultationFields)[number][0];
 export default function PositionForm({
   step,
   sourceTitle,
-  trackerUrl,
+  trackerHandoff,
   assessmentText,
   disposition,
   obligationReview,
@@ -41,7 +41,7 @@ export default function PositionForm({
 }: {
   step: AssessmentStep;
   sourceTitle: string;
-  trackerUrl?: string;
+  trackerHandoff?: ReactNode;
   assessmentText: string;
   disposition: SystemDisposition;
   obligationReview?: ObligationReview;
@@ -118,7 +118,7 @@ ${url}`),
     <section className="workflow-panel position-draft" aria-labelledby="position-heading" hidden={step !== 2}>
       <h2 ref={heading} id="position-heading" tabIndex={-1}>Draft a position</h2>
       <p>{sourceTitle}</p>
-      {trackerUrl && <p><a href={trackerUrl} target="_blank" rel="noopener">Open sample consultation tracker for this clause</a></p>}
+      {trackerHandoff}
       <div className="system-disposition">
         <strong>System disposition</strong> <span data-rating={disposition.status}>{disposition.label}</span>
         <p>{disposition.reason}</p>

@@ -11,9 +11,19 @@ export type FollowUp = {
   status: typeof followUpStatuses[number];
 };
 
+export type AssessmentRating = "Amber" | "Red";
+
+export type AssessmentTransfer = {
+  clauseId: string;
+  version: string;
+  rating: AssessmentRating;
+  suggestions: { id: string; office: string; question: string }[];
+};
+
 export type ClauseReview = {
   clauseId: string;
   version: string;
+  assessmentRating?: AssessmentRating;
   assignedToInvitedOfficer: boolean;
   followUps: FollowUp[];
   legal: {
@@ -110,4 +120,21 @@ export function reviewForRole(next: ClauseReview, stored: ClauseReview | undefin
     return { ...next, legal: stored?.legal ?? emptyReview(next.clauseId, next.version).legal };
   }
   return next;
+}
+
+export function draftFromAssessment(assessment: AssessmentTransfer, existing?: ClauseReview): ClauseReview {
+  const review = existing?.clauseId === assessment.clauseId && existing.version.trim() === assessment.version.trim()
+    ? existing : emptyReview(assessment.clauseId, assessment.version.trim());
+  const followUps = [...review.followUps];
+  const ids = new Set(followUps.map(({ id }) => id));
+
+  for (const { id, office, question } of assessment.suggestions) {
+    const followUpId = `assessment-${encodeURIComponent(id)}`;
+    if (ids.has(followUpId)) continue;
+    if (followUps.some((item) => item.office.trim() === office.trim() && item.question.trim() === question.trim())) continue;
+    ids.add(followUpId);
+    followUps.push({ ...emptyFollowUp(followUpId), office, question });
+  }
+
+  return { ...review, assessmentRating: assessment.rating, followUps };
 }

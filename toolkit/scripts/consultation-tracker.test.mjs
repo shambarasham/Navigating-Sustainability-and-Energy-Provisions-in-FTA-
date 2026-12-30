@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import {
-  canViewReview, emptyFollowUp, emptyReview, overdueCount, pendingCount, reviewForRole, reviewProblem, upsertReview,
+  canViewReview, draftFromAssessment, emptyFollowUp, emptyReview, overdueCount, pendingCount, reviewForRole, reviewProblem, upsertReview,
 } from "../app/consultation-tracker/model.ts";
 
 test("AGC verification requires a separate official reference, issuer and valid past or present date", () => {
@@ -68,4 +68,52 @@ test("only the simulated legal liaison can record or replace an AGC verification
   assert.equal(reviewForRole(signedOff, draft, "PETRA officer").legal.status, "Not sent to AGC");
   assert.equal(reviewForRole(draft, signedOff, "PETRA officer").legal.status, "Verified by AGC");
   assert.equal(reviewForRole(signedOff, draft, "PETRA legal liaison").legal.status, "Verified by AGC");
+});
+
+test("an assessment carries its version, rating, offices and suggested questions into a sample record", () => {
+  const assessment = {
+    clauseId: "australia-eu-18-6",
+    version: " Sample climate draft ",
+    rating: "Amber",
+    suggestions: [{ id: "climate", office: "NRES Climate Change Division", question: "Which NDC measures apply?" }],
+  };
+  const draft = draftFromAssessment(assessment);
+  assert.equal(draft.clauseId, assessment.clauseId);
+  assert.equal(draft.version, "Sample climate draft");
+  assert.equal(draft.assessmentRating, "Amber");
+  assert.deepEqual(draft.followUps, [{
+    ...emptyFollowUp("assessment-climate"),
+    office: "NRES Climate Change Division",
+    question: "Which NDC measures apply?",
+  }]);
+  assert.equal(draft.legal.status, "Not sent to AGC");
+});
+
+test("reimporting the same version preserves replies, sources and verification while adding new Red guidance", () => {
+  const initial = {
+    clauseId: "meepa-12-9",
+    version: "Sample draft v2",
+    rating: "Amber",
+    suggestions: [{ id: "timber", office: "Timber office", question: "How is origin verified?" }],
+  };
+  const stored = draftFromAssessment(initial);
+  Object.assign(stored.followUps[0], { status: "Reply received", reply: "Sample reply", source: "Sample source" });
+  stored.assignedToInvitedOfficer = true;
+  stored.legal = { status: "Verified by AGC", verifiedBy: "Sample reviewer", reference: "Sample letter", verifiedOn: "2026-12-28" };
+  const escalation = {
+    ...initial,
+    rating: "Red",
+    suggestions: [...initial.suggestions, { id: "red-legal-review", office: "AGC", question: "Which wording conflicts?" }],
+  };
+  const result = draftFromAssessment(escalation, stored);
+  assert.equal(result.assessmentRating, "Red");
+  assert.equal(result.followUps.length, 2);
+  assert.deepEqual(result.followUps[0], stored.followUps[0]);
+  assert.deepEqual(result.legal, stored.legal);
+  assert.equal(result.assignedToInvitedOfficer, true);
+  assert.equal(draftFromAssessment(escalation, result).followUps.length, 2);
+  const revised = draftFromAssessment({ ...escalation, version: "Sample draft v3" }, stored);
+  assert.equal(revised.legal.status, "Not sent to AGC");
+  assert.equal(revised.followUps[0].reply, "");
+  assert.equal(revised.followUps[0].source, "");
 });

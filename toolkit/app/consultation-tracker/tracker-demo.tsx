@@ -3,11 +3,12 @@
 import { useEffect, useState } from "react";
 import type { FormEvent } from "react";
 import {
-  canViewReview, demoRoles, emptyFollowUp, emptyReview, followUpStatuses, legalStatuses, overdueCount, pendingCount,
+  canViewReview, demoRoles, draftFromAssessment, emptyFollowUp, emptyReview, followUpStatuses, legalStatuses, overdueCount, pendingCount,
   reviewForRole, reviewKey, reviewProblem, upsertReview,
 } from "./model";
 import type { ClauseReview, DemoRole, FollowUp } from "./model";
 import { sampleReviews } from "./samples";
+import { discardAssessmentTransfer, readAssessmentTransfer } from "./assessment-transfer";
 
 type Clause = { id: string; agreement: string; article: string; title: string };
 const demoKey = "fta-toolkit-consultation-demo-v1";
@@ -47,6 +48,7 @@ export default function TrackerDemo({ entries }: { entries: Clause[] }) {
   const [filter, setFilter] = useState<Filter>("All records");
   const [draft, setDraft] = useState<ClauseReview>(() => emptyReview("", ""));
   const [notice, setNotice] = useState("");
+  const [handoff, setHandoff] = useState<{ token: string; baseline: string | undefined }>();
   const today = todayInMalaysia();
   const invited = role === "Invited ministry officer";
   const liaison = role === "PETRA legal liaison";
@@ -57,9 +59,23 @@ export default function TrackerDemo({ entries }: { entries: Clause[] }) {
       const initial = saved ? JSON.parse(saved) as ClauseReview[] : sampleReviews(today);
       if (!saved) localStorage.setItem(demoKey, JSON.stringify(initial));
       setReviews(initial);
-      const clauseId = new URLSearchParams(window.location.search).get("clause");
-      if (clauseId && entries.some(({ id }) => id === clauseId)) {
-        setDraft(initial.find((review) => review.clauseId === clauseId) ?? emptyReview(clauseId, ""));
+      const params = new URLSearchParams(window.location.search);
+      const token = params.get("assessment");
+      if (token) {
+        const assessment = readAssessmentTransfer(token);
+        if (assessment && entries.some(({ id }) => id === assessment.clauseId)) {
+          const existing = initial.find((review) => reviewKey(review) === reviewKey(assessment));
+          setDraft(draftFromAssessment(assessment, existing));
+          setHandoff({ token, baseline: JSON.stringify(existing) });
+          document.getElementById("tracker-editor")?.focus();
+        } else {
+          setNotice("This sample assessment transfer is unavailable. Open it again from the assessment.");
+        }
+      } else {
+        const clauseId = params.get("clause");
+        if (clauseId && entries.some(({ id }) => id === clauseId)) {
+          setDraft(initial.find((review) => review.clauseId === clauseId) ?? emptyReview(clauseId, ""));
+        }
       }
     } catch {
       setNotice("Saved preview records could not be read.");
@@ -67,6 +83,12 @@ export default function TrackerDemo({ entries }: { entries: Clause[] }) {
       setReady(true);
     }
   }, [entries, today]);
+
+  function clearHandoff() {
+    if (!handoff) return;
+    discardAssessmentTransfer(handoff.token);
+    setHandoff(undefined);
+  }
 
   function changeFollowUp(id: string, patch: Partial<FollowUp>) {
     setDraft((previous) => ({
@@ -90,6 +112,10 @@ export default function TrackerDemo({ entries }: { entries: Clause[] }) {
       const latest = JSON.parse(localStorage.getItem(demoKey) ?? "[]") as ClauseReview[];
       const nextDraft = { ...draft, version: draft.version.trim() };
       const stored = latest.find((review) => reviewKey(review) === reviewKey(nextDraft));
+      if (handoff && JSON.stringify(stored) !== handoff.baseline) {
+        setNotice("This record changed in another tab. Reopen the transfer before saving so the latest replies are included.");
+        return;
+      }
       const review = reviewForRole(nextDraft, stored, role);
       if (!review) {
         setNotice("Open the assigned sample record before saving a reply.");
@@ -104,6 +130,7 @@ export default function TrackerDemo({ entries }: { entries: Clause[] }) {
       localStorage.setItem(demoKey, JSON.stringify(next));
       setReviews(next);
       setDraft(review);
+      clearHandoff();
       setNotice("Sample record saved.");
     } catch {
       setNotice("The browser could not save the sample record.");
@@ -122,6 +149,7 @@ export default function TrackerDemo({ entries }: { entries: Clause[] }) {
         <h2 id="tracker-records">Consultation records</h2>
         <div className="tracker-controls">
           <label>Sample role<select aria-label="Sample role" value={role} onChange={(event) => {
+            clearHandoff();
             setRole(event.target.value as DemoRole);
             setDraft(emptyReview("", ""));
             setNotice("");
@@ -137,13 +165,15 @@ export default function TrackerDemo({ entries }: { entries: Clause[] }) {
           </select></label>
         </div>
         {visible.length ? <div className="tracker-table"><table>
-          <thead><tr><th>Clause and version</th><th>Open</th><th>Overdue</th><th>Legal review</th><th>Record</th></tr></thead>
+          <thead><tr><th>Clause and version</th><th>Assessment</th><th>Open</th><th>Overdue</th><th>Legal review</th><th>Record</th></tr></thead>
           <tbody>{visible.map(({ review, clause }) => <tr key={reviewKey(review)}>
             <td>{clause.agreement} · Article {clause.article} · {review.version}</td>
+            <td>{review.assessmentRating ? <span data-rating={review.assessmentRating}>{review.assessmentRating}</span> : "—"}</td>
             <td>{pendingCount(review)}</td>
             <td>{overdueCount(review, today)}</td>
             <td>{review.legal.status}</td>
             <td><button type="button" onClick={() => {
+              clearHandoff();
               setDraft(review);
               setNotice("");
               document.getElementById("tracker-editor")?.focus();
@@ -155,9 +185,13 @@ export default function TrackerDemo({ entries }: { entries: Clause[] }) {
         <h2 id="tracker-editor" tabIndex={-1}>Edit consultation record</h2>
         <p>{invited ? "Open an assigned sample record to enter a reply and source." :
           "Give a revised clause a new version to keep its AGC review history separate."}</p>
+        {handoff && <p>Version, rating and suggested follow-ups were brought over from the assessment. Review them before saving.</p>}
+        {draft.assessmentRating && <p className="system-disposition">
+          <strong>Assessment follow-up rating</strong> <span data-rating={draft.assessmentRating}>{draft.assessmentRating}</span>
+        </p>}
         {(!invited || draft.clauseId) && <form onSubmit={saveReview}>
           <div className="tracker-controls">
-            <label>Clause<select aria-label="Clause" value={draft.clauseId} required disabled={invited}
+            <label>Clause<select aria-label="Clause" value={draft.clauseId} required disabled={invited || !!handoff}
               onChange={(event) => { setDraft(emptyReview(event.target.value, "")); setNotice(""); }}>
               <option value="">Choose a clause</option>
               {agreements.map((name) => <optgroup key={name} label={name}>
@@ -166,12 +200,17 @@ export default function TrackerDemo({ entries }: { entries: Clause[] }) {
                 )}
               </optgroup>)}
             </select></label>
-            <label>Clause version<input required disabled={invited} maxLength={100} value={draft.version} placeholder="e.g. Sample draft v2"
+            <label>Clause version<input required readOnly={invited || !!handoff} maxLength={100} value={draft.version} placeholder="e.g. Sample draft v2"
               onChange={(event) => {
                 const version = event.target.value;
                 setDraft((previous) => {
                   const existing = reviews.find((review) => reviewKey(review) === reviewKey({ clauseId: previous.clauseId, version }));
-                  return existing ?? { ...previous, version, legal: emptyReview(previous.clauseId, version).legal };
+                  return existing ?? {
+                    ...emptyReview(previous.clauseId, version),
+                    followUps: previous.followUps.map(({ id, office, question }) => ({
+                      ...emptyFollowUp(id), office, question,
+                    })),
+                  };
                 });
               }} /></label>
           </div>
