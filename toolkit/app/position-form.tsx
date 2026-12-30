@@ -6,7 +6,7 @@ import BriefingNote from "./briefing-note";
 import type { AssessmentStep } from "./assessment-workflow";
 import type { ObligationReview, SystemDisposition } from "./assessment-draft";
 import ConsultationGuidance from "./consultation";
-import type { ConsultationItems } from "./consultation";
+import type { ConsultationItems, ConsultationRating } from "./consultation";
 import ObligationEvidence from "./obligation-evidence";
 
 const fields = [
@@ -33,6 +33,7 @@ export default function PositionForm({
   disposition,
   obligationReview,
   consultation,
+  consultationRating,
   onEdit,
   onStep,
   onSuccess,
@@ -43,6 +44,7 @@ export default function PositionForm({
   disposition: SystemDisposition;
   obligationReview?: ObligationReview;
   consultation: ConsultationItems;
+  consultationRating?: ConsultationRating;
   onEdit: () => void;
   onStep: (step: AssessmentStep) => void;
   onSuccess: () => void;
@@ -90,11 +92,12 @@ export default function PositionForm({
     });
     const consultationText = consultation.length ? [
       "", "Consultation and follow-up",
-      ...consultation.flatMap(({ id, role, action, scope, basis, mandateUrl, contactUrl, question }) => [
-        "", role, action,
+      `Follow-up rating: ${consultationRating}`,
+      ...consultation.flatMap(({ id, finding, role, action, scope, references, contactUrl, question }) => [
+        "", ...(finding ? [finding] : []), role, action,
         ...(scope ? [`Scope: ${scope}`] : []),
-        ...(basis ? [`Basis for routing: ${basis}`] : []),
-        ...(mandateUrl ? [`Official guidance: ${mandateUrl}`] : []),
+        ...references.map(({ label, url }) => `Reference: ${label}
+${url}`),
         ...(contactUrl ? [`Official contact: ${contactUrl}`] : []),
         `Question to resolve: ${question}`,
         ...consultationFields.flatMap(([field, label]) => {
@@ -147,14 +150,14 @@ export default function PositionForm({
             </div>
           );
         })}
-        {consultation.length > 0 && <>
-          <ConsultationGuidance items={consultation} />
+        {consultationRating && <>
+          <ConsultationGuidance items={consultation} rating={consultationRating} />
           <section className="consultation-record" aria-label="Record consultation">
             <h3>Record consultation</h3>
             <p>Add replies and sources as they become available. The briefing note shows any follow-up still pending.</p>
-            {consultation.map(({ id, role }, index) => (
+            {consultation.map(({ id, finding, role }, index) => (
               <fieldset className="proposal-topics" key={id}>
-                <legend>{role}</legend>
+                <legend>{finding ? `${finding} · ${role}` : role}</legend>
                 {consultationFields.map(([field, label]) => {
                   const inputId = `consultation-${index}-${field}`;
                   return <div className="position-field" key={field}>

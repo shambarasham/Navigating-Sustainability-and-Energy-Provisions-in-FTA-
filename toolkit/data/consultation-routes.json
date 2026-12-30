@@ -1,0 +1,1327 @@
+{
+  "offices": {
+    "electricity": {
+      "role": "PETRA · Electricity Supply Division (Bahagian Bekalan Elektrik)",
+      "contactUrl": "https://www.petra.gov.my/v2/directory?search_dept=bbe",
+      "contactLabel": "PETRA Electricity Supply Division directory"
+    },
+    "sustainable": {
+      "role": "PETRA · Sustainable Energy Division (Bahagian Tenaga Lestari)",
+      "contactUrl": "https://www.petra.gov.my/v2/directory?search_dept=btl",
+      "contactLabel": "PETRA Sustainable Energy Division directory"
+    },
+    "stElectric": {
+      "role": "Suruhanjaya Tenaga · electricity regulation",
+      "contactUrl": "https://www.st.gov.my/contact-us/who-to-contact",
+      "contactLabel": "Energy Commission contact directory"
+    },
+    "stTariff": {
+      "role": "Suruhanjaya Tenaga · electricity tariff team",
+      "contactUrl": "https://www.st.gov.my/contact-us/who-to-contact",
+      "contactLabel": "Energy Commission contact directory"
+    },
+    "stGas": {
+      "role": "Suruhanjaya Tenaga · gas regulation",
+      "contactUrl": "https://www.st.gov.my/contact-us/who-to-contact",
+      "contactLabel": "Energy Commission contact directory"
+    },
+    "ecos": {
+      "role": "Energy Commission of Sabah (ECoS)",
+      "contactUrl": "https://ecos.gov.my/content/contact-details",
+      "contactLabel": "ECoS official contact"
+    },
+    "sarElectric": {
+      "role": "Sarawak Ministry of Utility and Telecommunication · Electricity Supply Division",
+      "contactUrl": "https://mut.sarawak.gov.my/web/subpage/webpage_view/47",
+      "contactLabel": "Sarawak Electricity Supply Division official page"
+    },
+    "sarGas": {
+      "role": "Sarawak Ministry of Utility and Telecommunication · Gas Distribution Division",
+      "contactUrl": "https://mut.sarawak.gov.my/web/subpage/webpage_view/97",
+      "contactLabel": "Sarawak Gas Distribution Division official page"
+    },
+    "seda": {
+      "role": "SEDA Malaysia · feed-in tariff administration",
+      "contactUrl": "https://www.seda.gov.my/misc/contact/",
+      "contactLabel": "SEDA official contact"
+    },
+    "agc": {
+      "role": "Attorney General’s Chambers (AGC) · through the lead ministry’s legal adviser",
+      "contactUrl": "https://lom.agc.gov.my/contact.php?language=BI",
+      "contactLabel": "AGC official contact"
+    },
+    "miti": {
+      "role": "MITI · Strategic Negotiations Division",
+      "contactUrl": "https://www.miti.gov.my/edirectory/member_list/26/4",
+      "contactLabel": "MITI Strategic Negotiations Division directory"
+    },
+    "climate": {
+      "role": "NRES · Climate Change Division",
+      "contactUrl": "https://www.nres.gov.my/ms-my/Mengenai/MaklumatBahagian/Pages/default.aspx",
+      "contactLabel": "NRES division directory"
+    },
+    "mineral": {
+      "role": "NRES · Mineral and Geoscience Division",
+      "contactUrl": "https://www.nres.gov.my/ms-my/Mengenai/MaklumatBahagian/Pages/default.aspx",
+      "contactLabel": "NRES division directory"
+    },
+    "environment": {
+      "role": "NRES · Environmental Management Division",
+      "contactUrl": "https://www.nres.gov.my/ms-my/Mengenai/MaklumatBahagian/Pages/default.aspx",
+      "contactLabel": "NRES division directory"
+    },
+    "biodiversity": {
+      "role": "NRES · Biodiversity and Forestry Management Division",
+      "contactUrl": "https://www.nres.gov.my/ms-my/Mengenai/MaklumatBahagian/Pages/default.aspx",
+      "contactLabel": "NRES division directory"
+    },
+    "nresInternational": {
+      "role": "NRES · Strategic Planning and International Relations Division",
+      "contactUrl": "https://www.nres.gov.my/ms-my/Mengenai/MaklumatBahagian/Pages/default.aspx",
+      "contactLabel": "NRES division directory"
+    },
+    "landPolicy": {
+      "role": "NRES · Land, Survey and Geospatial Division",
+      "contactUrl": "https://www.nres.gov.my/ms-my/Mengenai/MaklumatBahagian/Pages/default.aspx",
+      "contactLabel": "NRES division directory"
+    },
+    "jmg": {
+      "role": "Department of Mineral and Geoscience Malaysia (JMG) · mining regulation",
+      "contactUrl": "https://www.jmg.gov.my/en/senior-management.html",
+      "contactLabel": "JMG management and branch directory"
+    },
+    "mpm": {
+      "role": "PETRONAS · Malaysia Petroleum Management (MPM)",
+      "contactUrl": "https://www.petronas.com/global-directory-contact-us",
+      "contactLabel": "PETRONAS official directory"
+    },
+    "doeEia": {
+      "role": "Department of Environment (DOE) · Assessment Division",
+      "contactUrl": "https://www.doe.gov.my/direktori-jabatan-alam-sekitar/direktori-bahagian-penilaian/",
+      "contactLabel": "DOE Assessment Division directory"
+    },
+    "doe": {
+      "role": "Department of Environment (DOE) · relevant programme or enforcement office",
+      "contactUrl": "https://www.doe.gov.my/direktori-jabatan-alam-sekitar/",
+      "contactLabel": "DOE directory"
+    },
+    "sabEia": {
+      "role": "Sabah Environment Protection Department (EPD) · environmental assessment",
+      "contactUrl": "https://epd.sabah.gov.my/v3/contact-us/",
+      "contactLabel": "Sabah EPD official contact"
+    },
+    "nreb": {
+      "role": "Sarawak Natural Resources and Environment Board (NREB)",
+      "contactUrl": "https://www.nreb.gov.my/web/subpage/webpage_view/511",
+      "contactLabel": "NREB official contact"
+    },
+    "dosh": {
+      "role": "Department of Occupational Safety and Health (DOSH) · Offshore Section",
+      "contactUrl": "https://staff.dosh.gov.my/",
+      "contactLabel": "DOSH staff directory"
+    },
+    "marine": {
+      "role": "Marine Department Malaysia · headquarters",
+      "contactUrl": "https://www.marine.gov.my/direktori-jlm/ibu-pejabat-laut/",
+      "contactLabel": "Marine Department headquarters directory"
+    },
+    "jakoa": {
+      "role": "Department of Orang Asli Development (JAKOA) · relevant land and state office",
+      "contactUrl": "https://jakoa.gov.my/direktori/",
+      "contactLabel": "JAKOA staff directory"
+    },
+    "sabLand": {
+      "role": "Sabah Lands and Surveys Department · relevant district land office",
+      "contactUrl": "https://www.jtu.sabah.gov.my/homepage/contact-us.html",
+      "contactLabel": "Sabah Lands and Surveys official contact"
+    },
+    "sarLand": {
+      "role": "Sarawak Land and Survey Department · relevant divisional land office",
+      "contactUrl": "https://landsurvey.sarawak.gov.my/web/subpage/webpage_view/1475",
+      "contactLabel": "Sarawak Land and Survey official contact"
+    },
+    "mosti": {
+      "role": "MOSTI · Fund Division (Bahagian Dana)",
+      "contactUrl": "https://direktori.mosti.gov.my/directorystaff/list.php?deptvar=50",
+      "contactLabel": "MOSTI Fund Division directory"
+    },
+    "myipo": {
+      "role": "Intellectual Property Corporation of Malaysia (MyIPO) · patents",
+      "contactUrl": "https://www.myipo.gov.my/directory/",
+      "contactLabel": "MyIPO directory"
+    },
+    "customs": {
+      "role": "Royal Malaysian Customs Department · headquarters customs division",
+      "contactUrl": "https://www.customs.gov.my/ms/korporat/bahagian/bahagian-perkhidmatan-teknik?catid=14%3Ahubungi-kami&id=55%3Adirektori&view=article",
+      "contactLabel": "Customs official directory"
+    },
+    "biofuel": {
+      "role": "Ministry of Plantation and Commodities (KPK) · Biomass and Biofuel Division",
+      "contactUrl": "https://edirektori.kpk.gov.my/edirektori/publik/senarai_staf.php?s_bahagian_id=20&t_pekerjaPage=1",
+      "contactLabel": "KPK Biomass and Biofuel Division directory"
+    },
+    "jtk": {
+      "role": "Department of Labour Peninsular Malaysia (JTKSM) · labour standards and enforcement",
+      "contactUrl": "https://jtksm.mohr.gov.my/ms/hubungi-kami/alamat-ibu-pejabat-dan-cawangan?field_kategori_target_id=27",
+      "contactLabel": "JTKSM headquarters and offices directory"
+    },
+    "kesuma": {
+      "role": "Ministry of Human Resources (KESUMA) · International Division",
+      "contactUrl": "https://directory.mohr.gov.my/department/2",
+      "contactLabel": "KESUMA International Division directory"
+    },
+    "wildlife": {
+      "role": "Department of Wildlife and National Parks (PERHILITAN) · wildlife trade",
+      "contactUrl": "https://www.wildlife.gov.my/direktori/",
+      "contactLabel": "PERHILITAN directory"
+    },
+    "fisheries": {
+      "role": "Department of Fisheries Malaysia · marine fisheries licensing",
+      "contactUrl": "https://www.dof.gov.my/hubungi-kami/lokasi-pejabat-perikanan-negeri/",
+      "contactLabel": "Department of Fisheries state office directory"
+    },
+    "bheuu": {
+      "role": "Legal Affairs Division (BHEUU), Prime Minister’s Department · business and human rights",
+      "contactUrl": "https://www.bheuu.gov.my/hubungi-kami/direktori-pegawai",
+      "contactLabel": "BHEUU staff directory"
+    },
+    "timber": {
+      "role": "Malaysian Timber Industry Board (MTIB) · licensing and enforcement",
+      "contactUrl": "https://www.mtib.gov.my/direktori.html",
+      "contactLabel": "MTIB staff directory"
+    },
+    "palm": {
+      "role": "Malaysian Palm Oil Board (MPOB) · Licensing and Enforcement Division",
+      "contactUrl": "https://staffdirectory.mpob.gov.my/bahagian-pelesenan-dan-penguatkuasaan/pejabat-pengarah-bahagian",
+      "contactLabel": "MPOB division directory"
+    },
+    "plant": {
+      "role": "Department of Agriculture · Plant Biosecurity Division",
+      "contactUrl": "https://www.doa.gov.my/index.php/edirectory/edirectory_list/1",
+      "contactLabel": "Department of Agriculture divisions directory"
+    }
+  },
+  "sources": {
+    "powers": {
+      "label": "Federal Constitution, Article 74 and Ninth Schedule (Federal List item 8(j) and State List item 2(c), subject to the qualifications there)",
+      "url": "https://jac.gov.my/sites/default/files/documents/Federal%20Constitution.pdf"
+    },
+    "legal": {
+      "label": "Federal Constitution, Article 145(2), federal legal advice",
+      "url": "https://jac.gov.my/sites/default/files/documents/Federal%20Constitution.pdf#page=117"
+    },
+    "electric": {
+      "label": "Electricity Supply Act 1990 (Act 447), sections 2, 9 and 50C",
+      "url": "https://st.gov.my/sites/default/files/2026-02/Act-447---Electricity-Supply-Act-1990.pdf"
+    },
+    "tariff": {
+      "label": "Electricity Supply Act 1990 (Act 447), sections 26 and 50C, and the 2025 Peninsular IBR tariff guidelines",
+      "url": "https://www.st.gov.my/pricing/electricity-pricing-framework/incentive-based-regulation-ibr"
+    },
+    "gasDefs": {
+      "label": "Gas Supply Act 1993 (Act 501), section 2 (definitions)",
+      "url": "https://www.st.gov.my/sites/default/files/2026-02/Act-501---Gas-Supply-Act-1993.pdf"
+    },
+    "gasPrice": {
+      "label": "Gas Supply Act 1993 (Act 501), section 13(1)(b), (4) and (5), where applicable",
+      "url": "https://www.st.gov.my/sites/default/files/2026-02/Act-501---Gas-Supply-Act-1993.pdf"
+    },
+    "gasAccess": {
+      "label": "Gas Supply Act 1993 (Act 501), sections 13–15 (tariffs, facility access and exceptions)",
+      "url": "https://www.st.gov.my/sites/default/files/2026-02/Act-501---Gas-Supply-Act-1993.pdf"
+    },
+    "gasReg": {
+      "label": "Gas Supply Act 1993 (Act 501), section 4(1)(b) and (e) (functions relating to access and regulatory instruments)",
+      "url": "https://www.st.gov.my/sites/default/files/2026-02/Act-501---Gas-Supply-Act-1993.pdf"
+    },
+    "commission": {
+      "label": "Energy Commission Act 2001 (Act 610), section 14 (functions)",
+      "url": "https://www.st.gov.my/contents/2020/AKTA/Act%20610%20-%20Energy%20Commission%20Act%202001.pdf"
+    },
+    "grid": {
+      "label": "Electricity Supply Act 1990 (Act 447), section 50C, and Peninsular Grid Code 2025, Main Code Part I IP.2.1–IP.2.3",
+      "url": "https://www.st.gov.my/contents/2025/gridcode/01-MainCode.pdf"
+    },
+    "gridRenew": {
+      "label": "Electricity Supply Act 1990 (Act 447), section 50C, and Peninsular Grid Code 2025, Additional Code CC.6.6.3.3",
+      "url": "https://www.st.gov.my/sites/default/files/2026-03/02-AddCode_compressed.pdf"
+    },
+    "re": {
+      "label": "Renewable Energy Act 2011 (Act 725), sections 13–15 (feed-in approval framework)",
+      "url": "https://www.seda.gov.my/pdfdownload/renewable-energy-act-2011-act-725-2/"
+    },
+    "sabElec": {
+      "label": "Sabah Electricity Supply Enactment 2024, sections 8 and 39 (licensing and tariff context)",
+      "url": "https://ecos.gov.my/sites/default/files/uploads/para/attachments/2024-02/Official%20Guideline%20on%20Electricity%20Licensing%20Under%20Section%208%20of%20the%20Enactment%20%282%29.pdf"
+    },
+    "sabGas": {
+      "label": "Sabah Gas Supply Enactment 2023, section 11 (tariffs and charges)",
+      "url": "https://sagc.sabah.gov.my/sites/default/files/law/Gas%20Supply%20Enactment%202023.pdf"
+    },
+    "sarElec": {
+      "label": "Sarawak Electricity Ordinance (Cap. 50), section 4A (tariffs)",
+      "url": "https://lawnet.sarawak.gov.my/lawnet_file/Ordinance/ORD_CAP.%2050%20Electricity%20LawNet%202024%20%281%29.pdf#page=15"
+    },
+    "sarGas": {
+      "label": "Sarawak Distribution of Gas Ordinance 2016 (Cap. 72), section 2 (scope and definitions); confirm any applicable pricing instrument",
+      "url": "https://lawnet.sarawak.gov.my/lawnet_file/Ordinance/ORD_Cap.%2072%20Distribution%20of%20Gas%20LawNet%202024%20-%201.pdf"
+    },
+    "mining": {
+      "label": "Mineral Development Act 1994 (Act 525), sections 10 and 12 (operational mining schemes)",
+      "url": "https://lom.agc.gov.my/ilims/upload/portal/akta/LOM/EN/Act%20525%20-%20Mineral%20Development%20Act%201994.pdf"
+    },
+    "minDefs": {
+      "label": "Mineral Development Act 1994 (Act 525), section 2 (definitions)",
+      "url": "https://lom.agc.gov.my/ilims/upload/portal/akta/LOM/EN/Act%20525%20-%20Mineral%20Development%20Act%201994.pdf"
+    },
+    "pda": {
+      "label": "Petroleum Development Act 1974 (Act 144), section 2 (upstream petroleum rights)",
+      "url": "https://lom.agc.gov.my/ilims/upload/portal/akta/LOM/EN/Act%20144.pdf"
+    },
+    "eia": {
+      "label": "Environmental Quality Act 1974 (Act 127), section 34A (prescribed activities)",
+      "url": "https://www.doe.gov.my/wp-content/uploads/2022/11/Environmental_Quality_Act_1974_-_ACT_127.pdf#page=36"
+    },
+    "eiaOrder": {
+      "label": "Environmental Quality (Prescribed Activities) (Environmental Impact Assessment) Order 2015, paragraphs 3–4 and First and Second Schedules",
+      "url": "https://eswis.doe.gov.my/helpDocs/No.4%20-%202015/Perintah-Kualiti-Alam-Sekeliling-Aktiviti-Yang-Ditetapkan-Eia-2015_EN.pdf"
+    },
+    "sabEia": {
+      "label": "Sabah Environment Protection Enactment 2002, section 12, and its prescribed-activity orders",
+      "url": "https://epd.sabah.gov.my/v3/wp-content/uploads/2022/11/Complaws.pdf#page=23"
+    },
+    "sarEia": {
+      "label": "Sarawak Natural Resources and Environment Ordinance (Cap. 84), section 11A, and the Prescribed Activities Order",
+      "url": "https://www.nreb.gov.my/web/subpage/webpage_view/162"
+    },
+    "osh": {
+      "label": "Occupational Safety and Health Act 1994 (Act 514), sections 15 and 32 (employer duties and notification)",
+      "url": "https://dosh.gov.my/wp-content/uploads/2026/01/JKKP_Akta-514_31Disember-2025_FINAL.pdf"
+    },
+    "floating": {
+      "label": "Marine Department Guideline for Offshore Floating Facilities, section 2.2 (regulatory responsibilities)",
+      "url": "https://www.marine.gov.my/jlm/wp-content/uploads/2023/03/dc868-goff.pdf"
+    },
+    "jakoa": {
+      "label": "Aboriginal Peoples Act 1954 (Act 134), sections 6–8 (areas, reserves and occupancy)",
+      "url": "https://pintu.instun.gov.my/pdf/tanah/6_-_AKTA_LAIN/4-AKTA_ORANG_ASLI/1-AKTA/Aboriginal_People_Act_1954.pdf"
+    },
+    "sabLand": {
+      "label": "Sabah Land Ordinance (Cap. 68), sections 13–15 (claims and customary rights)",
+      "url": "https://sagc.sabah.gov.my/sites/default/files/law/Land%20Ordinance%20%28Cap.68%29_1.pdf"
+    },
+    "sarLand": {
+      "label": "Sarawak Land Code (Cap. 81), section 5 (native customary rights)",
+      "url": "https://lawnet.sarawak.gov.my/lawnet_file/Ordinance/ORD_2025%20LANDCODE%20LAWNET%20%20%281%29.pdf#page=28"
+    },
+    "patent": {
+      "label": "Patents Act 1983 (Act 291), sections 18 and 20 (entitlement and employee or commissioned inventions)",
+      "url": "https://www.myipo.gov.my/wp-content/uploads/2016/08/Patents-Act-1983-Act-291.pdf"
+    },
+    "bio": {
+      "label": "Malaysian Biofuel Industry Act 2007 (Act 666), section 5 (licensable activities)",
+      "url": "https://mpi.gov.my/kpk/images/01-Bahagian/BBA/LICENCE_APPLICATION_GUIDELINE__ACT_666_BI.pdf#page=3"
+    },
+    "export": {
+      "label": "Customs Act 1967 (Act 235), section 31 (power to prohibit imports or exports); check the current order and tariff line",
+      "url": "https://www.customs.gov.my/en/pg/Customs%20Act/CUSTOMS%20ACT%201967-1.pdf#page=40"
+    },
+    "climatePolicy": {
+      "label": "National Policy on Climate Change 2.0, Strategic Thrust 5, Strategy 2, actions ST5S2KA1–KA2 (cooperation policy)",
+      "url": "https://www.nres.gov.my/ms-my/pustakamedia/Penerbitan/National%20Policy%20on%20Climate%20Change%202.0.pdf#page=76"
+    },
+    "netr": {
+      "label": "National Energy Transition Roadmap, Part 2, Hydrogen section and Exhibit 5.4 (policy context)",
+      "url": "https://ekonomi.gov.my/sites/default/files/2023-08/National%20Energy%20Transition%20Roadmap.pdf"
+    },
+    "rd": {
+      "label": "MOSTI Fund Division programme conditions and Integrated Funding System guidance (check the scheme and award terms)",
+      "url": "https://www.mosti.gov.my/bahagian-dana/"
+    },
+    "rebalancing": {
+      "label": "Australia–EU FTA comparator, Article 12.16 and Annex 12-C (treaty procedure)",
+      "url": "https://www.dfat.gov.au/sites/default/files/a-eu-fta-annex-12-c-annex-article-12_16-rebalancing.pdf"
+    }
+  },
+  "routes": {
+    "australia-eu-12-1": [
+      {
+        "id": "energy-objectives",
+        "finding": "Energy transition and electricity policy objectives",
+        "office": "sustainable",
+        "sources": [
+          "commission",
+          "netr"
+        ],
+        "question": "Which energy security, affordability and transition objectives should Malaysia reflect, and which approved targets or measures support them?"
+      },
+      {
+        "id": "climate-objectives",
+        "finding": "Net-zero and environmental objectives",
+        "office": "climate",
+        "sources": [
+          "climatePolicy"
+        ],
+        "question": "Which approved climate objectives can Malaysia cite, and what qualifications should apply to any new chapter objective?"
+      },
+      {
+        "id": "resource-objectives",
+        "finding": "Mineral development and safeguards",
+        "office": "mineral",
+        "sources": [
+          "mining",
+          "powers"
+        ],
+        "question": "Which mineral development and environmental safeguards should the objectives preserve, and which fall under state authority?"
+      }
+    ],
+    "australia-eu-12-2": [
+      {
+        "id": "mineral-powers",
+        "finding": "Federal and state mining powers",
+        "office": "landPolicy",
+        "sources": [
+          "powers",
+          "mining"
+        ],
+        "question": "Which land, prospecting and mineral decisions lie with the state or federal authority, and which state enactments should the treaty assessment cite?"
+      },
+      {
+        "id": "petroleum-powers",
+        "finding": "Upstream petroleum authority",
+        "office": "mpm",
+        "sources": [
+          "pda",
+          "powers"
+        ],
+        "question": "Which permissions apply to the proposed onshore or offshore area, and which federal and state instruments or approvals should be checked?"
+      }
+    ],
+    "australia-eu-12-3": [
+      {
+        "id": "energy-definitions",
+        "finding": "Electricity, gas and network definitions",
+        "office": "stElectric",
+        "sources": [
+          "electric",
+          "gasDefs"
+        ],
+        "question": "Which Malaysian statutory definitions and network boundaries align with Article 12.3, and which isolated systems, licences or installations need separate treatment?"
+      },
+      {
+        "id": "mineral-definitions",
+        "finding": "Resources and tariff classification in Annex 12-A",
+        "office": "jmg",
+        "sources": [
+          "minDefs",
+          "export"
+        ],
+        "question": "Which minerals and processed products match the Annex 12-A descriptions and HS codes, and which classifications should Customs confirm?"
+      }
+    ],
+    "australia-eu-12-4": [
+      {
+        "id": "tariff-facts",
+        "finding": "Peninsular electricity tariff publication and application",
+        "office": "stTariff",
+        "sources": [
+          "tariff"
+        ],
+        "question": "Which final-customer decisions, methodologies and schedules are published? Please identify customer categories, publication links and any differentiated terms.",
+        "scope": "Peninsular Malaysia, within the 2025 IBR guidelines’ coverage."
+      },
+      {
+        "id": "tariff-policy",
+        "finding": "Electricity tariff policy choices",
+        "office": "electricity",
+        "sources": [
+          "tariff"
+        ],
+        "question": "Which tariff policy choices or customer categories should PETRA preserve, and what clarification should Malaysia seek?"
+      },
+      {
+        "id": "tariff-legal",
+        "finding": "National treatment and applicable exceptions",
+        "office": "agc",
+        "sources": [
+          "legal",
+          "tariff",
+          "gasPrice"
+        ],
+        "question": "Do the proposed national-treatment and publication requirements cover each identified measure, and is a clarification, exception or reservation needed?"
+      },
+      {
+        "id": "gas-retail",
+        "finding": "Final-customer natural gas tariffs",
+        "office": "stGas",
+        "sources": [
+          "gasPrice"
+        ],
+        "question": "Which retail gas prices are regulated, how are approved tariffs published and applied, and which network charges should be assessed separately?",
+        "scope": "Where Act 501 applies. Check Sabah and Sarawak separately."
+      },
+      {
+        "id": "sabah-pricing",
+        "finding": "Sabah electricity and onshore gas prices",
+        "office": "ecos",
+        "sources": [
+          "sabElec",
+          "sabGas"
+        ],
+        "question": "Which prices for final customers are regulated and published under each enactment, and how are categories and exceptions applied?"
+      },
+      {
+        "id": "sarawak-electricity-pricing",
+        "finding": "Sarawak electricity prices",
+        "office": "sarElectric",
+        "sources": [
+          "sarElec"
+        ],
+        "question": "Which tariff determinations, customer classes and special agreements are governed by section 4A, and which decisions and criteria are public?"
+      },
+      {
+        "id": "sarawak-gas-pricing",
+        "finding": "Sarawak gas prices",
+        "office": "sarGas",
+        "sources": [
+          "sarGas"
+        ],
+        "question": "Which final-customer prices, if any, are regulated in Sarawak, and what current provisions govern publication and treatment of customer classes?"
+      }
+    ],
+    "australia-eu-12-5": [
+      {
+        "id": "mineral-authorisations",
+        "finding": "Mining approval, publication and review",
+        "office": "jmg",
+        "sources": [
+          "mining",
+          "powers"
+        ],
+        "question": "Which agency approves the mineral tenement and the operational mining scheme, and where are criteria, timeframes, refusal reasons and review procedures published?"
+      },
+      {
+        "id": "upstream-authorisations",
+        "finding": "Petroleum application terms and review",
+        "office": "mpm",
+        "sources": [
+          "pda"
+        ],
+        "question": "Which upstream authorisation and area availability rules apply, what application information can be published or provided on request, and how are refusals reviewed?"
+      },
+      {
+        "id": "licensing-exceptions",
+        "finding": "Treaty treatment of licensing conditions and preferences",
+        "office": "agc",
+        "sources": [
+          "legal",
+          "powers"
+        ],
+        "question": "Which identified licensing conditions or preferences would require a reservation or clarification under the proposed text and its investment and services cross-references?"
+      }
+    ],
+    "australia-eu-12-6": [
+      {
+        "id": "federal-eia",
+        "finding": "Federal EIA thresholds, participation and outcomes",
+        "office": "doeEia",
+        "sources": [
+          "eia",
+          "eiaOrder"
+        ],
+        "question": "Which Annex 12-B activities match federal schedules and thresholds, what participation and publication rules apply to each, and which activities need separate state verification?"
+      },
+      {
+        "id": "sabah-eia",
+        "finding": "Sabah EIA thresholds and procedure",
+        "office": "sabEia",
+        "sources": [
+          "sabEia"
+        ],
+        "question": "Which current Sabah order and thresholds apply to each Annex 12-B activity, and how are consultation and assessment outcomes documented?"
+      },
+      {
+        "id": "sarawak-eia",
+        "finding": "Sarawak EIA thresholds and procedure",
+        "office": "nreb",
+        "sources": [
+          "sarEia"
+        ],
+        "question": "Which current Sarawak prescribed activities, thresholds and participation and publication procedures cover the proposed projects?"
+      }
+    ],
+    "australia-eu-12-7": [
+      {
+        "id": "offshore-safety",
+        "finding": "Major accident prevention and incident notification",
+        "office": "dosh",
+        "sources": [
+          "osh"
+        ],
+        "question": "Which current duties, reporting timelines and safety arrangements apply to fixed and floating offshore facilities, and which authorities receive or investigate reports?"
+      },
+      {
+        "id": "marine-safety",
+        "finding": "Floating facilities and cross-agency response",
+        "office": "marine",
+        "sources": [
+          "floating"
+        ],
+        "question": "Which maritime safety, emergency response and pollution reporting duties apply to the facility types in scope, and which lead and supporting authorities should be involved?"
+      }
+    ],
+    "australia-eu-12-8": [
+      {
+        "id": "orang-asli",
+        "finding": "Orang Asli land and consultation in Peninsular Malaysia",
+        "office": "jakoa",
+        "sources": [
+          "jakoa"
+        ],
+        "question": "Which current land and consultation measures should a Malaysian counterpart clause protect, and which community representatives and state land offices should be involved?"
+      },
+      {
+        "id": "sabah-customary",
+        "finding": "Sabah native customary rights",
+        "office": "sabLand",
+        "sources": [
+          "sabLand"
+        ],
+        "question": "How are native customary claims identified and resolved, and what project approvals and affected-community consultations apply in the relevant district?"
+      },
+      {
+        "id": "sarawak-customary",
+        "finding": "Sarawak native customary rights",
+        "office": "sarLand",
+        "sources": [
+          "sarLand"
+        ],
+        "question": "Which section 5 rights or claims may be affected, and which state authorities and communities should verify land, access and participation safeguards?"
+      },
+      {
+        "id": "counterpart-preferences",
+        "finding": "Malaysia-specific legal drafting",
+        "office": "agc",
+        "sources": [
+          "legal",
+          "powers"
+        ],
+        "question": "If Malaysia sought analogous protection, which domestic measures would an exception need to cover and how should the text preserve differences across jurisdictions?"
+      }
+    ],
+    "australia-eu-12-9": [
+      {
+        "id": "electricity-access",
+        "finding": "Electricity transmission access and published terms",
+        "office": "stElectric",
+        "sources": [
+          "grid",
+          "commission"
+        ],
+        "question": "Which operators and connections are covered, and where are capacity rules, access decisions and standard terms and charges published?"
+      },
+      {
+        "id": "gas-access",
+        "finding": "Gas facility access, charges and exceptions",
+        "office": "stGas",
+        "sources": [
+          "gasAccess"
+        ],
+        "question": "What triggers access to each type of gas facility, what criteria or exceptions apply, and where are the terms, tariffs and decision timelines published?"
+      },
+      {
+        "id": "sabah-access",
+        "finding": "Sabah network regimes",
+        "office": "ecos",
+        "sources": [
+          "sabElec",
+          "sabGas"
+        ],
+        "question": "Which licence conditions regulate third-party access and tariffs by network, and which restrictions or case decisions should be recorded?"
+      },
+      {
+        "id": "sarawak-access",
+        "finding": "Sarawak electricity and gas network regimes",
+        "office": "sarElectric",
+        "sources": [
+          "sarElec",
+          "sarGas"
+        ],
+        "question": "Which Sarawak rules govern access for each network, and which gas questions should the Gas Distribution Division confirm?"
+      }
+    ],
+    "australia-eu-12-10": [
+      {
+        "id": "regulator-powers",
+        "finding": "Regulatory powers and separation from operators",
+        "office": "stElectric",
+        "sources": [
+          "commission",
+          "gasReg"
+        ],
+        "question": "Who decides electricity and gas access cases, how are those functions separated from operator interests, and what written decision, complaint or review procedures exist?"
+      },
+      {
+        "id": "state-regulators",
+        "finding": "Regulatory responsibility in Sabah",
+        "office": "ecos",
+        "sources": [
+          "sabElec",
+          "sabGas"
+        ],
+        "question": "Which authority resolves access complaints under each Sabah instrument, and what review route and procedural safeguards apply?"
+      },
+      {
+        "id": "sarawak-regulator",
+        "finding": "Regulatory responsibility in Sarawak",
+        "office": "sarElectric",
+        "sources": [
+          "sarElec",
+          "sarGas"
+        ],
+        "question": "Which Sarawak office decides electricity and gas access disputes, what legal powers does it rely on, and where are separation and review procedures documented?"
+      }
+    ],
+    "australia-eu-12-11": [
+      {
+        "id": "renewable-grid",
+        "finding": "Grid integration, dispatch, balancing and curtailment",
+        "office": "stElectric",
+        "sources": [
+          "gridRenew"
+        ],
+        "question": "Which rules cover renewable generators inside and outside the feed-in tariff scheme, including connection, balancing charges, dispatch priority and curtailment?"
+      },
+      {
+        "id": "feed-in",
+        "finding": "Feed-in scheme scope",
+        "office": "seda",
+        "sources": [
+          "re"
+        ],
+        "question": "Which plants and distribution licensees are covered by sections 13–15, and where should non-feed-in projects be assessed separately?"
+      },
+      {
+        "id": "sabah-grid",
+        "finding": "Renewable grid access in Sabah",
+        "office": "ecos",
+        "sources": [
+          "sabElec"
+        ],
+        "question": "Which Sabah grid and licence provisions govern connection, balancing, dispatch and curtailment, and how do requirements differ by scheme?"
+      },
+      {
+        "id": "sarawak-grid",
+        "finding": "Renewable grid access in Sarawak",
+        "office": "sarElectric",
+        "sources": [
+          "sarElec"
+        ],
+        "question": "Which Sarawak grid code or licence governs renewable connection, dispatch and curtailment? Please identify the operative provisions and relevant network."
+      }
+    ],
+    "australia-eu-12-12": [
+      {
+        "id": "rd-funding",
+        "finding": "Research programme scope, funding and partners",
+        "office": "mosti",
+        "sources": [
+          "rd",
+          "climatePolicy"
+        ],
+        "question": "Which programmes, partners, budget approvals and deliverables could support the proposed project, and which funding terms govern joint research?"
+      },
+      {
+        "id": "research-ip",
+        "finding": "Ownership and licensing of joint research outputs",
+        "office": "myipo",
+        "sources": [
+          "patent"
+        ],
+        "question": "How should the project agreement allocate background IP, patent entitlement, results, licences and publication rights under the applicable rules?"
+      }
+    ],
+    "australia-eu-12-13": [
+      {
+        "id": "energy-cooperation",
+        "finding": "Energy transition cooperation and work programmes",
+        "office": "sustainable",
+        "sources": [
+          "netr",
+          "climatePolicy"
+        ],
+        "question": "Which proposed activities fit approved energy priorities, who would lead them, and what funding, outputs and review dates can Malaysia agree?"
+      },
+      {
+        "id": "climate-cooperation",
+        "finding": "Coordination and resourcing of climate cooperation",
+        "office": "climate",
+        "sources": [
+          "climatePolicy"
+        ],
+        "question": "Which workstreams fit the climate cooperation policy and what roles, resources and reporting would each participating agency need?"
+      },
+      {
+        "id": "mineral-cooperation",
+        "finding": "Coordination of minerals cooperation",
+        "office": "mineral",
+        "sources": [
+          "mining"
+        ],
+        "question": "Which proposed cooperation activities need federal, state or industry participation, and which permits or safeguards would apply to projects?"
+      }
+    ],
+    "australia-eu-12-14": [
+      {
+        "id": "responsible-mining",
+        "finding": "Critical mineral scope and responsible sourcing",
+        "office": "mineral",
+        "sources": [
+          "minDefs",
+          "mining"
+        ],
+        "question": "Which minerals and processing stages should be covered, who verifies responsible sourcing, and what licensing, traceability and environmental evidence is available?"
+      },
+      {
+        "id": "mineral-exports",
+        "finding": "Export controls and product coverage",
+        "office": "customs",
+        "sources": [
+          "export"
+        ],
+        "question": "For each proposed HS code, what current export order, permit or restriction applies, and where are its terms and administering office published?"
+      }
+    ],
+    "australia-eu-12-15": [
+      {
+        "id": "hydrogen",
+        "finding": "Renewable hydrogen and derivative criteria",
+        "office": "sustainable",
+        "sources": [
+          "netr",
+          "climatePolicy"
+        ],
+        "question": "Which pathways are classified as renewable, and what lifecycle boundary, emissions threshold and certification method could Malaysia support?"
+      },
+      {
+        "id": "biofuels",
+        "finding": "Biofuel licensing and sustainability evidence",
+        "office": "biofuel",
+        "sources": [
+          "bio"
+        ],
+        "question": "Which feedstocks, fuel categories and activities fall under section 5, and what sustainability, emissions and certification documents apply to each?"
+      }
+    ],
+    "australia-eu-12-16": [
+      {
+        "id": "rebalancing-trade",
+        "finding": "Export pricing and potential tariff exposure",
+        "office": "miti",
+        "sources": [
+          "rebalancing",
+          "export"
+        ],
+        "question": "Which Malaysian measures could impose a higher export price for a covered product, which HS lines and preferential rates could be affected, and who would lead a consultation?"
+      },
+      {
+        "id": "rebalancing-evidence",
+        "finding": "Supply-security and price evidence",
+        "office": "electricity",
+        "sources": [
+          "tariff",
+          "gasPrice",
+          "rebalancing"
+        ],
+        "question": "What pricing and supply-security evidence can PETRA provide for the affected products, and does any measure distinguish export from domestic prices?"
+      },
+      {
+        "id": "rebalancing-legal",
+        "finding": "Legal threshold, procedure and safeguards",
+        "office": "agc",
+        "sources": [
+          "legal",
+          "rebalancing"
+        ],
+        "question": "Could the identified measure meet the proposed trigger, what options protect energy security, and what procedural and legal safeguards would Malaysia need?"
+      }
+    ],
+    "cptpp-20-1": [
+      {
+        "id": "follow-up-1",
+        "finding": "Scope of environmental laws and levels of government",
+        "office": "environment",
+        "sources": [],
+        "question": "Which current federal and state instruments and enforcement authorities fall within the chapter definitions? Please identify the legal basis and any excluded instruments."
+      }
+    ],
+    "cptpp-20-2": [
+      {
+        "id": "follow-up-1",
+        "finding": "Environmental objectives and implementation",
+        "office": "environment",
+        "sources": [],
+        "question": "Which approved Malaysian measures support each objective, and which agencies and indicators can show implementation?"
+      }
+    ],
+    "cptpp-20-3": [
+      {
+        "id": "follow-up-1",
+        "finding": "Environmental protection and effective enforcement",
+        "office": "doe",
+        "sources": [
+          "eia"
+        ],
+        "question": "Which operative duties apply, and what enforcement records show implementation by sector and jurisdiction? Please distinguish federal and state evidence."
+      }
+    ],
+    "cptpp-20-4": [
+      {
+        "id": "follow-up-1",
+        "finding": "Treaty participation and domestic implementation",
+        "office": "nresInternational",
+        "sources": [],
+        "question": "Which multilateral environmental agreements apply to Malaysia, which implementing measures are current, and which ministry administers each?"
+      }
+    ],
+    "cptpp-20-5": [
+      {
+        "id": "follow-up-1",
+        "finding": "Ozone-depleting substances, exemptions and enforcement",
+        "office": "doe",
+        "sources": [],
+        "question": "Which refrigerants and activities are controlled, what exemptions apply, and what import, recovery or enforcement data can be provided?"
+      }
+    ],
+    "cptpp-20-6": [
+      {
+        "id": "follow-up-1",
+        "finding": "Ship pollution prevention and regulatory coverage",
+        "office": "marine",
+        "sources": [],
+        "question": "Which conventions and implementing provisions apply to each ship class and area, and which authority handles inspection, pollution incidents and enforcement?"
+      }
+    ],
+    "cptpp-20-7": [
+      {
+        "id": "follow-up-1",
+        "finding": "Access to proceedings and remedies",
+        "office": "environment",
+        "sources": [
+          "eia"
+        ],
+        "question": "Which environmental proceedings can an interested person start or challenge, what are the standing and review rules, and which gaps need legal advice?"
+      }
+    ],
+    "cptpp-20-8": [
+      {
+        "id": "follow-up-1",
+        "finding": "Public participation across instruments",
+        "office": "doeEia",
+        "sources": [
+          "eia",
+          "eiaOrder"
+        ],
+        "question": "Which EIA categories require public comment, how can the public participate, and which other processes or jurisdictions need separate checks?"
+      }
+    ],
+    "cptpp-20-9": [
+      {
+        "id": "follow-up-1",
+        "finding": "Public submissions, response and follow-up",
+        "office": "doe",
+        "sources": [],
+        "question": "Which formal channel accepts environment chapter submissions, how are they acknowledged and answered, and are anonymised handling records available?"
+      }
+    ],
+    "cptpp-20-10": [
+      {
+        "id": "follow-up-1",
+        "finding": "Responsible business conduct in practice",
+        "office": "bheuu",
+        "sources": [],
+        "question": "Which commitments, guidance and grievance arrangements are available, and what monitoring evidence shows uptake in relevant sectors?"
+      }
+    ],
+    "cptpp-20-11": [
+      {
+        "id": "follow-up-1",
+        "finding": "Voluntary environmental performance mechanisms",
+        "office": "environment",
+        "sources": [],
+        "question": "Which voluntary programmes and mandatory schemes apply, who verifies performance, and what information is available on uptake and results?"
+      }
+    ],
+    "cptpp-20-12": [
+      {
+        "id": "follow-up-1",
+        "finding": "Cooperation and designation of focal points",
+        "office": "nresInternational",
+        "sources": [
+          "climatePolicy"
+        ],
+        "question": "Who is Malaysia’s designated CPTPP environment contact point, and which topics, resources and deliverables could support a cooperation work programme?"
+      }
+    ],
+    "cptpp-20-13": [
+      {
+        "id": "follow-up-1",
+        "finding": "Biodiversity conservation and trade measures",
+        "office": "biodiversity",
+        "sources": [],
+        "question": "Which laws, plans and enforcement bodies cover the biodiversity risks in scope, including illegal trade and access to genetic resources?"
+      }
+    ],
+    "cptpp-20-14": [
+      {
+        "id": "follow-up-1",
+        "finding": "Invasive alien species prevention and response",
+        "office": "plant",
+        "sources": [],
+        "question": "Which current measures cover risk assessment, quarantine and response for plant pathways, and which animal, aquatic or state authorities must confirm separate pathways?"
+      }
+    ],
+    "cptpp-20-15": [
+      {
+        "id": "follow-up-1",
+        "finding": "Low-emissions cooperation and policy coverage",
+        "office": "climate",
+        "sources": [
+          "climatePolicy"
+        ],
+        "question": "Which measures support the proposed cooperation and how would Malaysia confirm alignment, capabilities, resources and project commitments?"
+      },
+      {
+        "id": "follow-up-2",
+        "finding": "Energy measures and implementation",
+        "office": "sustainable",
+        "sources": [
+          "re"
+        ],
+        "question": "Which approved energy efficiency or renewable-energy initiatives could contribute, and which agency can provide delivery evidence?"
+      }
+    ],
+    "cptpp-20-16": [
+      {
+        "id": "follow-up-1",
+        "finding": "Fisheries controls, subsidies and compliance",
+        "office": "fisheries",
+        "sources": [],
+        "question": "Which authorities can confirm licensing, conservation controls and fisheries support schemes, and what evidence is available for the stocks and fleets in scope?"
+      }
+    ],
+    "cptpp-20-17": [
+      {
+        "id": "follow-up-1",
+        "finding": "Forest and wildlife trade controls",
+        "office": "biodiversity",
+        "sources": [],
+        "question": "Which jurisdictions, species and products are covered by existing controls, and where is enforcement or traceability evidence incomplete?"
+      },
+      {
+        "id": "follow-up-2",
+        "finding": "Timber legality and export verification",
+        "office": "timber",
+        "sources": [],
+        "question": "Which timber products and exporters use MyTLAS, and how do authorities verify legality in shipments outside that route?"
+      },
+      {
+        "id": "wildlife-trade",
+        "finding": "Wildlife trade permits and enforcement",
+        "office": "wildlife",
+        "sources": [],
+        "question": "Which species and trade flows are covered by Malaysia’s permit regime, which authorities administer it by territory, and what trade and seizure data can be provided?"
+      }
+    ],
+    "cptpp-20-18": [
+      {
+        "id": "follow-up-1",
+        "finding": "Trade barriers and uptake for environmental goods and services",
+        "office": "miti",
+        "sources": [],
+        "question": "Which Malaysian tariff, services or regulatory measures affect the goods and services in scope, and what changes or cooperation would be feasible?"
+      }
+    ],
+    "cptpp-20-19": [
+      {
+        "id": "follow-up-1",
+        "finding": "Committee representation and current contact points",
+        "office": "nresInternational",
+        "sources": [],
+        "question": "Who is the current designated Malaysian contact point and representative, and what notice or terms of reference confirms their remit?"
+      }
+    ],
+    "cptpp-20-20": [
+      {
+        "id": "follow-up-1",
+        "finding": "Initiation and handling of environment consultations",
+        "office": "nresInternational",
+        "sources": [],
+        "question": "Which authority receives an Article 20.20 request, who clears Malaysia’s response, and how are deadlines and supporting evidence tracked?"
+      }
+    ],
+    "cptpp-20-21": [
+      {
+        "id": "follow-up-1",
+        "finding": "Referral to senior representatives",
+        "office": "nresInternational",
+        "sources": [],
+        "question": "Who is authorised to receive and lead a senior representative referral, and what record and approvals should accompany it?"
+      }
+    ],
+    "cptpp-20-22": [
+      {
+        "id": "follow-up-1",
+        "finding": "Ministerial-level escalation",
+        "office": "nresInternational",
+        "sources": [],
+        "question": "Which ministerial office clears escalation, what supporting materials are required, and who will coordinate the response with MITI and legal advisers?"
+      }
+    ],
+    "cptpp-20-23": [
+      {
+        "id": "follow-up-1",
+        "finding": "Referral to dispute settlement",
+        "office": "agc",
+        "sources": [
+          "legal"
+        ],
+        "question": "Have the required environment consultation steps been completed, what records verify this, and who should lead the legal response with MITI?"
+      }
+    ],
+    "meepa-12-1": [
+      {
+        "id": "follow-up-1",
+        "finding": "Sustainability objectives and policy alignment",
+        "office": "nresInternational",
+        "sources": [
+          "climatePolicy"
+        ],
+        "question": "Which approved Malaysian environmental and labour measures support the objectives, and where is sector or implementation evidence still needed?"
+      }
+    ],
+    "meepa-12-2": [
+      {
+        "id": "follow-up-1",
+        "finding": "Scope across environmental and labour measures",
+        "office": "miti",
+        "sources": [],
+        "question": "Which Malaysian trade or investment-related measures fall within the scope, and which environmental or labour authorities can confirm borderline cases?"
+      }
+    ],
+    "meepa-12-3": [
+      {
+        "id": "follow-up-1",
+        "finding": "Right to regulate and environmental protection levels",
+        "office": "environment",
+        "sources": [
+          "eia"
+        ],
+        "question": "Which operative environmental measures and policy choices need protection, and where would any change affect the level of protection?"
+      },
+      {
+        "id": "follow-up-2",
+        "finding": "Labour protection levels and policy space",
+        "office": "kesuma",
+        "sources": [],
+        "question": "Which labour instruments and jurisdictions are covered, and what regulatory choices need to remain available?"
+      }
+    ],
+    "meepa-12-4": [
+      {
+        "id": "follow-up-1",
+        "finding": "Enforcement of environmental protection levels",
+        "office": "environment",
+        "sources": [],
+        "question": "Which operative environmental requirements and enforcement records should be compared to the clause, and which jurisdictions should supply separate data?"
+      },
+      {
+        "id": "follow-up-2",
+        "finding": "Enforcement of labour protection levels",
+        "office": "jtk",
+        "sources": [],
+        "question": "Which inspection, enforcement and follow-up records can verify implementation, and which state labour authorities should be consulted separately?"
+      }
+    ],
+    "meepa-12-5": [
+      {
+        "id": "follow-up-1",
+        "finding": "ILO standards and domestic implementation",
+        "office": "kesuma",
+        "sources": [],
+        "question": "Which ILO instruments apply to Malaysia, what domestic provisions implement each, and where are ratification or enforcement issues open?"
+      },
+      {
+        "id": "follow-up-2",
+        "finding": "Labour enforcement evidence",
+        "office": "jtk",
+        "sources": [],
+        "question": "Which current laws, cases and inspection data support the assessment on forced labour and discrimination, and what territorial limitations apply?"
+      }
+    ],
+    "meepa-12-6": [
+      {
+        "id": "follow-up-1",
+        "finding": "Environmental agreements and principles",
+        "office": "nresInternational",
+        "sources": [],
+        "question": "Which multilateral agreements and implementing instruments apply, and where is evidence needed for implementation of specific principles?"
+      }
+    ],
+    "meepa-12-7": [
+      {
+        "id": "follow-up-1",
+        "finding": "Trade and investment supporting sustainable development",
+        "office": "miti",
+        "sources": [],
+        "question": "Which tariff, investment and facilitation measures apply to the targeted goods or services, and what credible implementation data is available?"
+      },
+      {
+        "id": "follow-up-2",
+        "finding": "Renewable energy and efficiency measures",
+        "office": "sustainable",
+        "sources": [
+          "re"
+        ],
+        "question": "Which scheme rules and legal provisions apply to the technologies in scope, and what constraints should the negotiating team know?"
+      }
+    ],
+    "meepa-12-8": [
+      {
+        "id": "follow-up-1",
+        "finding": "Women’s economic participation and evidence",
+        "office": "kesuma",
+        "sources": [],
+        "question": "Which current measures and sex-disaggregated indicators support women’s participation in work and trade, and which gaps require input from the responsible gender-policy ministry?"
+      }
+    ],
+    "meepa-12-9": [
+      {
+        "id": "follow-up-1",
+        "finding": "Forestry enforcement and coverage by jurisdiction",
+        "office": "biodiversity",
+        "sources": [],
+        "question": "Which federal and state forestry laws and enforcement records provide coverage, and where does the legal or enforcement position vary by source of timber?"
+      },
+      {
+        "id": "follow-up-2",
+        "finding": "Timber legality through trade and processing",
+        "office": "timber",
+        "sources": [],
+        "question": "Which shipments and products are covered by MyTLAS or other systems, and how do authorities confirm legal origin for processing, re-exports and uncovered shipments?"
+      }
+    ],
+    "meepa-12-10": [
+      {
+        "id": "follow-up-1",
+        "finding": "Climate obligations and trade-related measures",
+        "office": "climate",
+        "sources": [
+          "climatePolicy"
+        ],
+        "question": "Which Paris Agreement, NDC and domestic measures apply to the proposed text, and what is the status and legal basis of any carbon-market or pricing measure?"
+      }
+    ],
+    "meepa-12-11": [
+      {
+        "id": "follow-up-1",
+        "finding": "Biodiversity commitments and enforcement",
+        "office": "biodiversity",
+        "sources": [],
+        "question": "Which measures implement conservation and illegal-trade controls, and which actions or enforcement evidence remain unverified?"
+      },
+      {
+        "id": "wildlife-trade",
+        "finding": "Wildlife trade permit coverage",
+        "office": "wildlife",
+        "sources": [],
+        "question": "Which species, products and transactions require permits, and what records demonstrate how permit and enforcement requirements work in practice?"
+      }
+    ],
+    "meepa-12-12": [
+      {
+        "id": "follow-up-1",
+        "finding": "Vegetable oil licensing, certification and traceability",
+        "office": "palm",
+        "sources": [],
+        "question": "Which traders and products are covered by palm-oil licensing and certification, how is sustainability verified, and which other vegetable oils or supply chains need separate evidence?"
+      }
+    ],
+    "meepa-12-13": [
+      {
+        "id": "follow-up-1",
+        "finding": "Responsible business conduct and grievance evidence",
+        "office": "bheuu",
+        "sources": [],
+        "question": "Which approved policies and grievance or remedy mechanisms apply, and which agencies and sector measures support implementation evidence?"
+      }
+    ],
+    "meepa-12-14": [
+      {
+        "id": "follow-up-1",
+        "finding": "Trade and sustainable development cooperation",
+        "office": "nresInternational",
+        "sources": [
+          "climatePolicy"
+        ],
+        "question": "Which policy division will lead each activity, and which outputs, funding and timetable can be approved with MITI and the relevant agencies?"
+      }
+    ],
+    "meepa-12-15": [
+      {
+        "id": "follow-up-1",
+        "finding": "Implementation contacts, participation and technical input",
+        "office": "nresInternational",
+        "sources": [],
+        "question": "Which entity is designated for Chapter 12, how are stakeholders and scientific experts consulted, and what administrative instrument records these arrangements?"
+      },
+      {
+        "id": "follow-up-2",
+        "finding": "Agreement-side record of designation",
+        "office": "miti",
+        "sources": [],
+        "question": "Where is Malaysia’s designation or notification recorded, and what internal approvals, deadlines and recordkeeping apply?"
+      }
+    ],
+    "meepa-12-16": [
+      {
+        "id": "follow-up-1",
+        "finding": "Consultations and response responsibility",
+        "office": "miti",
+        "sources": [],
+        "question": "Which designated contact receives a consultation request, who coordinates technical input and legal clearance, and what deadlines and records apply?"
+      }
+    ],
+    "meepa-12-17": [
+      {
+        "id": "follow-up-1",
+        "finding": "Panel of experts and escalation",
+        "office": "agc",
+        "sources": [
+          "legal"
+        ],
+        "question": "Which procedures, appointments and deadlines apply to a panel of experts, and what record and advice should accompany a referral?"
+      }
+    ],
+    "meepa-12-18": [
+      {
+        "id": "follow-up-1",
+        "finding": "Review procedure, implementation evidence and amendments",
+        "office": "miti",
+        "sources": [],
+        "question": "Who convenes the review, what material will demonstrate implementation, and what procedure applies if Parties propose amendments?"
+      }
+    ],
+    "australia-eu-12-11:12.11(2)(b)": [
+      {
+        "id": "integration-rules",
+        "finding": "Renewable generation integration beyond the feed-in tariff",
+        "office": "stElectric",
+        "sources": [
+          "gridRenew"
+        ],
+        "question": "What connection, dispatch and curtailment rules allow renewable generation to integrate into the electricity system, including plants outside feed-in tariffs? Identify any related balancing provisions under Article 12.11(3) separately."
+      }
+    ]
+  }
+}
