@@ -57,7 +57,7 @@ export default function AssessmentWorkflow({
       moveTo(1);
       return;
     }
-    if (dirty.current && !window.confirm("Start a new assessment? This will clear the current ratings, reasons, evidence and draft position.")) {
+    if (dirty.current && !window.confirm("Start a new assessment? This will clear the current ratings, evidence, consultation notes and draft position.")) {
       return;
     }
 

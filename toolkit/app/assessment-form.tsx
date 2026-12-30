@@ -8,6 +8,7 @@ import PositionForm from "./position-form";
 import ObligationEvidence, { obligationBriefingText } from "./obligation-evidence";
 import type { ReferenceDocument } from "./reference-document";
 import { assessmentChecks as checks, getAssessmentDraft, unassessedProposal } from "./assessment-draft";
+import ConsultationGuidance, { getConsultationItems } from "./consultation";
 import TreatyArticle from "./treaty-article";
 
 const ratings = ["Green", "Amber", "Red", "Evidence needed"] as const;
@@ -40,6 +41,9 @@ export default function AssessmentForm({
   const suggestion = getAssessmentDraft(source.id, documents);
   const draft = generated ? suggestion : undefined;
   const disposition = suggestion?.outcome ?? unassessedProposal;
+  const consultation = disposition.status === "Amber" || results.some(({ rating }) => rating === "Amber")
+    ? getConsultationItems(source.id, draft?.obligationReview, draft?.gap)
+    : [];
   const completedChecks = results.filter(({ rating, reason }) => rating && reason.trim()).length;
 
   useEffect(() => {
@@ -186,6 +190,7 @@ ${officialReferenceUrl(document, reference?.pdfPage)}`;
               <dt>What to verify</dt><dd>{draft.gap}</dd>
               <dt>Negotiating next step</dt><dd>{draft.action}</dd>
             </dl>
+            {consultation.length > 0 && <ConsultationGuidance items={consultation} />}
             {draft.obligationReview && <>
               <h4>Review by treaty requirement</h4>
               <ObligationEvidence review={draft.obligationReview} />
@@ -219,6 +224,8 @@ ${officialReferenceUrl(document, reference?.pdfPage)}`;
               <strong>System disposition</strong> <span data-rating={disposition.status}>{disposition.label}</span>
               <p>{disposition.reason}</p>
             </div>}
+            {!draft && (!suggestion || results.some(({ rating }) => rating === "Amber")) &&
+              consultation.length > 0 && <ConsultationGuidance items={consultation} />}
             <div className="checks-overview">
               <div className="checks-heading">
                 <h3>Assessment checks</h3>
@@ -315,7 +322,7 @@ ${officialReferenceUrl(document, reference?.pdfPage)}`;
         </div>
       </section>
       <PositionForm step={step} sourceTitle={source.title} assessmentText={assessmentText}
-        disposition={disposition} obligationReview={draft?.obligationReview} onStep={onStep}
+        disposition={disposition} obligationReview={draft?.obligationReview} consultation={consultation} onStep={onStep}
         onSuccess={() => onPositionReady(true)}
         onEdit={() => { onPositionReady(false); onEdit(); }} />
     </>

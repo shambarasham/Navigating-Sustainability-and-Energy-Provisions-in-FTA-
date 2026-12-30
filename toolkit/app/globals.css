@@ -607,3 +607,23 @@ a span { font-weight: 400; }
   font-size: .95rem;
 }
 .briefing-actions { margin-top: .8rem; }
+
+.consultation-guidance,
+.consultation-record {
+  margin: 1.25rem 0;
+}
+.consultation-guidance details {
+  border: 1px solid var(--line);
+  border-radius: .5rem;
+  background: #fff;
+  margin: .5rem 0;
+  padding: .6rem .8rem;
+}
+.consultation-guidance summary {
+  color: var(--navy);
+  cursor: pointer;
+  font-weight: 650;
+}
+.consultation-record fieldset {
+  margin: .75rem 0;
+}

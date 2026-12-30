@@ -8,9 +8,18 @@ const clauses = JSON.parse(await readFile(new URL("../data/clauses.json", import
   .filter(({ agreement }) => agreement === "MEEPA");
 const source = new URL(clauses[0].sourceUrl);
 source.hash = "";
-const { stdout } = await promisify(execFile)("curl", [
-  "--fail", "--silent", "--show-error", "--location", "--max-time", "30", "--retry", "2", source.href,
-], { encoding: "buffer", maxBuffer: 2 * 1024 * 1024 });
+const officialEftaCopy = "https://www.efta.int/sites/default/files/uploads/2025-06/EFTA-MY%20FTA%20-%20Main%20Agreement.pdf";
+
+function download(url) {
+  return promisify(execFile)("curl", [
+    "--fail", "--silent", "--show-error", "--location", "--max-time", "30", "--retry", "2", url,
+  ], { encoding: "buffer", maxBuffer: 2 * 1024 * 1024 });
+}
+
+const { stdout } = await download(source.href).catch(() => {
+  console.warn("MITI treaty PDF unavailable during build. Checking the official EFTA copy.");
+  return download(officialEftaCopy);
+});
 const loading = getDocument({ data: new Uint8Array(stdout), enableXfa: false });
 try {
   const articles = await readTreatyArticles(await loading.promise, { firstPage: 72, lastPage: 84, chapter: "12" });
