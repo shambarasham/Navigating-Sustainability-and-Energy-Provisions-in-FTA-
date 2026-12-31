@@ -23,6 +23,12 @@ export type AssessmentSource = {
 const stepLabels = ["Choose a clause", "Assess the clause", "Draft a position", "Review and copy"] as const;
 export type AssessmentStep = 0 | 1 | 2 | 3;
 
+const stepRequirements = [
+  "Choose a treaty article in the clause bank or paste a proposal to begin.",
+  "Complete the assessment ratings and reasons, then select Continue to draft.",
+  "Enter a proposed response and lead reviewer, then select Review briefing note.",
+] as const;
+
 export default function AssessmentWorkflow({
   clauses,
   documents,
@@ -43,10 +49,14 @@ export default function AssessmentWorkflow({
   const dirty = useRef(false);
   const chooseHeading = useRef<HTMLHeadingElement>(null);
   const hasNavigated = useRef(false);
+  const prerequisiteHeading = useRef<HTMLHeadingElement>(null);
+  const furthestStep = !source ? 0 : !assessmentReady ? 1 : !positionReady ? 2 : 3;
+  const prerequisite = step > furthestStep && furthestStep !== 3 ? stepRequirements[furthestStep] : undefined;
 
   useEffect(() => {
     if (step === 0 && hasNavigated.current) chooseHeading.current?.focus();
-  }, [step]);
+    if (prerequisite) prerequisiteHeading.current?.focus();
+  }, [step, prerequisite]);
 
   useEffect(() => {
     if (!trackerDemo || !window.location.hash.startsWith("#assessment?")) return;
@@ -95,12 +105,20 @@ export default function AssessmentWorkflow({
         {stepLabels.map((label, index) => (
           <button className="workflow-step" key={label} type="button"
             aria-current={step === index ? "step" : undefined}
-            disabled={index === 1 ? !source : index === 2 ? !assessmentReady : index === 3 && !positionReady}
             onClick={() => moveTo(index as AssessmentStep)}>
             <span className="step-number" aria-hidden="true">{index + 1}</span>{label}
           </button>
         ))}
       </nav>
+      {prerequisite && (
+        <section className="workflow-panel" aria-labelledby="prerequisite-heading">
+          <h2 ref={prerequisiteHeading} id="prerequisite-heading" tabIndex={-1}>{stepLabels[step]}</h2>
+          <p>{prerequisite}</p>
+          <button type="button" className="proposal-button" onClick={() => moveTo(furthestStep)}>
+            {stepLabels[furthestStep]}
+          </button>
+        </section>
+      )}
       <section className="workflow-panel" aria-labelledby="choose-heading" hidden={step !== 0}>
         <header className="screen-header">
           <h2 id="choose-heading" ref={chooseHeading} tabIndex={-1}>Choose a clause</h2>
@@ -125,7 +143,7 @@ export default function AssessmentWorkflow({
         key={JSON.stringify([source.id, source.wording, source.topics])}
         source={source}
         documents={documents}
-        step={step}
+        step={prerequisite ? 0 : step}
         trackerDemo={trackerDemo}
         initialTrackerVersion={initialTrackerVersion}
         onStep={moveTo}
