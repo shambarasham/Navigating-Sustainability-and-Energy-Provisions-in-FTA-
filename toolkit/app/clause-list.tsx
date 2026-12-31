@@ -4,6 +4,7 @@ import { useState } from "react";
 import type publishedClauses from "../data/clauses.json";
 import type { AssessmentSource } from "./assessment-workflow";
 import TreatyArticle from "./treaty-article";
+import { agreementName } from "./agreement-name";
 
 import { ReferenceLink } from "./reference-document";
 import type { ArticleReference, ReferenceDocument } from "./reference-document";
@@ -42,7 +43,7 @@ export default function ClauseList({
     if ((agreement && clause.agreement !== agreement) || (topic && !clause.topics.includes(topic)) ||
         (excerptsOnly && !clause.provisions?.length)) return false;
     if (!terms.length) return true;
-    const text = [clause.article, clause.title, clause.agreement, clause.wording,
+    const text = [clause.article, clause.title, clause.agreement, agreementName(clause.agreement), clause.wording,
       ...clause.topics, ...(clause.provisions ?? []).map((provision) => provision.article)];
     const words = searchTerms(text.join(" "));
     return terms.every((term) => words.some((word) => word.includes(term)));
@@ -73,7 +74,7 @@ export default function ClauseList({
     >
       <summary>
         <span className="clause-identity">
-          <span className="article">{clause.agreement} · Article {clause.article}</span>
+          <span className="article">Article {clause.article}</span>
           <span className="title">{clause.title}</span>
         </span>
         <span className="clause-chevron" aria-hidden="true" />
@@ -91,7 +92,7 @@ export default function ClauseList({
         </a>
         <button className="proposal-button assessment-start" type="button" onClick={() => onAssess({
           id: clause.id,
-          title: `${clause.agreement} · Article ${clause.article}`,
+          title: `${agreementName(clause.agreement)} · Article ${clause.article}`,
           wording: clause.wording,
           wordingLabel: "Article summary",
           article: clause.article,
@@ -110,7 +111,7 @@ export default function ClauseList({
             </a>
             <button className="proposal-button assessment-start" type="button" onClick={() => onAssess({
               id: `${clause.id}:${provision.article}`,
-              title: `${clause.agreement} · Article ${provision.article}`,
+              title: `${agreementName(clause.agreement)} · Article ${provision.article}`,
               wording: provision.wording,
               wordingLabel: "Treaty excerpt",
               topics: clause.topics,
@@ -143,7 +144,7 @@ export default function ClauseList({
           <button className="agreement-tile" type="button" key={name}
             data-agreement-colour={agreementStyles[name]?.colour} aria-pressed={agreement === name}
             onClick={() => setAgreement(agreement === name ? "" : name)}>
-            <span className="agreement-name">{name}</span>
+            <span className="agreement-name">{agreementName(name)}</span>
             <span className="agreement-scope">{agreementStyles[name]?.scope}</span>
             <span className="agreement-count">{clauses.filter(({ agreement }) => agreement === name).length} articles</span>
           </button>
@@ -163,7 +164,7 @@ export default function ClauseList({
           </select>
         </div>
         <div className="bank-results">
-          <p role="status">{matchingCount} {matchingCount === 1 ? "article" : "articles"}{agreement ? ` in ${agreement}` : " across all agreements"}</p>
+          <p role="status">{matchingCount} {matchingCount === 1 ? "article" : "articles"}{agreement ? ` in ${agreementName(agreement)}` : " across all agreements"}</p>
           <label className="excerpt-filter">
             <input type="checkbox" checked={excerptsOnly}
               onChange={(event) => setExcerptsOnly(event.target.checked)} />
@@ -178,8 +179,8 @@ export default function ClauseList({
         if (!articles.length) return null;
         const chapters = [...new Set(articles.map((clause) => clause.chapter))];
         return (
-          <section className="agreement-group" aria-label={name} key={name} data-agreement-colour={agreementStyles[name]?.colour}>
-            <h3>{name} <small>{articles.length} {articles.length === 1 ? "article" : "articles"}</small></h3>
+          <section className="agreement-group" aria-label={agreementName(name)} key={name} data-agreement-colour={agreementStyles[name]?.colour}>
+            <h3>{agreementName(name)} <small>{articles.length} {articles.length === 1 ? "article" : "articles"}</small></h3>
             {chapters.map((chapter) => (
               <div className="agreement-chapter" key={chapter}>
                 <h4>{chapter}</h4>
