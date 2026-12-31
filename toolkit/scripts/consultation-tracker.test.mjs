@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import {
-  canViewReview, consultationRecordText, draftFromAssessment, emptyFollowUp, emptyReview, findReviewForVersion, overdueCount, pendingCount, reviewForRole, reviewProblem, upsertReview,
+  canViewReview, consultationRecordText, draftFromAssessment, emptyFollowUp, emptyReview, findReviewForVersion, overdueCount, pendingCount, recordReviewHistory, reviewForRole, reviewProblem, upsertReview,
 } from "../app/consultation-tracker/model.ts";
 
 test("AGC verification requires a separate official reference, issuer and valid past or present date", () => {
@@ -151,4 +151,42 @@ test("the briefing records replies, sources and pending actions and preserves th
     "Saved reply: Sample completed reply", "Supporting source: Sample source, page 4",
     "Follow-up status: Awaiting reply", "Due date: 2027-01-05",
   ]) assert.ok(text.includes(expected), expected);
+});
+
+test("history records saved changes by simulated officer for each clause version", () => {
+  const previous = emptyReview("meepa-12-9", "draft v1");
+  previous.assignedToInvitedOfficer = true;
+  previous.followUps.push({ ...emptyFollowUp("timber"), office: "Sample forestry team", question: "What is covered?" });
+  const metadata = {
+    id: "event-1", savedAt: "2026-12-30T01:30:00.000Z",
+    actor: "Invited ministry officer A", role: "Invited ministry officer",
+  };
+  assert.deepEqual(recordReviewHistory(previous, previous, metadata).history, []);
+  const input = structuredClone(previous);
+  Object.assign(input.followUps[0], { reply: "Sample reply", source: "Sample source" });
+  input.legal.status = "Verified by AGC";
+  const recorded = recordReviewHistory(previous, reviewForRole(input, previous, metadata.role), metadata);
+  assert.deepEqual(recorded.history, [{
+    ...metadata,
+    changes: [
+      { subject: "Sample forestry team · What is covered?", field: "Reply", before: "", after: "Sample reply" },
+      { subject: "Sample forestry team · What is covered?", field: "Supporting source", before: "", after: "Sample source" },
+      { subject: "Sample forestry team · What is covered?", field: "Follow-up status", before: "Awaiting reply", after: "Reply received" },
+    ],
+  }]);
+  const liaison = { ...metadata, id: "event-2", role: "PETRA legal liaison", actor: "PETRA legal liaison A" };
+  const verified = structuredClone(recorded);
+  Object.assign(verified.legal, {
+    status: "Verified by AGC", reference: "SAMPLE-AGC-05", verifiedBy: "Sample AGC reviewer", verifiedOn: "2026-12-30",
+  });
+  const verifiedRecord = recordReviewHistory(recorded, verified, liaison);
+  assert.deepEqual(verifiedRecord.history.map(({ id, actor }) => [id, actor]), [
+    [metadata.id, metadata.actor], [liaison.id, liaison.actor],
+  ]);
+  assert.deepEqual(verifiedRecord.history[1].changes.map(({ field }) => field), [
+    "AGC review status", "AGC written reference", "AGC verification issuer", "AGC verification date",
+  ]);
+  assert.deepEqual(recordReviewHistory(verifiedRecord, verifiedRecord, liaison).history, verifiedRecord.history);
+  const newVersion = { ...emptyReview(previous.clauseId, "draft v2"), history: verifiedRecord.history };
+  assert.deepEqual(recordReviewHistory(verifiedRecord, newVersion, liaison).history, []);
 });

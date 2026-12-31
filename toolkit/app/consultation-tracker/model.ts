@@ -20,11 +20,27 @@ export type AssessmentTransfer = {
   suggestions: { id: string; office: string; question: string }[];
 };
 
+export type HistoryChange = {
+  subject: string;
+  field: string;
+  before: string;
+  after: string;
+};
+
+export type ReviewHistoryEntry = {
+  id: string;
+  savedAt: string;
+  actor: string;
+  role: DemoRole;
+  changes: HistoryChange[];
+};
+
 export type ClauseReview = {
   clauseId: string;
   version: string;
   assessmentRating?: AssessmentRating;
   assignedToInvitedOfficer: boolean;
+  history?: ReviewHistoryEntry[];
   followUps: FollowUp[];
   legal: {
     status: typeof legalStatuses[number];
@@ -124,6 +140,60 @@ export function upsertReview(reviews: ClauseReview[], next: ClauseReview) {
 
 export const demoRoles = ["PETRA officer", "Invited ministry officer", "PETRA legal liaison"] as const;
 export type DemoRole = typeof demoRoles[number];
+
+export const demoActors: Record<DemoRole, readonly string[]> = {
+  "PETRA officer": ["PETRA officer A", "PETRA officer B"],
+  "Invited ministry officer": ["Invited ministry officer A"],
+  "PETRA legal liaison": ["PETRA legal liaison A"],
+};
+
+const followedFields = [
+  ["reply", "Reply"],
+  ["source", "Supporting source"],
+  ["status", "Follow-up status"],
+  ["dueDate", "Follow-up due date"],
+] as const;
+
+const legalHistoryFields = [
+  ["status", "AGC review status"],
+  ["reference", "AGC written reference"],
+  ["verifiedBy", "AGC verification issuer"],
+  ["verifiedOn", "AGC verification date"],
+] as const;
+
+export function recordReviewHistory(
+  stored: ClauseReview | undefined,
+  saved: ClauseReview,
+  entry: Omit<ReviewHistoryEntry, "changes">,
+): ClauseReview {
+  const previous = stored && reviewKey(stored) === reviewKey(saved) ? stored : undefined;
+  const changes: HistoryChange[] = [];
+  function compare(subject: string, field: string, before: string, after: string) {
+    if (before !== after) changes.push({ subject, field, before, after });
+  }
+
+  const beforeById = new Map(previous?.followUps.map((item) => [item.id, item]));
+  const afterById = new Map(saved.followUps.map((item) => [item.id, item]));
+  for (const id of new Set([...beforeById.keys(), ...afterById.keys()])) {
+    const before = beforeById.get(id);
+    const after = afterById.get(id);
+    const subject = `${after?.office ?? before?.office} · ${after?.question ?? before?.question}`;
+    if (!before || !after) {
+      compare(subject, "Follow-up", before ? "Present" : "", after ? "Added" : "");
+    }
+    for (const [field, label] of followedFields) {
+      compare(subject, label, before?.[field] ?? "", after?.[field] ?? "");
+    }
+  }
+
+  const beforeLegal = previous?.legal ?? emptyReview(saved.clauseId, saved.version).legal;
+  for (const [field, label] of legalHistoryFields) {
+    compare("AGC review", label, beforeLegal[field], saved.legal[field]);
+  }
+
+  const history = previous?.history ?? [];
+  return { ...saved, history: changes.length ? [...history, { ...entry, changes }] : history };
+}
 
 export function canViewReview(review: ClauseReview, role: DemoRole) {
   return role !== "Invited ministry officer" || review.assignedToInvitedOfficer;

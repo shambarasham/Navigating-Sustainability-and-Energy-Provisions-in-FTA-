@@ -3,13 +3,14 @@
 import { useEffect, useState } from "react";
 import type { FormEvent } from "react";
 import {
-  canViewReview, demoRoles, draftFromAssessment, emptyFollowUp, emptyReview, findReviewForVersion, followUpStatuses, legalStatuses, overdueCount, pendingCount,
-  reviewForRole, reviewKey, reviewProblem, upsertReview,
+  canViewReview, demoActors, demoRoles, draftFromAssessment, emptyFollowUp, emptyReview, findReviewForVersion, followUpStatuses, legalStatuses, overdueCount, pendingCount,
+  recordReviewHistory, reviewForRole, reviewKey, reviewProblem, upsertReview,
 } from "./model";
 import type { ClauseReview, DemoRole, FollowUp } from "./model";
 import { sampleReviews } from "./samples";
-import { assessmentReturnLink, readSampleReviews, saveSampleReviews } from "./sample-records";
+import { assessmentReturnLink, readSampleReviews, sampleReviewsKey, saveSampleReviews } from "./sample-records";
 import { discardAssessmentTransfer, readAssessmentTransfer } from "./assessment-transfer";
+import ReviewHistory from "./review-history";
 
 type Clause = { id: string; agreement: string; article: string; title: string };
 const filters = ["All records", "Open follow-ups", "Overdue follow-ups", "AGC review pending", "Verified by AGC"] as const;
@@ -44,6 +45,8 @@ export default function TrackerDemo({ entries }: { entries: Clause[] }) {
   const [reviews, setReviews] = useState<ClauseReview[]>([]);
   const [ready, setReady] = useState(false);
   const [role, setRole] = useState<DemoRole>("PETRA officer");
+  const [actor, setActor] = useState(demoActors["PETRA officer"][0]);
+  const [saving, setSaving] = useState(false);
   const [agreement, setAgreement] = useState("");
   const [filter, setFilter] = useState<Filter>("All records");
   const [draft, setDraft] = useState<ClauseReview>(() => emptyReview("", ""));
@@ -106,37 +109,55 @@ export default function TrackerDemo({ entries }: { entries: Clause[] }) {
     }));
   }
 
-  function saveReview(event: FormEvent<HTMLFormElement>) {
+  async function saveReview(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (saving) return;
+    setSaving(true);
     try {
-      const latest = readSampleReviews() ?? [];
-      const nextDraft = { ...draft, version: draft.version.trim() };
-      const stored = findReviewForVersion(latest, nextDraft.clauseId, nextDraft.version);
-      if (handoff && JSON.stringify(stored) !== handoff.baseline) {
-        setNotice("This record changed in another tab. Reopen the transfer before saving so the latest replies are included.");
-        return;
+      if (navigator.locks) {
+        await navigator.locks.request(sampleReviewsKey, writeReview);
+      } else {
+        writeReview();
       }
-      const review = reviewForRole(nextDraft, stored, role);
-      if (!review) {
-        setNotice("Open the assigned sample record before saving a reply.");
-        return;
-      }
-      const problem = reviewProblem(review, today);
-      if (problem) {
-        setNotice(problem);
-        return;
-      }
-      const next = upsertReview(latest, review);
-      saveSampleReviews(next);
-      setReviews(next);
-      setDraft(review);
-      clearHandoff();
-      setNotice("Sample record saved.");
     } catch {
       setNotice("The browser could not save the sample record.");
+    } finally {
+      setSaving(false);
     }
   }
 
+  function writeReview() {
+    const latest = readSampleReviews() ?? [];
+    const nextDraft = { ...draft, version: draft.version.trim() };
+    const stored = findReviewForVersion(latest, nextDraft.clauseId, nextDraft.version);
+    const baseline = handoff ? handoff.baseline
+      : JSON.stringify(findReviewForVersion(reviews, nextDraft.clauseId, nextDraft.version));
+    if (JSON.stringify(stored) !== baseline) {
+      setNotice("This record changed in another tab. Reload the tracker and reopen this version before saving.");
+      return;
+    }
+    const review = reviewForRole(nextDraft, stored, role);
+    if (!review) {
+      setNotice("Open the assigned sample record before saving a reply.");
+      return;
+    }
+    const problem = reviewProblem(review, today);
+    if (problem) {
+      setNotice(problem);
+      return;
+    }
+    const recorded = recordReviewHistory(stored, review, {
+      id: crypto.randomUUID(), savedAt: new Date().toISOString(), role, actor,
+    });
+    const next = upsertReview(latest, recorded);
+    saveSampleReviews(next);
+    setReviews(next);
+    setDraft(recorded);
+    clearHandoff();
+    setNotice("Sample record saved.");
+  }
+
+  const activeRecord = findReviewForVersion(reviews, draft.clauseId, draft.version);
   const visible = reviews.flatMap((review) => {
     const clause = entries.find(({ id }) => id === review.clauseId);
     if (!clause || !canViewReview(review, role) || (agreement && clause.agreement !== agreement) || !matches(review, filter, today)) return [];
@@ -150,11 +171,16 @@ export default function TrackerDemo({ entries }: { entries: Clause[] }) {
         <div className="tracker-controls">
           <label>Sample role<select aria-label="Sample role" value={role} onChange={(event) => {
             clearHandoff();
-            setRole(event.target.value as DemoRole);
+            const nextRole = event.target.value as DemoRole;
+            setRole(nextRole);
+            setActor(demoActors[nextRole][0]);
             setDraft(emptyReview("", ""));
             setNotice("");
           }}>
             {demoRoles.map((value) => <option key={value}>{value}</option>)}
+          </select></label>
+          <label>Sample officer<select aria-label="Sample officer" value={actor} onChange={(event) => setActor(event.target.value)}>
+            {demoActors[role].map((name) => <option key={name}>{name}</option>)}
           </select></label>
           <label>Agreement<select aria-label="Agreement" value={agreement} onChange={(event) => setAgreement(event.target.value)}>
             <option value="">All three agreements</option>
@@ -269,9 +295,10 @@ export default function TrackerDemo({ entries }: { entries: Clause[] }) {
               </>}
             </div>
           </fieldset>
-          <button className="proposal-button" type="submit" disabled={!ready}>Save sample record</button>
+          <button className="proposal-button" type="submit" disabled={!ready || saving}>Save sample record</button>
           <p role="status">{notice}</p>
         </form>}
+        {activeRecord && canViewReview(activeRecord, role) && <ReviewHistory review={activeRecord} />}
       </section>
     </>
   );

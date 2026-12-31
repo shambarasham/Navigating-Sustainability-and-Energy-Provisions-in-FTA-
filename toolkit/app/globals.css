@@ -672,3 +672,17 @@ a span { font-weight: 400; }
 }
 .saved-consultation-item h4 { margin: 0; }
 .saved-consultation-item dd { overflow-wrap: anywhere; white-space: pre-wrap; }
+
+.tracker-history { margin-block-start: 1.5rem; }
+.tracker-history > ol, .tracker-history ul { padding: 0; list-style: none; }
+.tracker-history details {
+  margin-block: .5rem;
+  padding: .6rem .75rem;
+  border: 1px solid var(--line);
+  border-radius: .5rem;
+}
+.tracker-history summary { cursor: pointer; }
+.tracker-history li h4 { margin-bottom: 0; }
+.tracker-history li p { margin-block: .2rem; }
+.tracker-history dt { font-weight: 650; }
+.tracker-history dd { margin-inline-start: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
