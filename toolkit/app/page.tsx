@@ -10,7 +10,7 @@ export default function ClauseBank() {
       <header className="masthead">
         <div className="shell masthead-inner">
           <a className="brand" href="#top">
-            <span>Free Trade Agreement Negotiating Toolkit <small>Malaysia</small></span>
+            <span>Free Trade Agreement Toolkit <small>Malaysia</small></span>
           </a>
           <nav className="site-nav" aria-label="Toolkit navigation">
             <a href="#workspace">Clause bank</a>
@@ -21,7 +21,8 @@ export default function ClauseBank() {
       <section className="hero" id="top" aria-labelledby="toolkit-title">
         <div className="shell hero-inner">
           <div className="hero-copy">
-            <h1 id="toolkit-title">Sustainability and Energy Provisions</h1>
+            <h1 id="toolkit-title">Free Trade Agreement Toolkit</h1>
+            <p className="hero-subtitle">Sustainability and Energy Provisions</p>
             <a className="hero-action" href="#workspace">Browse clauses</a>
           </div>
         </div>
