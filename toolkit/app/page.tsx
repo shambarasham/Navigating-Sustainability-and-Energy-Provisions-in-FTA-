@@ -1,4 +1,3 @@
-import Image from "next/image";
 import clauses from "../data/clauses.json";
 import documents from "../data/references.json";
 import articleReferences from "../data/article-references.json";
@@ -27,15 +26,6 @@ export default function ClauseBank() {
             <h1 id="toolkit-title">Free Trade Agreement Toolkit</h1>
             <p className="hero-subtitle">Sustainability and Energy Provisions</p>
             <a className="hero-action" href="#workspace">Browse clauses</a>
-          </div>
-        </div>
-      </section>
-      <section className="programme" aria-label="LEADERISE-PRESTIJ programme">
-        <div className="shell programme-inner">
-          <p className="programme-name">CPS-SC</p>
-          <div className="programme-logos">
-            <Image src="/images/leaderise-prestij-logos.webp" width={830} height={126} unoptimized
-              alt="Programme logos: Malaysian coat of arms, Sunway University, Sunway Business School, Asian Strategy & Leadership Institute, and Jeffrey Cheah Foundation." />
           </div>
         </div>
       </section>
