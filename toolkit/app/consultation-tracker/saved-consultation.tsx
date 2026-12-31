@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { findReviewForVersion, pendingCount } from "./model";
 import type { ClauseReview } from "./model";
+import ReviewHistory from "./review-history";
 import { readSampleReviews, sampleReviewsKey } from "./sample-records";
 
 export function useSavedSampleConsultation(enabled: boolean, clauseId: string, version: string) {
@@ -66,6 +67,7 @@ export default function SavedConsultation({ review, version }: { review?: Clause
             </dl>
           </article>
         ))}
+        <ReviewHistory review={review} />
       </> : <p>{version.trim() ? "No sample consultation record is saved for this clause version."
         : "Enter a clause version to display its saved consultation record."}</p>}
     </section>

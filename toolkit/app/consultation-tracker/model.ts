@@ -74,7 +74,17 @@ export function findReviewForVersion(reviews: ClauseReview[], clauseId: string, 
   return reviews.find((review) => reviewKey(review) === key);
 }
 
+const malaysiaDateTime = new Intl.DateTimeFormat("en-MY", {
+  day: "numeric", month: "short", year: "numeric", hour: "numeric",
+  minute: "2-digit", second: "2-digit", timeZone: "Asia/Kuala_Lumpur",
+});
+
+export function formatHistoryTime(savedAt: string) {
+  return malaysiaDateTime.format(new Date(savedAt));
+}
+
 export function consultationRecordText(review: ClauseReview) {
+  const history = review.history ?? [];
   return [
     "", "Saved sample consultation",
     `Clause version: ${review.version}`,
@@ -93,6 +103,19 @@ export function consultationRecordText(review: ClauseReview) {
       `Saved reply: ${reply.trim() || "Awaiting reply"}`,
       ...(source.trim() ? [`Supporting source: ${source}`] : []),
     ]),
+    "", "Sample tracker change history",
+    `Clause version: ${review.version}`,
+    ...(history.length ? [
+      "Officer names and roles are simulated. Times are shown in Malaysia time.",
+      ...history.slice().reverse().flatMap(({ actor, role, savedAt, changes }) => [
+        "", `${actor} · ${role} · ${formatHistoryTime(savedAt)}`,
+        ...changes.flatMap(({ field, subject, before, after }) => [
+          "", `${field} (${subject})`,
+          `Previous value: ${before || "—"}`,
+          `New value: ${after || "—"}`,
+        ]),
+      ]),
+    ] : ["No changes have been logged for this version."]),
   ];
 }
 

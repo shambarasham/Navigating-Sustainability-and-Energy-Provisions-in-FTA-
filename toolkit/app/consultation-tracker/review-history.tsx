@@ -1,9 +1,5 @@
 import type { ClauseReview } from "./model";
-
-const malaysiaDateTime = new Intl.DateTimeFormat("en-MY", {
-  day: "numeric", month: "short", year: "numeric", hour: "numeric",
-  minute: "2-digit", second: "2-digit", timeZone: "Asia/Kuala_Lumpur",
-});
+import { formatHistoryTime } from "./model";
 
 export default function ReviewHistory({ review }: { review: ClauseReview }) {
   const history = review.history ?? [];
@@ -16,7 +12,7 @@ export default function ReviewHistory({ review }: { review: ClauseReview }) {
           <li key={id}>
             <details>
               <summary>
-                <strong>{actor}</strong> · {role} · <time dateTime={savedAt}>{malaysiaDateTime.format(new Date(savedAt))}</time>
+                <strong>{actor}</strong> · {role} · <time dateTime={savedAt}>{formatHistoryTime(savedAt)}</time>
                 {" · "}{changes.length} {changes.length === 1 ? "change" : "changes"}
               </summary>
               <ul>
