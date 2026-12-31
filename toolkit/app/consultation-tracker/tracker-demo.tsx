@@ -11,6 +11,7 @@ import { sampleReviews } from "./samples";
 import { assessmentReturnLink, readSampleReviews, sampleReviewsKey, saveSampleReviews } from "./sample-records";
 import { discardAssessmentTransfer, readAssessmentTransfer } from "./assessment-transfer";
 import ReviewHistory from "./review-history";
+import { agreementName } from "../agreement-name";
 
 type Clause = { id: string; agreement: string; article: string; title: string };
 const filters = ["All records", "Open follow-ups", "Overdue follow-ups", "AGC review pending", "Verified by AGC"] as const;
@@ -184,7 +185,7 @@ export default function TrackerDemo({ entries }: { entries: Clause[] }) {
           </select></label>
           <label>Agreement<select aria-label="Agreement" value={agreement} onChange={(event) => setAgreement(event.target.value)}>
             <option value="">All three agreements</option>
-            {agreements.map((value) => <option key={value}>{value}</option>)}
+            {agreements.map((value) => <option key={value} value={value}>{agreementName(value)}</option>)}
           </select></label>
           <label>Show<select aria-label="Show" value={filter} onChange={(event) => setFilter(event.target.value as Filter)}>
             {filters.map((value) => <option key={value}>{value}</option>)}
@@ -193,7 +194,7 @@ export default function TrackerDemo({ entries }: { entries: Clause[] }) {
         {visible.length ? <div className="tracker-table"><table>
           <thead><tr><th>Clause and version</th><th>Assessment</th><th>Open</th><th>Overdue</th><th>Legal review</th><th>Record</th></tr></thead>
           <tbody>{visible.map(({ review, clause }) => <tr key={reviewKey(review)}>
-            <td>{clause.agreement} · Article {clause.article} · {review.version}</td>
+            <td>{agreementName(clause.agreement)} · Article {clause.article} · {review.version}</td>
             <td>{review.assessmentRating ? <span data-rating={review.assessmentRating}>{review.assessmentRating}</span> : "—"}</td>
             <td>{pendingCount(review)}</td>
             <td>{overdueCount(review, today)}</td>
@@ -223,7 +224,7 @@ export default function TrackerDemo({ entries }: { entries: Clause[] }) {
             <label>Clause<select aria-label="Clause" value={draft.clauseId} required disabled={invited || !!handoff}
               onChange={(event) => { setDraft(emptyReview(event.target.value, "")); setNotice(""); }}>
               <option value="">Choose a clause</option>
-              {agreements.map((name) => <optgroup key={name} label={name}>
+              {agreements.map((name) => <optgroup key={name} label={agreementName(name)}>
                 {entries.filter(({ agreement: value }) => value === name).map(({ id, article, title }) =>
                   <option key={id} value={id}>{article} · {title}</option>,
                 )}

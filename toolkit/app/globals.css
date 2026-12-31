@@ -30,9 +30,6 @@ body { margin: 0; }
   padding-block: .5rem;
 }
 .brand {
-  display: inline-flex;
-  align-items: center;
-  gap: .68rem;
   color: var(--navy);
   font-size: 1rem;
   font-weight: 850;
@@ -45,18 +42,6 @@ body { margin: 0; }
   color: var(--muted);
   font-size: .72rem;
   font-weight: 650;
-}
-.brand-mark {
-  display: grid;
-  place-items: center;
-  flex: 0 0 2.5rem;
-  height: 2.5rem;
-  border-radius: .33rem;
-  background: var(--navy);
-  color: #fff;
-  font-size: .73rem;
-  font-weight: 850;
-  letter-spacing: .055em;
 }
 .site-nav {
   display: flex;
@@ -84,11 +69,11 @@ body { margin: 0; }
   padding-block: 2.3rem;
 }
 .hero-copy { max-width: 43rem; }
-.hero-description { max-width: 32rem; margin: .9rem 0 1.3rem; color: #f4f9ff; }
 .hero-action {
   display: inline-flex;
   align-items: center;
   gap: .85rem;
+  margin-block-start: 1.3rem;
   padding: .65rem .95rem;
   border-radius: .35rem;
   background: #b8e989;
@@ -218,7 +203,7 @@ h1 {
 .agreement-tile[aria-pressed="true"] {
   box-shadow: inset 0 0 0 2px var(--agreement-strong, var(--teal));
 }
-.agreement-name { font-size: 1.1rem; font-weight: 800; }
+.agreement-name { font-size: 1.1rem; font-weight: 800; line-height: 1.28; }
 .agreement-scope { font-size: .87rem; line-height: 1.35; }
 .agreement-count {
   margin-top: .2rem;
@@ -394,10 +379,8 @@ h1 {
     background-position: 64% center;
   }
   .hero-inner { min-height: 0; padding-block: 1.7rem; }
-  .hero-description { font-size: .94rem; }
   h1 { font-size: clamp(2.2rem, 8vw, 3.3rem); }
   .workflow-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .brand { gap: .6rem; }
   .agreement-selector, .bank-controls { grid-template-columns: minmax(0, 1fr); }
   .agreement-selector { gap: .5rem; }
   .agreement-tile { grid-template: auto auto / minmax(0, 1fr) auto; align-items: center; padding: .5rem .7rem; }

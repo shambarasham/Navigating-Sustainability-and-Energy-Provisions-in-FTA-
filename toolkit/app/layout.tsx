@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import "./globals.css";
 
-export const metadata: Metadata = { title: "Clause bank | FTA Negotiating Toolkit" };
+export const metadata: Metadata = { title: "Clause bank | Free Trade Agreement Negotiating Toolkit" };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return <html lang="en"><body>{children}</body></html>;
