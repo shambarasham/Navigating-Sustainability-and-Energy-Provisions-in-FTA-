@@ -1,3 +1,4 @@
+import Image from "next/image";
 import clauses from "../data/clauses.json";
 import documents from "../data/references.json";
 import articleReferences from "../data/article-references.json";
@@ -11,6 +12,8 @@ export default function ClauseBank() {
       <header className="masthead">
         <div className="shell masthead-inner">
           <a className="brand" href="#top">
+            <Image className="brand-emblem" src="/images/jata-negara.webp" width={224} height={175} unoptimized
+              alt="Jata Negara, Malaysia’s coat of arms" />
             <span>LEADERISE-PRESTIJ <small>[CERTIFIED PUBLIC SECTOR SUSTAINABILITY CONSULTANT]</small></span>
           </a>
           <nav className="site-nav" aria-label="Toolkit navigation">
