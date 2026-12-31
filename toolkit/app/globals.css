@@ -118,8 +118,12 @@ h1 {
 .workflow-steps {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: .6rem;
-  margin-bottom: 1.35rem;
+  gap: .35rem;
+  margin-bottom: 1.1rem;
+  padding: .35rem;
+  border: 1px solid var(--line);
+  border-radius: .85rem;
+  background: #edf3fa;
 }
 .workflow-step, .source-switch button, .position-actions button:not(.proposal-button) {
   padding: .55rem .8rem;
@@ -135,7 +139,7 @@ h1 {
   display: flex;
   align-items: center;
   gap: .55rem;
-  min-height: 3.45rem;
+  min-height: 2.85rem;
   text-align: left;
   font-size: .9rem;
 }
@@ -150,12 +154,17 @@ h1 {
 }
 .workflow-step:disabled { color: var(--muted); cursor: default; }
 .workflow-step:not(:disabled):hover { border-color: var(--teal); }
-.workflow-step[aria-current="step"], .source-switch button[aria-pressed="true"] {
+.workflow-step[aria-current="step"] {
+  border-color: var(--navy);
+  background: var(--navy);
+  color: #fff;
+}
+.source-switch button[aria-pressed="true"] {
   border-color: #6db9aa;
   background: #e2f6ef;
   color: #08584e;
 }
-.workflow-step[aria-current="step"] .step-number { background: var(--teal); color: #fff; }
+.workflow-step[aria-current="step"] .step-number { background: #fff; color: var(--navy); }
 .workflow-panel, .reference-drawer {
   min-width: 0;
   padding: clamp(1rem, 3vw, 1.5rem);
@@ -179,25 +188,31 @@ h1 {
 .source-switch button:hover { border-color: #7bb7ad; }
 
 [data-agreement-colour] {
-  --agreement-strong: #115e58;
-  --agreement-tint: #e7f6ef;
-  --agreement-line: #a1cebd;
+  --agreement-strong: #00777d;
+  --agreement-tint: #e4f5f5;
+  --agreement-line: #9acdd0;
 }
 [data-agreement-colour="blue"] {
-  --agreement-strong: #244c99;
-  --agreement-tint: #eaf0fd;
-  --agreement-line: #a9bee8;
+  --agreement-strong: #274fc4;
+  --agreement-tint: #e9efff;
+  --agreement-line: #a9baef;
 }
-[data-agreement-colour="plum"] {
-  --agreement-strong: #674085;
-  --agreement-tint: #f4ecfa;
-  --agreement-line: #ccb5e1;
+[data-agreement-colour="violet"] {
+  --agreement-strong: #743db5;
+  --agreement-tint: #f2eafe;
+  --agreement-line: #cfb4ee;
+}
+.bank-discovery {
+  padding: clamp(.6rem, 2vw, .9rem);
+  border: 1px solid var(--agreement-line, var(--line));
+  border-radius: 1rem;
+  background: #f7faff;
 }
 .agreement-selector {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: .8rem;
-  margin-bottom: 1.15rem;
+  gap: .65rem;
+  margin-bottom: .65rem;
 }
 .agreement-tile {
   display: grid;
@@ -217,7 +232,9 @@ h1 {
 }
 .agreement-tile:hover { border-color: var(--agreement-strong, var(--teal)); }
 .agreement-tile[aria-pressed="true"] {
-  box-shadow: inset 0 0 0 2px var(--agreement-strong, var(--teal));
+  border-color: var(--agreement-strong, var(--teal));
+  background: var(--agreement-strong, var(--teal));
+  color: #fff;
 }
 .agreement-name { font-size: 1.1rem; font-weight: 800; line-height: 1.28; }
 .agreement-scope { font-size: .87rem; line-height: 1.35; }
@@ -226,8 +243,19 @@ h1 {
   padding: .12rem .52rem;
   border-radius: 999px;
   background: #fff;
+  color: var(--agreement-strong, var(--teal));
   font-size: .79rem;
   font-weight: 750;
+}
+.agreement-tile[aria-pressed="true"] .agreement-count::before {
+  content: "";
+  display: inline-block;
+  width: .3rem;
+  height: .52rem;
+  margin-inline-end: .4rem;
+  border-inline-end: 2px solid currentColor;
+  border-block-end: 2px solid currentColor;
+  transform: translateY(-.06rem) rotate(45deg);
 }
 .bank-controls {
   display: grid;
@@ -236,7 +264,7 @@ h1 {
   padding: .9rem 1rem;
   border: 1px solid var(--line);
   border-radius: .75rem;
-  background: #f6f9fd;
+  background: #fff;
 }
 .bank-controls label { font-weight: 650; font-size: .9rem; }
 .bank-controls input[type="search"], .bank-controls select {
@@ -259,6 +287,7 @@ h1 {
   gap: .5rem 1rem;
 }
 .bank-results p { flex: 1 1 12rem; margin: 0; color: var(--muted); font-size: .89rem; }
+.bank-results p strong { color: var(--agreement-strong, var(--navy)); }
 .clear-filters {
   padding: .2rem 0;
   border: 0;
@@ -287,7 +316,7 @@ h1 {
 }
 .agreement-group small { font-weight: 650; }
 .agreement-chapter { margin-top: .8rem; }
-.agreement-chapter h4 { margin: 0 0 .45rem; }
+.agreement-chapter h4 { margin: 0 0 .45rem; color: var(--agreement-strong, var(--navy)); }
 .agreement-chapter .clause > summary {
   display: flex;
   justify-content: space-between;
