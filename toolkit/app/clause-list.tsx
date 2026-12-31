@@ -12,7 +12,7 @@ import type { ArticleReference, ReferenceDocument } from "./reference-document";
 const agreementStyles: Record<string, { colour: string; scope: string }> = {
   CPTPP: { colour: "teal", scope: "Environment" },
   MEEPA: { colour: "blue", scope: "Trade and sustainable development" },
-  "Australia–EU FTA": { colour: "plum", scope: "Energy, resources and sustainable development" },
+  "Australia–EU FTA": { colour: "violet", scope: "Energy, resources and sustainable development" },
 };
 
 function searchTerms(text: string) {
@@ -139,38 +139,40 @@ export default function ClauseList({
 
   return (
     <>
-      <div className="agreement-selector" role="group" aria-label="Agreement">
-        {agreements.map((name) => (
-          <button className="agreement-tile" type="button" key={name}
-            data-agreement-colour={agreementStyles[name]?.colour} aria-pressed={agreement === name}
-            onClick={() => setAgreement(agreement === name ? "" : name)}>
-            <span className="agreement-name">{agreementName(name)}</span>
-            <span className="agreement-scope">{agreementStyles[name]?.scope}</span>
-            <span className="agreement-count">{clauses.filter(({ agreement }) => agreement === name).length} articles</span>
-          </button>
-        ))}
-      </div>
-      <div className="bank-controls">
-        <div className="bank-search">
-          <label htmlFor="clause-search">Search articles</label>
-          <input id="clause-search" type="search" placeholder="Article number, title or keyword"
-            value={query} onChange={(event) => setQuery(event.target.value)} />
+      <div className="bank-discovery" data-agreement-colour={agreementStyles[agreement]?.colour}>
+        <div className="agreement-selector" role="group" aria-label="Agreement">
+          {agreements.map((name) => (
+            <button className="agreement-tile" type="button" key={name}
+              data-agreement-colour={agreementStyles[name]?.colour} aria-pressed={agreement === name}
+              onClick={() => setAgreement(agreement === name ? "" : name)}>
+              <span className="agreement-name">{agreementName(name)}</span>
+              <span className="agreement-scope">{agreementStyles[name]?.scope}</span>
+              <span className="agreement-count">{clauses.filter(({ agreement }) => agreement === name).length} articles</span>
+            </button>
+          ))}
         </div>
-        <div className="bank-topic">
-          <label htmlFor="clause-topic">Filter by topic</label>
-          <select id="clause-topic" value={topic} onChange={(event) => setTopic(event.target.value)}>
-            <option value="">All topics</option>
-            {availableTopics.map((item) => <option key={item}>{item}</option>)}
-          </select>
-        </div>
-        <div className="bank-results">
-          <p role="status">{matchingCount} {matchingCount === 1 ? "article" : "articles"}{agreement ? ` in ${agreementName(agreement)}` : " across all agreements"}</p>
-          <label className="excerpt-filter">
-            <input type="checkbox" checked={excerptsOnly}
-              onChange={(event) => setExcerptsOnly(event.target.checked)} />
-            With treaty excerpts
-          </label>
-          <button type="button" className="clear-filters" disabled={!isFiltered} onClick={clearFilters}>Clear filters</button>
+        <div className="bank-controls">
+          <div className="bank-search">
+            <label htmlFor="clause-search">Search articles</label>
+            <input id="clause-search" type="search" placeholder="Article number, title or keyword"
+              value={query} onChange={(event) => setQuery(event.target.value)} />
+          </div>
+          <div className="bank-topic">
+            <label htmlFor="clause-topic">Filter by topic</label>
+            <select id="clause-topic" value={topic} onChange={(event) => setTopic(event.target.value)}>
+              <option value="">All topics</option>
+              {availableTopics.map((item) => <option key={item}>{item}</option>)}
+            </select>
+          </div>
+          <div className="bank-results">
+            <p role="status"><strong>{matchingCount} {matchingCount === 1 ? "article" : "articles"}</strong>{agreement ? ` in ${agreementName(agreement)}` : " across all agreements"}</p>
+            <label className="excerpt-filter">
+              <input type="checkbox" checked={excerptsOnly}
+                onChange={(event) => setExcerptsOnly(event.target.checked)} />
+              With treaty excerpts
+            </label>
+            <button type="button" className="clear-filters" disabled={!isFiltered} onClick={clearFilters}>Clear filters</button>
+          </div>
         </div>
       </div>
       {matchingCount === 0 && <p className="empty-results">No articles match. Try a different search or clear the filters.</p>}
