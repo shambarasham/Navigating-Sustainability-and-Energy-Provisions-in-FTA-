@@ -18,7 +18,7 @@ export default function ClauseBank() {
           <nav className="site-nav" aria-label="Toolkit navigation">
             <a href="#workspace">Clause bank</a>
             <a href="#reference-documents">Reference catalogue</a>
-            <a href="https://ftatoolkit1-git-preview-consultation-tra-70fd39-pathfinder-4f21.vercel.app/consultation-tracker/" target="_blank" rel="noopener">
+            <a href="https://fta-toolkit-tracker-demo.vercel.app/consultation-tracker/" target="_blank" rel="noopener">
               Consultation tracker <small className="nav-note">Sample preview</small>
             </a>
           </nav>
