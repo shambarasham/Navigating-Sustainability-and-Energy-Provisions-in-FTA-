@@ -98,35 +98,6 @@ body { margin: 0; }
   border-bottom: 2px solid currentColor;
   transform: translateY(-.1rem) rotate(45deg);
 }
-.programme {
-  background: #fff;
-  border-bottom: 1px solid var(--line);
-}
-.programme-inner {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: .5rem clamp(1.25rem, 4vw, 3rem);
-  padding-block: .7rem;
-}
-.programme-name {
-  margin: 0;
-  color: var(--navy);
-  font-size: 1.3rem;
-  font-weight: 800;
-}
-.programme-logos {
-  flex: 1 1 19rem;
-  min-width: 0;
-  max-width: 36rem;
-  overflow: hidden;
-  border-radius: .35rem;
-}
-.programme-logos img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
 main { padding-block: 1.45rem 2.25rem; scroll-margin-top: .85rem; }
 h1 {
   margin: 0;
