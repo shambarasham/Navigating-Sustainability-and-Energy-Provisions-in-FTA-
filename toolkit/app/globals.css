@@ -69,6 +69,13 @@ body { margin: 0; }
   padding-block: 2.3rem;
 }
 .hero-copy { max-width: 43rem; }
+.hero-subtitle {
+  margin: .7rem 0 0;
+  color: #e4eff6;
+  font-size: clamp(1.15rem, 2.7vw, 1.75rem);
+  font-weight: 600;
+  line-height: 1.25;
+}
 .hero-action {
   display: inline-flex;
   align-items: center;
